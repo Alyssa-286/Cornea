@@ -1,0 +1,45 @@
+{
+  "started_utc": "2026-10-26T12:01:04Z",
+  "host": "sit-gpu",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.8.0-139-generic-x86_64-with-glibc2.39",
+  "threads": 8,
+  "batch_size": 16,
+  "cuda_required": false,
+  "stages": {
+    "checkpoint_verification": "passed",
+    "outer_folds_identical_to_classical": "passed",
+    "embedding_extraction": "extracted",
+    "nested_cv": "passed"
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "torch": "2.14.1+cpu",
+    "transformers": "4.57.1",
+    "safetensors": "0.8.0",
+    "Pillow": "13.0.0"
+  },
+  "torch_cuda_available": false,
+  "device_used": "cpu",
+  "sample_count": 64,
+  "class_counts": {
+    "h7": 15,
+    "hm7": 14,
+    "m7": 35
+  },
+  "duplicate_group_count": 64,
+  "extraction": {
+    "seconds": 2.19,
+    "images": 64,
+    "finite_rows": 64,
+    "repeat_first_batch_max_abs_diff": 0.0,
+    "embedding_dim": 768
+  },
+  "extraction_error_count": 0,
+  "embedding_cache_file": "/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/cache/dinov2_embeddings/dinov2_small_ed25f3a31f01_751e67d660836abb.npz",
+  "embedding_cache_sha256": "3cfde650d1a09e650bd2f29bac90e7e181d20cc201af5e78d94c0cd8cf4c95f1",
+  "nested_cv_seconds": 16.72,
+  "benchmark_selected_within_new_candidates": "dinov2_rbf_svm",
+  "finished_utc": "2026-10-26T12:01:26Z"
+}

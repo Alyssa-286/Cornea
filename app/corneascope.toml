@@ -1,0 +1,24 @@
+# CorneaScope configuration. Relative paths resolve from the project root
+# (the parent of app/, or $CORNEASCOPE_PROJECT_ROOT when set).
+
+[paths]
+# Validated HPC campaign directory holding model_comparison_all.json, reports and SHA256SUMS.txt.
+campaign_dir = "reports/hpc/cornea_hpc_20261026T104146Z_e78cb0"
+# Exported, checksummed inference bundle (selected model). Extracted copies are searched first.
+export_zip = "exports/cornea_hpc_pilot_export.zip"
+bundle_dirs = ["exports/_verify_extract/cornea_hpc_pilot_export"]
+# Audited source archive and manifests (read-only).
+audit_json = "reports/data_audit.json"
+contact_sheet = "reports/contact_sheet.jpg"
+images_manifest = "manifests/images.csv"
+workspace_manifest = "manifests/workspace_image_inventory.csv"
+severity_template = "manifests/severity_labels_template.csv"
+severity_blocker = "reports/severity_training_blocker.json"
+# Project-owned outputs written by the app (never the original template).
+app_data_dir = "app_data"
+# Where a future, genuinely trained severity model may appear (searched for model_manifest.json).
+severity_model_globs = ["runs/severity_*", "exports/severity_*", "exports/*/severity_*"]
+
+[limits]
+max_batch_images = 500
+max_upload_mb = 50

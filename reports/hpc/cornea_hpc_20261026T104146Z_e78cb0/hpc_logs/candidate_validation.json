@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "run_dir": "/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/results/pamr_group_pilot_20261026T105659Z_83b5f61b",
+  "selected_model": "logistic_regression",
+  "candidate_count": 9,
+  "expected_candidates": [
+    "majority_baseline",
+    "numpy_logistic",
+    "numpy_rbf_kernel_ridge",
+    "logistic_regression",
+    "linear_svm",
+    "rbf_svm",
+    "random_forest",
+    "extra_trees",
+    "hist_gradient_boosting"
+  ],
+  "outer_fold_count": 5,
+  "errors": []
+}

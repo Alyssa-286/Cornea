@@ -1,0 +1,12 @@
+campaign_started_utc=2026-10-26T10:56:52Z
+compute_host=sit-gpu
+python=Python 3.12.3
+prebenchmark_smoke_exit_code=0
+pytest_exit_code=0
+audit_exit_code=0
+severity_exit_code=2
+training_exit_code=0
+candidate_validation_exit_code=0
+finished_utc=2026-10-26T10:57:29Z
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/results/pamr_group_pilot_20261026T105331Z_13d7e99a
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/results/pamr_group_pilot_20261026T105659Z_83b5f61b

@@ -1,0 +1,10 @@
+{
+  "image_count": 75,
+  "group_counts": {
+    "h7": 15,
+    "hm7": 14,
+    "m7": 35
+  },
+  "corrupt": 0,
+  "severity_blocker": "No verified per-image Control/Mild/Moderate/Severe labels were found. The accompanying PPTX contains experimental notes but no image-level four-class annotation schema. Severity model fitting is blocked until experts complete the template."
+}

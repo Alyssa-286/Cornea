@@ -1,0 +1,62 @@
+{
+  "task": "PAMR experimental-group folder classification pilot",
+  "target_definition": "source folder category h7, hm7, or m7; not four-class severity",
+  "class_map": {
+    "h7": 0,
+    "hm7": 1,
+    "m7": 2
+  },
+  "selected_model": "logistic_regression",
+  "model_file": "selected_pipeline.pkl",
+  "model_sha256": "aaa25aab8db0e9c391de6fc3302e5cdc69f5994069048cf70ed7178970d648af",
+  "preprocessing": {
+    "resize": [
+      128,
+      128
+    ],
+    "resampling": "Pillow LANCZOS",
+    "intensity": "RGB channels converted to float32 in [0,1]; no per-image normalization",
+    "glcm_levels": 16,
+    "glcm_distances": [
+      1,
+      2,
+      4
+    ],
+    "glcm_angles_degrees": [
+      0,
+      45,
+      90,
+      135
+    ],
+    "gabor_orientations_degrees": [
+      0,
+      45,
+      90,
+      135
+    ],
+    "gabor_frequencies_cycles_per_pixel": [
+      0.12,
+      0.22
+    ],
+    "segmentation": "Otsu threshold on maximum RGB fluorescence channel; bright-structure Hu moments only; no cell-instance or polygon segmentation"
+  },
+  "feature_schema_file": "feature_schema.json",
+  "feature_count": 437,
+  "random_seed": 42,
+  "training_rows": 64,
+  "training_data_fingerprint": "563c362019f72a88f68a5564ebec9d55d3975af1237ec26fe46e2d769a034cdb",
+  "training_data_manifest": "training_manifest.csv",
+  "split_assignments": "split_assignments.csv",
+  "out_of_fold_predictions": "oof_predictions.csv",
+  "checkpoint_provenance": "No pretrained checkpoint used; handcrafted image features only.",
+  "limitations": "Exploratory source-folder classification; no biological group IDs; not severity grading and not evidence of clinical readiness.",
+  "pretrained_embedding_discovery": {
+    "checkpoint_root": "/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/checkpoints",
+    "checkpoints": [],
+    "torch_available": false,
+    "transformers_available": false,
+    "evaluated": false,
+    "reason": "Checkpoint discovery does not load or download model weights."
+  },
+  "pretrained_embeddings_evaluated": false
+}

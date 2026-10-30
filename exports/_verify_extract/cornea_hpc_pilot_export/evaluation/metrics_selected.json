@@ -1,0 +1,119 @@
+{
+  "task": "PAMR experimental source-group classification (h7/hm7/m7); NOT four-class severity",
+  "selected_model": "dinov2_linear_svm",
+  "family": "dinov2",
+  "selection": {
+    "rule": "(declared before the DINOv2 results were inspected):\n  1. exclude candidates with any outer-fold error and the majority baseline;\n  2. rank by mean outer-fold macro-F1;\n  3. candidates within 0.01 of the best mean are tied; break ties by lower outer-fold SD,\n     then higher pooled out-of-fold macro-F1, then simpler inputs\n     (handcrafted < DINOv2-only < hybrid).",
+    "tie_margin": 0.01,
+    "best_mean_outer_macro_f1": 0.7668860877684407,
+    "tied_candidates": [
+      "dinov2_linear_svm",
+      "dinov2_rbf_svm"
+    ],
+    "selected_model": "dinov2_linear_svm",
+    "selected_family": "dinov2",
+    "selected_source_run": "dinov2_hybrid"
+  },
+  "outer_fold_macro_f1_scores": [
+    0.7916666666666666,
+    0.7634920634920634,
+    0.8412698412698413,
+    0.7222222222222222,
+    0.6916666666666668
+  ],
+  "outer_fold_macro_f1_mean": 0.7620634920634921,
+  "outer_fold_macro_f1_sd": 0.058512977889581666,
+  "parameters_by_fold": [
+    {
+      "classifier": "linear_svm",
+      "C": 0.01,
+      "pca": null
+    },
+    {
+      "classifier": "linear_svm",
+      "C": 0.1,
+      "pca": 16
+    },
+    {
+      "classifier": "linear_svm",
+      "C": 0.01,
+      "pca": null
+    },
+    {
+      "classifier": "linear_svm",
+      "C": 0.01,
+      "pca": null
+    },
+    {
+      "classifier": "linear_svm",
+      "C": 0.01,
+      "pca": null
+    }
+  ],
+  "final_fit_parameters": {
+    "C": 0.01,
+    "classifier": "linear_svm",
+    "pca": null
+  },
+  "out_of_fold": {
+    "n": 64,
+    "accuracy": 0.828125,
+    "balanced_accuracy": 0.7555555555555555,
+    "macro_f1": 0.765024154589372,
+    "mcc": 0.7084406640275962,
+    "per_class": {
+      "h7": {
+        "precision": 0.8666666666666667,
+        "recall": 0.8666666666666667,
+        "f1": 0.8666666666666667,
+        "specificity": 0.9591836734693877,
+        "support": 15
+      },
+      "hm7": {
+        "precision": 0.6666666666666666,
+        "recall": 0.42857142857142855,
+        "f1": 0.5217391304347826,
+        "specificity": 0.94,
+        "support": 14
+      },
+      "m7": {
+        "precision": 0.85,
+        "recall": 0.9714285714285714,
+        "f1": 0.9066666666666667,
+        "specificity": 0.7931034482758621,
+        "support": 35
+      }
+    },
+    "confusion_matrix": [
+      [
+        13,
+        2,
+        0
+      ],
+      [
+        2,
+        6,
+        6
+      ],
+      [
+        0,
+        1,
+        34
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "h7",
+      "hm7",
+      "m7"
+    ],
+    "macro_ovr_roc_auc": 0.9064117601063414,
+    "per_class_roc_auc": {
+      "h7": 0.9768707482993197,
+      "hm7": 0.8142857142857143,
+      "m7": 0.9280788177339901
+    },
+    "log_loss": 0.5206195846193926,
+    "multiclass_brier_score": 0.2876610807025045,
+    "calibration_note": "Probabilities are estimator-native; no post-hoc calibration was fit because fold sample counts are small."
+  }
+}

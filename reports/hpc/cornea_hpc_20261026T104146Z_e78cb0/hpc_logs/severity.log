@@ -1,0 +1,33 @@
+{
+  "task": "four-class corneal endothelial damage severity grading",
+  "marker": "PAMR",
+  "classes": [
+    "Control",
+    "Mild",
+    "Moderate",
+    "Severe"
+  ],
+  "training_status": "blocked",
+  "verified_labels": 0,
+  "eligible_marker_image_count": 64,
+  "severity_class_counts": {},
+  "duplicate_separated_group_counts": {
+    "Control": 0,
+    "Mild": 0,
+    "Moderate": 0,
+    "Severe": 0
+  },
+  "source_folder_group_counts": {
+    "h7": 15,
+    "hm7": 14,
+    "m7": 35
+  },
+  "source_folder_groups_are_not_severity_labels": true,
+  "archive_note": "The uploaded archive has an empty PAMR/Control directory. Separate extracted PAMR control candidates exist outside the archive and are not mixed into this marker-specific task without expert confirmation.",
+  "supplemental_pamr_control_candidates_outside_archive": [],
+  "annotation_file": "",
+  "issues": [
+    "No expert-verified severity annotation file was provided."
+  ],
+  "required_next_step": "Provide verified PAMR severity labels for every eligible image, ensure all four classes have at least two duplicate-separated groups, and rerun scripts/train_severity.py. Do not convert h7/hm7/m7 group names into severity labels."
+}

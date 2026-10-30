@@ -1,0 +1,1038 @@
+{
+  "task": "PAMR experimental source-group classification (h7/hm7/m7); NOT four-class severity",
+  "classes": [
+    "h7",
+    "hm7",
+    "m7"
+  ],
+  "outer_folds": 5,
+  "folds_identical_across_runs": true,
+  "selection": {
+    "rule": "(declared before the DINOv2 results were inspected):\n  1. exclude candidates with any outer-fold error and the majority baseline;\n  2. rank by mean outer-fold macro-F1;\n  3. candidates within 0.01 of the best mean are tied; break ties by lower outer-fold SD,\n     then higher pooled out-of-fold macro-F1, then simpler inputs\n     (handcrafted < DINOv2-only < hybrid).",
+    "tie_margin": 0.01,
+    "best_mean_outer_macro_f1": 0.7668860877684407,
+    "tied_candidates": [
+      "dinov2_linear_svm",
+      "dinov2_rbf_svm"
+    ],
+    "selected_model": "dinov2_linear_svm",
+    "selected_family": "dinov2",
+    "selected_source_run": "dinov2_hybrid"
+  },
+  "models": {
+    "dinov2_rbf_svm": {
+      "model": "dinov2_rbf_svm",
+      "family": "dinov2",
+      "source_run": "dinov2_hybrid",
+      "status": "complete",
+      "outer_fold_macro_f1_mean": 0.7668860877684407,
+      "outer_fold_macro_f1_sd": 0.07513875363659442,
+      "fold1_macro_f1": 0.7916666666666666,
+      "fold2_macro_f1": 0.8857142857142857,
+      "fold3_macro_f1": 0.7047619047619048,
+      "fold4_macro_f1": 0.7444444444444445,
+      "fold5_macro_f1": 0.707843137254902,
+      "oof_macro_f1": 0.7689526847421585,
+      "oof_balanced_accuracy": 0.7555555555555555,
+      "oof_accuracy": 0.828125,
+      "oof_mcc": 0.7098234491810185,
+      "oof_macro_ovr_roc_auc": 0.9028102275392916,
+      "oof_log_loss": 0.5126036669127287,
+      "oof_brier": 0.28709590439033683,
+      "errors": "[]",
+      "h7_f1": 0.8666666666666667,
+      "hm7_f1": 0.5454545454545454,
+      "m7_f1": 0.8947368421052632,
+      "rank_by_mean_outer_macro_f1": 1,
+      "selected": false,
+      "mean_fold_diff_vs_logistic_regression": 0.15653495741731036,
+      "sd_fold_diff": 0.08088766038086856,
+      "folds_better": 5,
+      "folds_worse": 0
+    },
+    "dinov2_linear_svm": {
+      "model": "dinov2_linear_svm",
+      "family": "dinov2",
+      "source_run": "dinov2_hybrid",
+      "status": "complete",
+      "outer_fold_macro_f1_mean": 0.7620634920634921,
+      "outer_fold_macro_f1_sd": 0.058512977889581666,
+      "fold1_macro_f1": 0.7916666666666666,
+      "fold2_macro_f1": 0.7634920634920634,
+      "fold3_macro_f1": 0.8412698412698413,
+      "fold4_macro_f1": 0.7222222222222222,
+      "fold5_macro_f1": 0.6916666666666668,
+      "oof_macro_f1": 0.765024154589372,
+      "oof_balanced_accuracy": 0.7555555555555555,
+      "oof_accuracy": 0.828125,
+      "oof_mcc": 0.7084406640275962,
+      "oof_macro_ovr_roc_auc": 0.9064117601063414,
+      "oof_log_loss": 0.5206195846193926,
+      "oof_brier": 0.2876610807025045,
+      "errors": "[]",
+      "h7_f1": 0.8666666666666667,
+      "hm7_f1": 0.5217391304347826,
+      "m7_f1": 0.9066666666666667,
+      "rank_by_mean_outer_macro_f1": 2,
+      "selected": true,
+      "mean_fold_diff_vs_logistic_regression": 0.15171236171236172,
+      "sd_fold_diff": 0.10622419750358984,
+      "folds_better": 5,
+      "folds_worse": 0
+    },
+    "hybrid_b_oof_probability_fusion": {
+      "model": "hybrid_b_oof_probability_fusion",
+      "family": "hybrid",
+      "source_run": "dinov2_hybrid",
+      "status": "complete",
+      "outer_fold_macro_f1_mean": 0.745030525030525,
+      "outer_fold_macro_f1_sd": 0.04511606946648176,
+      "fold1_macro_f1": 0.719047619047619,
+      "fold2_macro_f1": 0.7634920634920634,
+      "fold3_macro_f1": 0.7047619047619048,
+      "fold4_macro_f1": 0.7222222222222222,
+      "fold5_macro_f1": 0.8156288156288155,
+      "oof_macro_f1": 0.7575401906387822,
+      "oof_balanced_accuracy": 0.7603174603174603,
+      "oof_accuracy": 0.8125,
+      "oof_mcc": 0.6871922704155882,
+      "oof_macro_ovr_roc_auc": 0.9167096723746969,
+      "oof_log_loss": 0.5204995690444958,
+      "oof_brier": 0.28047087802861953,
+      "errors": "[]",
+      "h7_f1": 0.7878787878787877,
+      "hm7_f1": 0.5833333333333334,
+      "m7_f1": 0.9014084507042254,
+      "rank_by_mean_outer_macro_f1": 3,
+      "selected": false,
+      "mean_fold_diff_vs_logistic_regression": 0.13467939467939466,
+      "sd_fold_diff": 0.020087816640898343,
+      "folds_better": 5,
+      "folds_worse": 0
+    },
+    "hybrid_c_oof_stacking": {
+      "model": "hybrid_c_oof_stacking",
+      "family": "hybrid",
+      "source_run": "dinov2_hybrid",
+      "status": "complete",
+      "outer_fold_macro_f1_mean": 0.7366300366300366,
+      "outer_fold_macro_f1_sd": 0.06712557627518158,
+      "fold1_macro_f1": 0.7333333333333333,
+      "fold2_macro_f1": 0.7634920634920634,
+      "fold3_macro_f1": 0.6397435897435897,
+      "fold4_macro_f1": 0.7222222222222222,
+      "fold5_macro_f1": 0.8243589743589742,
+      "oof_macro_f1": 0.745558608058608,
+      "oof_balanced_accuracy": 0.7507936507936508,
+      "oof_accuracy": 0.796875,
+      "oof_mcc": 0.6612131218599621,
+      "oof_macro_ovr_roc_auc": 0.8988388458831809,
+      "oof_log_loss": 0.7116532442937855,
+      "oof_brier": 0.40138190900751547,
+      "errors": "[]",
+      "h7_f1": 0.8125,
+      "hm7_f1": 0.5384615384615384,
+      "m7_f1": 0.8857142857142857,
+      "rank_by_mean_outer_macro_f1": 4,
+      "selected": false,
+      "mean_fold_diff_vs_logistic_regression": 0.1262789062789062,
+      "sd_fold_diff": 0.0283263789894233,
+      "folds_better": 5,
+      "folds_worse": 0
+    },
+    "hybrid_a_concat_pca_logistic": {
+      "model": "hybrid_a_concat_pca_logistic",
+      "family": "hybrid",
+      "source_run": "dinov2_hybrid",
+      "status": "complete",
+      "outer_fold_macro_f1_mean": 0.7145136345136345,
+      "outer_fold_macro_f1_sd": 0.18361473801845896,
+      "fold1_macro_f1": 0.719047619047619,
+      "fold2_macro_f1": 0.8857142857142857,
+      "fold3_macro_f1": 0.4045584045584045,
+      "fold4_macro_f1": 0.7965811965811965,
+      "fold5_macro_f1": 0.7666666666666666,
+      "oof_macro_f1": 0.7213821957749379,
+      "oof_balanced_accuracy": 0.7333333333333334,
+      "oof_accuracy": 0.765625,
+      "oof_mcc": 0.6206983665278779,
+      "oof_macro_ovr_roc_auc": 0.8498623817343028,
+      "oof_log_loss": 0.8737480552809013,
+      "oof_brier": 0.3854034521446986,
+      "errors": "[]",
+      "h7_f1": 0.7058823529411765,
+      "hm7_f1": 0.5925925925925927,
+      "m7_f1": 0.8656716417910447,
+      "rank_by_mean_outer_macro_f1": 5,
+      "selected": false,
+      "mean_fold_diff_vs_logistic_regression": 0.10416250416250412,
+      "sd_fold_diff": 0.15488715712064025,
+      "folds_better": 4,
+      "folds_worse": 1
+    },
+    "dinov2_logistic_regression": {
+      "model": "dinov2_logistic_regression",
+      "family": "dinov2",
+      "source_run": "dinov2_hybrid",
+      "status": "complete",
+      "outer_fold_macro_f1_mean": 0.6944688644688645,
+      "outer_fold_macro_f1_sd": 0.025793907274880633,
+      "fold1_macro_f1": 0.6532356532356532,
+      "fold2_macro_f1": 0.7023809523809524,
+      "fold3_macro_f1": 0.7047619047619048,
+      "fold4_macro_f1": 0.7222222222222222,
+      "fold5_macro_f1": 0.6897435897435896,
+      "oof_macro_f1": 0.6950881362646069,
+      "oof_balanced_accuracy": 0.707936507936508,
+      "oof_accuracy": 0.75,
+      "oof_mcc": 0.5902988618095352,
+      "oof_macro_ovr_roc_auc": 0.8643897099069514,
+      "oof_log_loss": 0.8346077723537104,
+      "oof_brier": 0.3800427281642921,
+      "errors": "[]",
+      "h7_f1": 0.7878787878787877,
+      "hm7_f1": 0.4444444444444445,
+      "m7_f1": 0.8529411764705883,
+      "rank_by_mean_outer_macro_f1": 6,
+      "selected": false,
+      "mean_fold_diff_vs_logistic_regression": 0.08411773411773411,
+      "sd_fold_diff": 0.06762479061588687,
+      "folds_better": 5,
+      "folds_worse": 0
+    },
+    "logistic_regression": {
+      "model": "logistic_regression",
+      "family": "handcrafted",
+      "source_run": "classical",
+      "status": "complete",
+      "outer_fold_macro_f1_mean": 0.6103511303511304,
+      "outer_fold_macro_f1_sd": 0.05872871492308905,
+      "fold1_macro_f1": 0.5888888888888889,
+      "fold2_macro_f1": 0.6571428571428571,
+      "fold3_macro_f1": 0.5521885521885522,
+      "fold4_macro_f1": 0.5666666666666667,
+      "fold5_macro_f1": 0.6868686868686869,
+      "oof_macro_f1": 0.6214786214786215,
+      "oof_balanced_accuracy": 0.6444444444444444,
+      "oof_accuracy": 0.640625,
+      "oof_mcc": 0.4402666802125199,
+      "oof_macro_ovr_roc_auc": 0.8067034169989835,
+      "oof_log_loss": 0.9986077996600538,
+      "oof_brier": 0.5037836418750407,
+      "errors": "[]",
+      "h7_f1": 0.5945945945945945,
+      "hm7_f1": 0.5714285714285714,
+      "m7_f1": 0.6984126984126985,
+      "rank_by_mean_outer_macro_f1": 7,
+      "selected": false,
+      "mean_fold_diff_vs_logistic_regression": 0.0,
+      "sd_fold_diff": 0.0,
+      "folds_better": 0,
+      "folds_worse": 0
+    },
+    "extra_trees": {
+      "model": "extra_trees",
+      "family": "handcrafted",
+      "source_run": "classical",
+      "status": "complete",
+      "outer_fold_macro_f1_mean": 0.6038048552754435,
+      "outer_fold_macro_f1_sd": 0.16068164334515211,
+      "fold1_macro_f1": 0.7916666666666666,
+      "fold2_macro_f1": 0.6222222222222222,
+      "fold3_macro_f1": 0.5352941176470588,
+      "fold4_macro_f1": 0.37142857142857144,
+      "fold5_macro_f1": 0.6984126984126985,
+      "oof_macro_f1": 0.6222156222156223,
+      "oof_balanced_accuracy": 0.611111111111111,
+      "oof_accuracy": 0.671875,
+      "oof_mcc": 0.434981327323467,
+      "oof_macro_ovr_roc_auc": 0.7773461568535461,
+      "oof_log_loss": 0.8612871739562382,
+      "oof_brier": 0.48818086953775486,
+      "errors": "[]",
+      "h7_f1": 0.5714285714285715,
+      "hm7_f1": 0.5384615384615384,
+      "m7_f1": 0.7567567567567569,
+      "rank_by_mean_outer_macro_f1": 8,
+      "selected": false,
+      "mean_fold_diff_vs_logistic_regression": -0.006546275075686836,
+      "sd_fold_diff": 0.14200405739813027,
+      "folds_better": 2,
+      "folds_worse": 3
+    },
+    "numpy_logistic": {
+      "model": "numpy_logistic",
+      "family": "handcrafted",
+      "source_run": "classical",
+      "status": "complete",
+      "outer_fold_macro_f1_mean": 0.5738816738816739,
+      "outer_fold_macro_f1_sd": 0.13614364933300405,
+      "fold1_macro_f1": 0.4603174603174603,
+      "fold2_macro_f1": 0.7333333333333333,
+      "fold3_macro_f1": 0.4222222222222222,
+      "fold4_macro_f1": 0.5666666666666667,
+      "fold5_macro_f1": 0.6868686868686869,
+      "oof_macro_f1": 0.6002747252747253,
+      "oof_balanced_accuracy": 0.6031746031746031,
+      "oof_accuracy": 0.640625,
+      "oof_mcc": 0.3993465389451256,
+      "oof_macro_ovr_roc_auc": 0.8065087184299008,
+      "oof_log_loss": 0.8689640121285862,
+      "oof_brier": 0.4692997570505606,
+      "errors": "[]",
+      "h7_f1": 0.625,
+      "hm7_f1": 0.4615384615384615,
+      "m7_f1": 0.7142857142857143,
+      "rank_by_mean_outer_macro_f1": 9,
+      "selected": false,
+      "mean_fold_diff_vs_logistic_regression": -0.0364694564694565,
+      "sd_fold_diff": 0.0902451405285328,
+      "folds_better": 1,
+      "folds_worse": 2
+    },
+    "numpy_rbf_kernel_ridge": {
+      "model": "numpy_rbf_kernel_ridge",
+      "family": "handcrafted",
+      "source_run": "classical",
+      "status": "complete",
+      "outer_fold_macro_f1_mean": 0.5681951381951382,
+      "outer_fold_macro_f1_sd": 0.07368371762682414,
+      "fold1_macro_f1": 0.5277777777777778,
+      "fold2_macro_f1": 0.45714285714285713,
+      "fold3_macro_f1": 0.6178266178266179,
+      "fold4_macro_f1": 0.6119658119658119,
+      "fold5_macro_f1": 0.6262626262626262,
+      "oof_macro_f1": 0.5912518853695324,
+      "oof_balanced_accuracy": 0.5952380952380952,
+      "oof_accuracy": 0.625,
+      "oof_mcc": 0.3845123147882535,
+      "oof_macro_ovr_roc_auc": 0.722408319649699,
+      "oof_log_loss": 1.0087669500230045,
+      "oof_brier": 0.6050725587970103,
+      "errors": "[]",
+      "h7_f1": 0.5294117647058824,
+      "hm7_f1": 0.5384615384615384,
+      "m7_f1": 0.7058823529411764,
+      "rank_by_mean_outer_macro_f1": 10,
+      "selected": false,
+      "mean_fold_diff_vs_logistic_regression": -0.04215599215599218,
+      "sd_fold_diff": 0.10592732453866634,
+      "folds_better": 2,
+      "folds_worse": 3
+    },
+    "random_forest": {
+      "model": "random_forest",
+      "family": "handcrafted",
+      "source_run": "classical",
+      "status": "complete",
+      "outer_fold_macro_f1_mean": 0.5421861471861472,
+      "outer_fold_macro_f1_sd": 0.06964369384321313,
+      "fold1_macro_f1": 0.5303030303030303,
+      "fold2_macro_f1": 0.4777777777777778,
+      "fold3_macro_f1": 0.4750000000000001,
+      "fold4_macro_f1": 0.6015873015873016,
+      "fold5_macro_f1": 0.6262626262626262,
+      "oof_macro_f1": 0.5739926739926741,
+      "oof_balanced_accuracy": 0.5857142857142857,
+      "oof_accuracy": 0.609375,
+      "oof_mcc": 0.3764037045814055,
+      "oof_macro_ovr_roc_auc": 0.7622491985299867,
+      "oof_log_loss": 0.9102908603561395,
+      "oof_brier": 0.5196552474455893,
+      "errors": "[]",
+      "h7_f1": 0.5142857142857143,
+      "hm7_f1": 0.5,
+      "m7_f1": 0.7076923076923077,
+      "rank_by_mean_outer_macro_f1": 11,
+      "selected": false,
+      "mean_fold_diff_vs_logistic_regression": -0.06816498316498318,
+      "sd_fold_diff": 0.07619453357505682,
+      "folds_better": 1,
+      "folds_worse": 4
+    },
+    "rbf_svm": {
+      "model": "rbf_svm",
+      "family": "handcrafted",
+      "source_run": "classical",
+      "status": "complete",
+      "outer_fold_macro_f1_mean": 0.5379185193891076,
+      "outer_fold_macro_f1_sd": 0.1669984237766216,
+      "fold1_macro_f1": 0.5352941176470588,
+      "fold2_macro_f1": 0.4821428571428572,
+      "fold3_macro_f1": 0.5777777777777778,
+      "fold4_macro_f1": 0.3162393162393162,
+      "fold5_macro_f1": 0.7781385281385281,
+      "oof_macro_f1": 0.5744997871434654,
+      "oof_balanced_accuracy": 0.5698412698412699,
+      "oof_accuracy": 0.625,
+      "oof_mcc": 0.36290358200567935,
+      "oof_macro_ovr_roc_auc": 0.676979435452342,
+      "oof_log_loss": 0.9328639496474382,
+      "oof_brier": 0.5501585200587831,
+      "errors": "[]",
+      "h7_f1": 0.4827586206896552,
+      "hm7_f1": 0.5185185185185186,
+      "m7_f1": 0.7222222222222223,
+      "rank_by_mean_outer_macro_f1": 12,
+      "selected": false,
+      "mean_fold_diff_vs_logistic_regression": -0.07243261096202272,
+      "sd_fold_diff": 0.14050252140471242,
+      "folds_better": 2,
+      "folds_worse": 3
+    },
+    "linear_svm": {
+      "model": "linear_svm",
+      "family": "handcrafted",
+      "source_run": "classical",
+      "status": "complete",
+      "outer_fold_macro_f1_mean": 0.5264417064417064,
+      "outer_fold_macro_f1_sd": 0.11209359756965902,
+      "fold1_macro_f1": 0.41269841269841273,
+      "fold2_macro_f1": 0.42735042735042733,
+      "fold3_macro_f1": 0.5386243386243387,
+      "fold4_macro_f1": 0.5666666666666667,
+      "fold5_macro_f1": 0.6868686868686869,
+      "oof_macro_f1": 0.5633528265107212,
+      "oof_balanced_accuracy": 0.5873015873015873,
+      "oof_accuracy": 0.59375,
+      "oof_mcc": 0.3655155846832622,
+      "oof_macro_ovr_roc_auc": 0.7823856439127375,
+      "oof_log_loss": 0.8877678404807038,
+      "oof_brier": 0.511500323714838,
+      "errors": "[]",
+      "h7_f1": 0.5789473684210527,
+      "hm7_f1": 0.4444444444444445,
+      "m7_f1": 0.6666666666666665,
+      "rank_by_mean_outer_macro_f1": 13,
+      "selected": false,
+      "mean_fold_diff_vs_logistic_regression": -0.08390942390942391,
+      "sd_fold_diff": 0.11048492598053153,
+      "folds_better": 0,
+      "folds_worse": 3
+    },
+    "hist_gradient_boosting": {
+      "model": "hist_gradient_boosting",
+      "family": "handcrafted",
+      "source_run": "classical",
+      "status": "complete",
+      "outer_fold_macro_f1_mean": 0.5068253968253967,
+      "outer_fold_macro_f1_sd": 0.10021644502206047,
+      "fold1_macro_f1": 0.47222222222222215,
+      "fold2_macro_f1": 0.6190476190476191,
+      "fold3_macro_f1": 0.35555555555555546,
+      "fold4_macro_f1": 0.5634920634920634,
+      "fold5_macro_f1": 0.5238095238095238,
+      "oof_macro_f1": 0.5332551319648094,
+      "oof_balanced_accuracy": 0.5301587301587302,
+      "oof_accuracy": 0.609375,
+      "oof_mcc": 0.3222259018339852,
+      "oof_macro_ovr_roc_auc": 0.7943310657596371,
+      "oof_log_loss": 0.8255377615625026,
+      "oof_brier": 0.4878990962168094,
+      "errors": "[]",
+      "h7_f1": 0.5161290322580646,
+      "hm7_f1": 0.36363636363636365,
+      "m7_f1": 0.72,
+      "rank_by_mean_outer_macro_f1": 14,
+      "selected": false,
+      "mean_fold_diff_vs_logistic_regression": -0.10352573352573358,
+      "sd_fold_diff": 0.08175783585409575,
+      "folds_better": 0,
+      "folds_worse": 5
+    },
+    "majority_baseline": {
+      "model": "majority_baseline",
+      "family": "baseline",
+      "source_run": "classical",
+      "status": "complete",
+      "outer_fold_macro_f1_mean": 0.23578947368421055,
+      "outer_fold_macro_f1_sd": 0.005492096786841569,
+      "fold1_macro_f1": 0.23333333333333336,
+      "fold2_macro_f1": 0.23333333333333336,
+      "fold3_macro_f1": 0.23333333333333336,
+      "fold4_macro_f1": 0.24561403508771928,
+      "fold5_macro_f1": 0.23333333333333336,
+      "oof_macro_f1": 0.2356902356902357,
+      "oof_balanced_accuracy": 0.3333333333333333,
+      "oof_accuracy": 0.546875,
+      "oof_mcc": 0.0,
+      "oof_macro_ovr_roc_auc": 0.48315740089139103,
+      "oof_log_loss": 1.0035084898208357,
+      "oof_brier": 0.5986648285024649,
+      "errors": "[]",
+      "h7_f1": 0.0,
+      "hm7_f1": 0.0,
+      "m7_f1": 0.7070707070707071,
+      "rank_by_mean_outer_macro_f1": 15,
+      "selected": false,
+      "mean_fold_diff_vs_logistic_regression": -0.37456165666691976,
+      "sd_fold_diff": 0.06121652569803433,
+      "folds_better": 0,
+      "folds_worse": 5
+    }
+  },
+  "confusion_matrices": {
+    "majority_baseline": {
+      "labels": [
+        "h7",
+        "hm7",
+        "m7"
+      ],
+      "matrix": [
+        [
+          0,
+          0,
+          15
+        ],
+        [
+          0,
+          0,
+          14
+        ],
+        [
+          0,
+          0,
+          35
+        ]
+      ]
+    },
+    "numpy_logistic": {
+      "labels": [
+        "h7",
+        "hm7",
+        "m7"
+      ],
+      "matrix": [
+        [
+          10,
+          2,
+          3
+        ],
+        [
+          1,
+          6,
+          7
+        ],
+        [
+          6,
+          4,
+          25
+        ]
+      ]
+    },
+    "numpy_rbf_kernel_ridge": {
+      "labels": [
+        "h7",
+        "hm7",
+        "m7"
+      ],
+      "matrix": [
+        [
+          9,
+          1,
+          5
+        ],
+        [
+          3,
+          7,
+          4
+        ],
+        [
+          7,
+          4,
+          24
+        ]
+      ]
+    },
+    "logistic_regression": {
+      "labels": [
+        "h7",
+        "hm7",
+        "m7"
+      ],
+      "matrix": [
+        [
+          11,
+          2,
+          2
+        ],
+        [
+          2,
+          8,
+          4
+        ],
+        [
+          9,
+          4,
+          22
+        ]
+      ]
+    },
+    "linear_svm": {
+      "labels": [
+        "h7",
+        "hm7",
+        "m7"
+      ],
+      "matrix": [
+        [
+          11,
+          3,
+          1
+        ],
+        [
+          2,
+          6,
+          6
+        ],
+        [
+          10,
+          4,
+          21
+        ]
+      ]
+    },
+    "rbf_svm": {
+      "labels": [
+        "h7",
+        "hm7",
+        "m7"
+      ],
+      "matrix": [
+        [
+          7,
+          1,
+          7
+        ],
+        [
+          3,
+          7,
+          4
+        ],
+        [
+          4,
+          5,
+          26
+        ]
+      ]
+    },
+    "random_forest": {
+      "labels": [
+        "h7",
+        "hm7",
+        "m7"
+      ],
+      "matrix": [
+        [
+          9,
+          2,
+          4
+        ],
+        [
+          4,
+          7,
+          3
+        ],
+        [
+          7,
+          5,
+          23
+        ]
+      ]
+    },
+    "extra_trees": {
+      "labels": [
+        "h7",
+        "hm7",
+        "m7"
+      ],
+      "matrix": [
+        [
+          8,
+          1,
+          6
+        ],
+        [
+          2,
+          7,
+          5
+        ],
+        [
+          3,
+          4,
+          28
+        ]
+      ]
+    },
+    "hist_gradient_boosting": {
+      "labels": [
+        "h7",
+        "hm7",
+        "m7"
+      ],
+      "matrix": [
+        [
+          8,
+          1,
+          6
+        ],
+        [
+          3,
+          4,
+          7
+        ],
+        [
+          5,
+          3,
+          27
+        ]
+      ]
+    },
+    "dinov2_logistic_regression": {
+      "labels": [
+        "h7",
+        "hm7",
+        "m7"
+      ],
+      "matrix": [
+        [
+          13,
+          2,
+          0
+        ],
+        [
+          4,
+          6,
+          4
+        ],
+        [
+          1,
+          5,
+          29
+        ]
+      ]
+    },
+    "dinov2_linear_svm": {
+      "labels": [
+        "h7",
+        "hm7",
+        "m7"
+      ],
+      "matrix": [
+        [
+          13,
+          2,
+          0
+        ],
+        [
+          2,
+          6,
+          6
+        ],
+        [
+          0,
+          1,
+          34
+        ]
+      ]
+    },
+    "dinov2_rbf_svm": {
+      "labels": [
+        "h7",
+        "hm7",
+        "m7"
+      ],
+      "matrix": [
+        [
+          13,
+          1,
+          1
+        ],
+        [
+          2,
+          6,
+          6
+        ],
+        [
+          0,
+          1,
+          34
+        ]
+      ]
+    },
+    "hybrid_a_concat_pca_logistic": {
+      "labels": [
+        "h7",
+        "hm7",
+        "m7"
+      ],
+      "matrix": [
+        [
+          12,
+          3,
+          0
+        ],
+        [
+          3,
+          8,
+          3
+        ],
+        [
+          4,
+          2,
+          29
+        ]
+      ]
+    },
+    "hybrid_b_oof_probability_fusion": {
+      "labels": [
+        "h7",
+        "hm7",
+        "m7"
+      ],
+      "matrix": [
+        [
+          13,
+          2,
+          0
+        ],
+        [
+          3,
+          7,
+          4
+        ],
+        [
+          2,
+          1,
+          32
+        ]
+      ]
+    },
+    "hybrid_c_oof_stacking": {
+      "labels": [
+        "h7",
+        "hm7",
+        "m7"
+      ],
+      "matrix": [
+        [
+          13,
+          2,
+          0
+        ],
+        [
+          3,
+          7,
+          4
+        ],
+        [
+          1,
+          3,
+          31
+        ]
+      ]
+    }
+  },
+  "paired_fold_comparison_vs_logistic_regression": {
+    "majority_baseline": {
+      "mean_fold_diff_vs_logistic_regression": -0.37456165666691976,
+      "sd_fold_diff": 0.06121652569803433,
+      "folds_better": 0,
+      "folds_worse": 5,
+      "per_fold_diff": [
+        -0.3555555555555555,
+        -0.42380952380952375,
+        -0.31885521885521884,
+        -0.32105263157894737,
+        -0.45353535353535346
+      ]
+    },
+    "numpy_logistic": {
+      "mean_fold_diff_vs_logistic_regression": -0.0364694564694565,
+      "sd_fold_diff": 0.0902451405285328,
+      "folds_better": 1,
+      "folds_worse": 2,
+      "per_fold_diff": [
+        -0.12857142857142861,
+        0.07619047619047614,
+        -0.12996632996633,
+        0.0,
+        0.0
+      ]
+    },
+    "numpy_rbf_kernel_ridge": {
+      "mean_fold_diff_vs_logistic_regression": -0.04215599215599218,
+      "sd_fold_diff": 0.10592732453866634,
+      "folds_better": 2,
+      "folds_worse": 3,
+      "per_fold_diff": [
+        -0.061111111111111116,
+        -0.2,
+        0.06563806563806562,
+        0.04529914529914525,
+        -0.06060606060606066
+      ]
+    },
+    "logistic_regression": {
+      "mean_fold_diff_vs_logistic_regression": 0.0,
+      "sd_fold_diff": 0.0,
+      "folds_better": 0,
+      "folds_worse": 0,
+      "per_fold_diff": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "linear_svm": {
+      "mean_fold_diff_vs_logistic_regression": -0.08390942390942391,
+      "sd_fold_diff": 0.11048492598053153,
+      "folds_better": 0,
+      "folds_worse": 3,
+      "per_fold_diff": [
+        -0.17619047619047618,
+        -0.2297924297924298,
+        -0.013564213564213556,
+        0.0,
+        0.0
+      ]
+    },
+    "rbf_svm": {
+      "mean_fold_diff_vs_logistic_regression": -0.07243261096202272,
+      "sd_fold_diff": 0.14050252140471242,
+      "folds_better": 2,
+      "folds_worse": 3,
+      "per_fold_diff": [
+        -0.0535947712418301,
+        -0.17499999999999993,
+        0.025589225589225606,
+        -0.2504273504273504,
+        0.09126984126984128
+      ]
+    },
+    "random_forest": {
+      "mean_fold_diff_vs_logistic_regression": -0.06816498316498318,
+      "sd_fold_diff": 0.07619453357505682,
+      "folds_better": 1,
+      "folds_worse": 4,
+      "per_fold_diff": [
+        -0.05858585858585863,
+        -0.17936507936507934,
+        -0.07718855218855214,
+        0.03492063492063491,
+        -0.06060606060606066
+      ]
+    },
+    "extra_trees": {
+      "mean_fold_diff_vs_logistic_regression": -0.006546275075686836,
+      "sd_fold_diff": 0.14200405739813027,
+      "folds_better": 2,
+      "folds_worse": 3,
+      "per_fold_diff": [
+        0.20277777777777772,
+        -0.03492063492063491,
+        -0.01689443454149342,
+        -0.1952380952380952,
+        0.011544011544011634
+      ]
+    },
+    "hist_gradient_boosting": {
+      "mean_fold_diff_vs_logistic_regression": -0.10352573352573358,
+      "sd_fold_diff": 0.08175783585409575,
+      "folds_better": 0,
+      "folds_worse": 5,
+      "per_fold_diff": [
+        -0.11666666666666675,
+        -0.03809523809523807,
+        -0.19663299663299677,
+        -0.0031746031746032743,
+        -0.16305916305916301
+      ]
+    },
+    "dinov2_logistic_regression": {
+      "mean_fold_diff_vs_logistic_regression": 0.08411773411773411,
+      "sd_fold_diff": 0.06762479061588687,
+      "folds_better": 5,
+      "folds_worse": 0,
+      "per_fold_diff": [
+        0.06434676434676434,
+        0.0452380952380953,
+        0.15257335257335258,
+        0.15555555555555556,
+        0.002874902874902774
+      ]
+    },
+    "dinov2_linear_svm": {
+      "mean_fold_diff_vs_logistic_regression": 0.15171236171236172,
+      "sd_fold_diff": 0.10622419750358984,
+      "folds_better": 5,
+      "folds_worse": 0,
+      "per_fold_diff": [
+        0.20277777777777772,
+        0.1063492063492063,
+        0.28908128908128905,
+        0.15555555555555556,
+        0.004797979797979912
+      ]
+    },
+    "dinov2_rbf_svm": {
+      "mean_fold_diff_vs_logistic_regression": 0.15653495741731036,
+      "sd_fold_diff": 0.08088766038086856,
+      "folds_better": 5,
+      "folds_worse": 0,
+      "per_fold_diff": [
+        0.20277777777777772,
+        0.22857142857142854,
+        0.15257335257335258,
+        0.1777777777777778,
+        0.02097445038621515
+      ]
+    },
+    "hybrid_a_concat_pca_logistic": {
+      "mean_fold_diff_vs_logistic_regression": 0.10416250416250412,
+      "sd_fold_diff": 0.15488715712064025,
+      "folds_better": 4,
+      "folds_worse": 1,
+      "per_fold_diff": [
+        0.13015873015873014,
+        0.22857142857142854,
+        -0.1476301476301477,
+        0.22991452991452987,
+        0.07979797979797976
+      ]
+    },
+    "hybrid_b_oof_probability_fusion": {
+      "mean_fold_diff_vs_logistic_regression": 0.13467939467939466,
+      "sd_fold_diff": 0.020087816640898343,
+      "folds_better": 5,
+      "folds_worse": 0,
+      "per_fold_diff": [
+        0.13015873015873014,
+        0.1063492063492063,
+        0.15257335257335258,
+        0.15555555555555556,
+        0.12876012876012866
+      ]
+    },
+    "hybrid_c_oof_stacking": {
+      "mean_fold_diff_vs_logistic_regression": 0.1262789062789062,
+      "sd_fold_diff": 0.0283263789894233,
+      "folds_better": 5,
+      "folds_worse": 0,
+      "per_fold_diff": [
+        0.14444444444444438,
+        0.1063492063492063,
+        0.08755503755503746,
+        0.15555555555555556,
+        0.13749028749028736
+      ]
+    }
+  },
+  "incomplete": [],
+  "source_runs": {
+    "classical": "/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/results/pamr_group_pilot_20261026T105659Z_83b5f61b",
+    "dinov2_hybrid": "/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/results/dinov2_hybrid_20261026_e78cb0/benchmark"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "xgboost": "XGBoost is not installed; HistGradientBoostingClassifier is used as the maintained fallback when scikit-learn is available.",
+  "logistic_regression": "scikit-learn is not installed and package download was unavailable in this environment",
+  "linear_svm": "scikit-learn is not installed and package download was unavailable in this environment",
+  "rbf_svm": "scikit-learn is not installed and package download was unavailable in this environment",
+  "random_forest": "scikit-learn is not installed and package download was unavailable in this environment",
+  "extra_trees": "scikit-learn is not installed and package download was unavailable in this environment",
+  "hist_gradient_boosting": "scikit-learn is not installed and package download was unavailable in this environment",
+  "hybrid_a_handcrafted_plus_embedding": "No compatible local pretrained checkpoint and PyTorch/Transformers runtime are available; hybrid candidates were not evaluated.",
+  "hybrid_b_oof_probability_fusion": "No compatible local pretrained checkpoint and PyTorch/Transformers runtime are available; hybrid candidates were not evaluated.",
+  "hybrid_c_oof_stacking": "No compatible local pretrained checkpoint and PyTorch/Transformers runtime are available; hybrid candidates were not evaluated."
+}

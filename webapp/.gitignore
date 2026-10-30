@@ -1,0 +1,7 @@
+# Local runtime data (SQLite DB, uploads, thumbnails, exports) and secrets never go into git.
+data/
+backend/.env
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+.pytest_cache/

@@ -1,0 +1,122 @@
+{
+  "status": "passed",
+  "comparison": [
+    {
+      "model": "dinov2_logistic_regression",
+      "backend": "sklearn+dinov2",
+      "outer_fold_macro_f1_mean": 0.6944688644688645,
+      "outer_fold_macro_f1_sd": 0.025793907274880633,
+      "oof_macro_f1": 0.6950881362646069,
+      "oof_accuracy": 0.75,
+      "oof_balanced_accuracy": 0.707936507936508,
+      "oof_mcc": 0.5902988618095352,
+      "errors": ""
+    },
+    {
+      "model": "dinov2_linear_svm",
+      "backend": "sklearn+dinov2",
+      "outer_fold_macro_f1_mean": 0.7620634920634921,
+      "outer_fold_macro_f1_sd": 0.058512977889581666,
+      "oof_macro_f1": 0.765024154589372,
+      "oof_accuracy": 0.828125,
+      "oof_balanced_accuracy": 0.7555555555555555,
+      "oof_mcc": 0.7084406640275962,
+      "errors": ""
+    },
+    {
+      "model": "dinov2_rbf_svm",
+      "backend": "sklearn+dinov2",
+      "outer_fold_macro_f1_mean": 0.7668860877684407,
+      "outer_fold_macro_f1_sd": 0.07513875363659442,
+      "oof_macro_f1": 0.7689526847421585,
+      "oof_accuracy": 0.828125,
+      "oof_balanced_accuracy": 0.7555555555555555,
+      "oof_mcc": 0.7098234491810185,
+      "errors": ""
+    },
+    {
+      "model": "hybrid_a_concat_pca_logistic",
+      "backend": "sklearn+dinov2+handcrafted",
+      "outer_fold_macro_f1_mean": 0.7145136345136345,
+      "outer_fold_macro_f1_sd": 0.18361473801845896,
+      "oof_macro_f1": 0.7213821957749379,
+      "oof_accuracy": 0.765625,
+      "oof_balanced_accuracy": 0.7333333333333334,
+      "oof_mcc": 0.6206983665278779,
+      "errors": ""
+    },
+    {
+      "model": "hybrid_b_oof_probability_fusion",
+      "backend": "sklearn+dinov2+handcrafted",
+      "outer_fold_macro_f1_mean": 0.745030525030525,
+      "outer_fold_macro_f1_sd": 0.04511606946648176,
+      "oof_macro_f1": 0.7575401906387822,
+      "oof_accuracy": 0.8125,
+      "oof_balanced_accuracy": 0.7603174603174603,
+      "oof_mcc": 0.6871922704155882,
+      "errors": ""
+    },
+    {
+      "model": "hybrid_c_oof_stacking",
+      "backend": "sklearn+dinov2+handcrafted",
+      "outer_fold_macro_f1_mean": 0.7366300366300366,
+      "outer_fold_macro_f1_sd": 0.06712557627518158,
+      "oof_macro_f1": 0.745558608058608,
+      "oof_accuracy": 0.796875,
+      "oof_balanced_accuracy": 0.7507936507936508,
+      "oof_mcc": 0.6612131218599621,
+      "errors": ""
+    }
+  ]
+}
+{
+  "self_test": "passed",
+  "images": 6,
+  "max_abs_probability_diff": 0.0,
+  "tolerance": 0.0001,
+  "python": "3.12.3",
+  "predictions": [
+    [
+      "h7_01_4fbc39c3c409ecf7.jpg",
+      "h7"
+    ],
+    [
+      "h7_02_a779182faa7ae6b6.jpg",
+      "h7"
+    ],
+    [
+      "hm7_01_9f846f2b5b258bbe.jpg",
+      "hm7"
+    ],
+    [
+      "hm7_02_32b594f57bb2ae7f.jpg",
+      "hm7"
+    ],
+    [
+      "m7_01_c645f37741c8343b.jpg",
+      "m7"
+    ],
+    [
+      "m7_02_65f3a6d789b092d8.jpg",
+      "m7"
+    ]
+  ]
+}
+
+{
+  "selected": "dinov2_linear_svm",
+  "selection": {
+    "rule": "(declared before the DINOv2 results were inspected):\n  1. exclude candidates with any outer-fold error and the majority baseline;\n  2. rank by mean outer-fold macro-F1;\n  3. candidates within 0.01 of the best mean are tied; break ties by lower outer-fold SD,\n     then higher pooled out-of-fold macro-F1, then simpler inputs\n     (handcrafted < DINOv2-only < hybrid).",
+    "tie_margin": 0.01,
+    "best_mean_outer_macro_f1": 0.7668860877684407,
+    "tied_candidates": [
+      "dinov2_linear_svm",
+      "dinov2_rbf_svm"
+    ],
+    "selected_model": "dinov2_linear_svm",
+    "selected_family": "dinov2",
+    "selected_source_run": "dinov2_hybrid"
+  },
+  "bundle": "/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/export/repro_20261026T120615Z/cornea_hpc_pilot_export"
+}
+REPRODUCED

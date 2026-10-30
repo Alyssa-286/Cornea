@@ -1,0 +1,39 @@
+project:
+  name: porcine_cornea_endothelial_classification
+  seed: 42
+  archive: datasets/archive/drive-download-20261026T090122Z-1-001.zip
+  workspace_root: datasets
+  output_root: runs
+  checkpoint_root: checkpoints
+
+tasks:
+  severity:
+    name: four_class_severity
+    classes: [Control, Mild, Moderate, Severe]
+    annotation_template: manifests/severity_labels_template.csv
+    do_not_fit_without_verified_labels: true
+  pilot:
+    name: pamr_experimental_group_folder_classification
+    marker: PAMR
+    folder_classes: [h7, hm7, m7]
+    outer_splits: 5
+    inner_splits: 3
+
+preprocessing:
+  representative_frame_policy: first_frame_only
+  resize: [128, 128]
+  color: preserve_rgb_and_derive_luminance
+  glcm_levels: 16
+  glcm_distances: [1, 2, 4]
+  glcm_angles_degrees: [0, 45, 90, 135]
+  gabor_orientations_degrees: [0, 45, 90, 135]
+  gabor_frequencies: [0.12, 0.22]
+
+embeddings:
+  download_enabled: false
+  priority: [Cell-DINO, DINOv2, ResNet-18, EfficientNet-B0]
+
+evaluation:
+  selection_metric: macro_f1
+  group_by_duplicate_cluster: true
+  biological_group_ids_expected: [animal_id, cornea_id, field_id]

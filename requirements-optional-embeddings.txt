@@ -1,0 +1,4 @@
+# Optional, pinned/pre-cached pretrained representation support.
+torch>=2.4
+transformers>=4.45
+safetensors>=0.4

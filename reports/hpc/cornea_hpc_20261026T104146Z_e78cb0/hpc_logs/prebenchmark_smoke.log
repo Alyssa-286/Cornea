@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "purpose": "pre-benchmark import, decode, serialization and prediction smoke only; not evaluation",
+  "sample_count": 6,
+  "unique_duplicate_groups": 6,
+  "known_source_groups": [
+    "h7",
+    "h7",
+    "hm7",
+    "hm7",
+    "m7",
+    "m7"
+  ],
+  "existing_model_fresh_process_predictions": 6,
+  "fresh_process_runs": 2,
+  "probabilities_finite_and_sum_to_one": true,
+  "fresh_process_outputs_identical": true,
+  "numpy_model_serialization_roundtrip": "passed",
+  "torch_available": false,
+  "versions": {
+    "numpy": "2.5.4",
+    "Pillow": "10.2.0",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "pytest": "9.1.1",
+    "torch": "not installed",
+    "transformers": "not installed"
+  }
+}

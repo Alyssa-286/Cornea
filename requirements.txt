@@ -1,0 +1,6 @@
+numpy>=2.0
+Pillow>=10.0
+matplotlib>=3.8
+PyYAML>=6.0
+scikit-learn>=1.6
+pytest>=8.0

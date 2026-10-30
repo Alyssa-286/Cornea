@@ -1,0 +1,457 @@
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/.venv_clean/lib/python3.12/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+{
+  "selected_model": "logistic_regression",
+  "metrics": {
+    "n": 64,
+    "accuracy": 0.640625,
+    "balanced_accuracy": 0.6444444444444444,
+    "macro_f1": 0.6214786214786215,
+    "mcc": 0.4402666802125199,
+    "per_class": {
+      "h7": {
+        "precision": 0.5,
+        "recall": 0.7333333333333333,
+        "f1": 0.5945945945945945,
+        "specificity": 0.7755102040816326,
+        "support": 15
+      },
+      "hm7": {
+        "precision": 0.5714285714285714,
+        "recall": 0.5714285714285714,
+        "f1": 0.5714285714285714,
+        "specificity": 0.88,
+        "support": 14
+      },
+      "m7": {
+        "precision": 0.7857142857142857,
+        "recall": 0.6285714285714286,
+        "f1": 0.6984126984126985,
+        "specificity": 0.7931034482758621,
+        "support": 35
+      }
+    },
+    "confusion_matrix": [
+      [
+        11,
+        2,
+        2
+      ],
+      [
+        2,
+        8,
+        4
+      ],
+      [
+        9,
+        4,
+        22
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "h7",
+      "hm7",
+      "m7"
+    ],
+    "macro_ovr_roc_auc": 0.8067034169989835,
+    "per_class_roc_auc": {
+      "h7": 0.8312925170068027,
+      "hm7": 0.8242857142857143,
+      "m7": 0.7645320197044335
+    },
+    "log_loss": 0.9986077996600538,
+    "multiclass_brier_score": 0.5037836418750407,
+    "calibration_note": "Probabilities are estimator-native; no post-hoc calibration was fit because fold sample counts are small."
+  },
+  "comparison": [
+    {
+      "model": "majority_baseline",
+      "backend": "numpy",
+      "outer_fold_macro_f1_mean": 0.23578947368421055,
+      "outer_fold_macro_f1_sd": 0.005492096786841569,
+      "oof_macro_f1": 0.2356902356902357,
+      "oof_accuracy": 0.546875,
+      "oof_balanced_accuracy": 0.3333333333333333,
+      "oof_mcc": 0.0,
+      "errors": ""
+    },
+    {
+      "model": "numpy_logistic",
+      "backend": "numpy",
+      "outer_fold_macro_f1_mean": 0.5738816738816739,
+      "outer_fold_macro_f1_sd": 0.13614364933300405,
+      "oof_macro_f1": 0.6002747252747253,
+      "oof_accuracy": 0.640625,
+      "oof_balanced_accuracy": 0.6031746031746031,
+      "oof_mcc": 0.3993465389451256,
+      "errors": ""
+    },
+    {
+      "model": "numpy_rbf_kernel_ridge",
+      "backend": "numpy",
+      "outer_fold_macro_f1_mean": 0.5681951381951382,
+      "outer_fold_macro_f1_sd": 0.07368371762682414,
+      "oof_macro_f1": 0.5912518853695324,
+      "oof_accuracy": 0.625,
+      "oof_balanced_accuracy": 0.5952380952380952,
+      "oof_mcc": 0.3845123147882535,
+      "errors": ""
+    },
+    {
+      "model": "logistic_regression",
+      "backend": "sklearn",
+      "outer_fold_macro_f1_mean": 0.6103511303511304,
+      "outer_fold_macro_f1_sd": 0.05872871492308905,
+      "oof_macro_f1": 0.6214786214786215,
+      "oof_accuracy": 0.640625,
+      "oof_balanced_accuracy": 0.6444444444444444,
+      "oof_mcc": 0.4402666802125199,
+      "errors": ""
+    },
+    {
+      "model": "linear_svm",
+      "backend": "sklearn",
+      "outer_fold_macro_f1_mean": 0.5264417064417064,
+      "outer_fold_macro_f1_sd": 0.11209359756965902,
+      "oof_macro_f1": 0.5633528265107212,
+      "oof_accuracy": 0.59375,
+      "oof_balanced_accuracy": 0.5873015873015873,
+      "oof_mcc": 0.3655155846832622,
+      "errors": ""
+    },
+    {
+      "model": "rbf_svm",
+      "backend": "sklearn",
+      "outer_fold_macro_f1_mean": 0.5379185193891076,
+      "outer_fold_macro_f1_sd": 0.1669984237766216,
+      "oof_macro_f1": 0.5744997871434654,
+      "oof_accuracy": 0.625,
+      "oof_balanced_accuracy": 0.5698412698412699,
+      "oof_mcc": 0.36290358200567935,
+      "errors": ""
+    },
+    {
+      "model": "random_forest",
+      "backend": "sklearn",
+      "outer_fold_macro_f1_mean": 0.5421861471861472,
+      "outer_fold_macro_f1_sd": 0.06964369384321313,
+      "oof_macro_f1": 0.5739926739926741,
+      "oof_accuracy": 0.609375,
+      "oof_balanced_accuracy": 0.5857142857142857,
+      "oof_mcc": 0.3764037045814055,
+      "errors": ""
+    },
+    {
+      "model": "extra_trees",
+      "backend": "sklearn",
+      "outer_fold_macro_f1_mean": 0.6038048552754435,
+      "outer_fold_macro_f1_sd": 0.16068164334515211,
+      "oof_macro_f1": 0.6222156222156223,
+      "oof_accuracy": 0.671875,
+      "oof_balanced_accuracy": 0.611111111111111,
+      "oof_mcc": 0.434981327323467,
+      "errors": ""
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "backend": "sklearn",
+      "outer_fold_macro_f1_mean": 0.5068253968253967,
+      "outer_fold_macro_f1_sd": 0.10021644502206047,
+      "oof_macro_f1": 0.5332551319648094,
+      "oof_accuracy": 0.609375,
+      "oof_balanced_accuracy": 0.5301587301587302,
+      "oof_mcc": 0.3222259018339852,
+      "errors": ""
+    }
+  ],
+  "run_dir": "/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/results/pamr_group_pilot_20261026T105659Z_83b5f61b",
+  "model_path": "/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/results/pamr_group_pilot_20261026T105659Z_83b5f61b/selected_pipeline.pkl"
+}

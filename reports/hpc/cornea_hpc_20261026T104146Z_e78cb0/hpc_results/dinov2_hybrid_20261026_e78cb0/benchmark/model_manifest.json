@@ -1,0 +1,71 @@
+{
+  "task": "PAMR experimental source-group classification (h7/hm7/m7) - DINOv2 and hybrid candidates",
+  "target_definition": "source folder category h7, hm7, or m7; not four-class severity",
+  "class_map": {
+    "h7": 0,
+    "hm7": 1,
+    "m7": 2
+  },
+  "selected_model": "dinov2_rbf_svm",
+  "model_file": "selected_pipeline.pkl",
+  "model_sha256": "0669d267e13f9b177bce5bece2aa72fcc638d8d58b2c74056b5575c4452b1e0f",
+  "preprocessing": {
+    "resize": [
+      128,
+      128
+    ],
+    "resampling": "Pillow LANCZOS",
+    "intensity": "RGB channels converted to float32 in [0,1]; no per-image normalization",
+    "glcm_levels": 16,
+    "glcm_distances": [
+      1,
+      2,
+      4
+    ],
+    "glcm_angles_degrees": [
+      0,
+      45,
+      90,
+      135
+    ],
+    "gabor_orientations_degrees": [
+      0,
+      45,
+      90,
+      135
+    ],
+    "gabor_frequencies_cycles_per_pixel": [
+      0.12,
+      0.22
+    ],
+    "segmentation": "Otsu threshold on maximum RGB fluorescence channel; bright-structure Hu moments only; no cell-instance or polygon segmentation"
+  },
+  "feature_schema_file": "feature_schema.json",
+  "feature_count": 1206,
+  "random_seed": 42,
+  "training_rows": 64,
+  "training_data_fingerprint": "e7aad0695b087fc74f465c8f7eeede25e9192d25d6cfcf6010473559777e2963",
+  "training_data_manifest": "training_manifest.csv",
+  "split_assignments": "split_assignments.csv",
+  "out_of_fold_predictions": "oof_predictions.csv",
+  "checkpoint_provenance": {
+    "model_id": "facebook/dinov2-small",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "safetensors_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+    "license": "Apache-2.0 per model card",
+    "pooling": "concat(CLS token, mean of patch tokens) of Dinov2Model.last_hidden_state (post-layernorm); 2 x 384 = 768 float32",
+    "processor": "AutoImageProcessor (BitImageProcessor, use_fast=False): RGB, resize shortest edge 256 bicubic, center crop 224, ImageNet mean/std"
+  },
+  "limitations": "Exploratory source-folder classification; no biological group IDs; not severity grading and not evidence of clinical readiness.",
+  "feature_layout": {
+    "column_0": "duplicate-group integer code (grouped internal folds only; not a feature)",
+    "handcrafted_columns": [
+      1,
+      438
+    ],
+    "dinov2_columns": [
+      438,
+      1206
+    ]
+  }
+}

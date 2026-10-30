@@ -1,0 +1,62 @@
+{
+  "task": "PAMR experimental-group folder classification pilot",
+  "target_definition": "source folder category h7, hm7, or m7; not four-class severity",
+  "class_map": {
+    "h7": 0,
+    "hm7": 1,
+    "m7": 2
+  },
+  "selected_model": "numpy_logistic",
+  "model_file": "selected_pipeline.pkl",
+  "model_sha256": "74171c2a2259723885e52b932f18eafa68f3aebfce72d0c711b7c58e346021fa",
+  "preprocessing": {
+    "resize": [
+      128,
+      128
+    ],
+    "resampling": "Pillow LANCZOS",
+    "intensity": "RGB channels converted to float32 in [0,1]; no per-image normalization",
+    "glcm_levels": 16,
+    "glcm_distances": [
+      1,
+      2,
+      4
+    ],
+    "glcm_angles_degrees": [
+      0,
+      45,
+      90,
+      135
+    ],
+    "gabor_orientations_degrees": [
+      0,
+      45,
+      90,
+      135
+    ],
+    "gabor_frequencies_cycles_per_pixel": [
+      0.12,
+      0.22
+    ],
+    "segmentation": "Otsu threshold on maximum RGB fluorescence channel; bright-structure Hu moments only; no cell-instance or polygon segmentation"
+  },
+  "feature_schema_file": "feature_schema.json",
+  "feature_count": 437,
+  "random_seed": 42,
+  "training_rows": 64,
+  "training_data_fingerprint": "4379ddd16dd1ad1a9495662946e3b58472295632e9dd4b719762216bcf5863af",
+  "training_data_manifest": "training_manifest.csv",
+  "split_assignments": "split_assignments.csv",
+  "out_of_fold_predictions": "oof_predictions.csv",
+  "checkpoint_provenance": "No pretrained checkpoint used; handcrafted image features only.",
+  "limitations": "Exploratory source-folder classification; no biological group IDs; not severity grading and not evidence of clinical readiness.",
+  "pretrained_embedding_discovery": {
+    "checkpoint_root": "E:\\cornea\\checkpoints",
+    "checkpoints": [],
+    "torch_available": false,
+    "transformers_available": false,
+    "evaluated": false,
+    "reason": "Checkpoint discovery does not load or download model weights."
+  },
+  "pretrained_embeddings_evaluated": false
+}

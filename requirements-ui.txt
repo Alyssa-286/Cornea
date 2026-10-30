@@ -1,0 +1,19 @@
+# CorneaScope dashboard - isolated environment (Python 3.12). Install into a project venv, never globally:
+#   uv venv --python 3.12 .venv_ui
+#   uv pip install --python .venv_ui/Scripts/python.exe -r requirements-ui.txt --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match
+# Model-runtime pins are identical to the exported bundle's requirements.txt so the pickled model loads unchanged.
+numpy==2.5.4
+scikit-learn==1.9.1
+scipy==1.18.1
+Pillow==13.0.0
+matplotlib==3.11.2
+torch==2.14.1
+transformers==4.57.1
+safetensors==0.8.0
+huggingface_hub==0.36.2
+PyYAML>=6.0
+# UI and tests
+streamlit>=1.57,<2
+pandas>=2.2
+altair>=5.4
+pytest>=8

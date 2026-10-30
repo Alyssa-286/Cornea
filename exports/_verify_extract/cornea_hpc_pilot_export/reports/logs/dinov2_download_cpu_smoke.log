@@ -1,0 +1,54 @@
+started_utc=2026-10-26T11:02:23Z
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:00<00:01,  2.87it/s]Fetching 4 files:  50%|█████     | 2/4 [00:00<00:00,  4.39it/s]Fetching 4 files:  75%|███████▌  | 3/4 [00:00<00:00,  3.40it/s]Fetching 4 files: 100%|██████████| 4/4 [00:12<00:00,  3.02s/it]Fetching 4 files: 100%|██████████| 4/4 [00:12<00:00,  3.02s/it]
+{
+  "model_id": "facebook/dinov2-small",
+  "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "license": "Apache-2.0 per model card",
+  "model_card_url": "https://huggingface.co/facebook/dinov2-small/tree/ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "model_card_file": "README.md",
+  "weight_format": "safetensors",
+  "files": {
+    "README.md": {
+      "sha256": "4c20dca454a8e5c670e8de5c7e6040f512aeca5438516f7623eedc4e3b00599c",
+      "bytes": 3033
+    },
+    "config.json": {
+      "sha256": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+      "bytes": 547
+    },
+    "model.safetensors": {
+      "sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+      "bytes": 88249960
+    },
+    "preprocessor_config.json": {
+      "sha256": "14e780d86fa1861f8751f868d7f45425b5feb55c38ca26f152ca5097ab30f828",
+      "bytes": 436
+    }
+  },
+  "downloaded_at_revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+}
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+{
+  "status": "passed",
+  "device": "cpu",
+  "sample": "h7_01_4fbc39c3c409ecf7.jpg",
+  "input_shape": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "last_hidden_state_shape": [
+    1,
+    257,
+    384
+  ],
+  "cls_embedding_shape": [
+    1,
+    384
+  ],
+  "finite": true,
+  "torch_cuda_available": false
+}
+dinov2_download_cpu_smoke_exit=0
+finished_utc=2026-10-26T11:02:39Z

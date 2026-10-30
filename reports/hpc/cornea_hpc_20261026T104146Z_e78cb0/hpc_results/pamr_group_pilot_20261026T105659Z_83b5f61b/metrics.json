@@ -1,0 +1,1423 @@
+{
+  "task": "PAMR experimental-group folder classification pilot",
+  "target_definition": "source folder category h7, hm7, or m7; not four-class severity",
+  "classes": [
+    "h7",
+    "hm7",
+    "m7"
+  ],
+  "sample_count": 64,
+  "class_counts": {
+    "h7": 15,
+    "hm7": 14,
+    "m7": 35
+  },
+  "outer_fold_count": 5,
+  "inner_fold_policy": "up to 3, bounded by per-class group support inside each outer training fold",
+  "grouping": "perceptual/exact duplicate cluster; biological animal/cornea identifiers absent",
+  "selected_model": "logistic_regression",
+  "selected_model_final_fit_parameters": {
+    "C": 0.1
+  },
+  "selected_model_out_of_fold_metrics": {
+    "n": 64,
+    "accuracy": 0.640625,
+    "balanced_accuracy": 0.6444444444444444,
+    "macro_f1": 0.6214786214786215,
+    "mcc": 0.4402666802125199,
+    "per_class": {
+      "h7": {
+        "precision": 0.5,
+        "recall": 0.7333333333333333,
+        "f1": 0.5945945945945945,
+        "specificity": 0.7755102040816326,
+        "support": 15
+      },
+      "hm7": {
+        "precision": 0.5714285714285714,
+        "recall": 0.5714285714285714,
+        "f1": 0.5714285714285714,
+        "specificity": 0.88,
+        "support": 14
+      },
+      "m7": {
+        "precision": 0.7857142857142857,
+        "recall": 0.6285714285714286,
+        "f1": 0.6984126984126985,
+        "specificity": 0.7931034482758621,
+        "support": 35
+      }
+    },
+    "confusion_matrix": [
+      [
+        11,
+        2,
+        2
+      ],
+      [
+        2,
+        8,
+        4
+      ],
+      [
+        9,
+        4,
+        22
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "h7",
+      "hm7",
+      "m7"
+    ],
+    "macro_ovr_roc_auc": 0.8067034169989835,
+    "per_class_roc_auc": {
+      "h7": 0.8312925170068027,
+      "hm7": 0.8242857142857143,
+      "m7": 0.7645320197044335
+    },
+    "log_loss": 0.9986077996600538,
+    "multiclass_brier_score": 0.5037836418750407,
+    "calibration_note": "Probabilities are estimator-native; no post-hoc calibration was fit because fold sample counts are small."
+  },
+  "models": {
+    "majority_baseline": {
+      "outer_fold_macro_f1_mean": 0.23578947368421055,
+      "outer_fold_macro_f1_sd": 0.005492096786841569,
+      "outer_fold_macro_f1_scores": [
+        0.23333333333333336,
+        0.23333333333333336,
+        0.23333333333333336,
+        0.24561403508771928,
+        0.23333333333333336
+      ],
+      "out_of_fold": {
+        "n": 64,
+        "accuracy": 0.546875,
+        "balanced_accuracy": 0.3333333333333333,
+        "macro_f1": 0.2356902356902357,
+        "mcc": 0.0,
+        "per_class": {
+          "h7": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "specificity": 1.0,
+            "support": 15
+          },
+          "hm7": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "specificity": 1.0,
+            "support": 14
+          },
+          "m7": {
+            "precision": 0.546875,
+            "recall": 1.0,
+            "f1": 0.7070707070707071,
+            "specificity": 0.0,
+            "support": 35
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            15
+          ],
+          [
+            0,
+            0,
+            14
+          ],
+          [
+            0,
+            0,
+            35
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "h7",
+          "hm7",
+          "m7"
+        ],
+        "macro_ovr_roc_auc": 0.48315740089139103,
+        "per_class_roc_auc": {
+          "h7": 0.49183673469387756,
+          "hm7": 0.4714285714285714,
+          "m7": 0.4862068965517241
+        },
+        "log_loss": 1.0035084898208357,
+        "multiclass_brier_score": 0.5986648285024649,
+        "calibration_note": "Probabilities are estimator-native; no post-hoc calibration was fit because fold sample counts are small."
+      },
+      "parameters_by_fold": [
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "errors": []
+    },
+    "numpy_logistic": {
+      "outer_fold_macro_f1_mean": 0.5738816738816739,
+      "outer_fold_macro_f1_sd": 0.13614364933300405,
+      "outer_fold_macro_f1_scores": [
+        0.4603174603174603,
+        0.7333333333333333,
+        0.4222222222222222,
+        0.5666666666666667,
+        0.6868686868686869
+      ],
+      "out_of_fold": {
+        "n": 64,
+        "accuracy": 0.640625,
+        "balanced_accuracy": 0.6031746031746031,
+        "macro_f1": 0.6002747252747253,
+        "mcc": 0.3993465389451256,
+        "per_class": {
+          "h7": {
+            "precision": 0.5882352941176471,
+            "recall": 0.6666666666666666,
+            "f1": 0.625,
+            "specificity": 0.8571428571428571,
+            "support": 15
+          },
+          "hm7": {
+            "precision": 0.5,
+            "recall": 0.42857142857142855,
+            "f1": 0.4615384615384615,
+            "specificity": 0.88,
+            "support": 14
+          },
+          "m7": {
+            "precision": 0.7142857142857143,
+            "recall": 0.7142857142857143,
+            "f1": 0.7142857142857143,
+            "specificity": 0.6551724137931034,
+            "support": 35
+          }
+        },
+        "confusion_matrix": [
+          [
+            10,
+            2,
+            3
+          ],
+          [
+            1,
+            6,
+            7
+          ],
+          [
+            6,
+            4,
+            25
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "h7",
+          "hm7",
+          "m7"
+        ],
+        "macro_ovr_roc_auc": 0.8065087184299008,
+        "per_class_roc_auc": {
+          "h7": 0.8272108843537415,
+          "hm7": 0.8228571428571428,
+          "m7": 0.7694581280788177
+        },
+        "log_loss": 0.8689640121285862,
+        "multiclass_brier_score": 0.4692997570505606,
+        "calibration_note": "Probabilities are estimator-native; no post-hoc calibration was fit because fold sample counts are small."
+      },
+      "parameters_by_fold": [
+        {
+          "inverse_regularization": 10.0
+        },
+        {
+          "inverse_regularization": 10.0
+        },
+        {
+          "inverse_regularization": 10.0
+        },
+        {
+          "inverse_regularization": 10.0
+        },
+        {
+          "inverse_regularization": 10.0
+        }
+      ],
+      "errors": []
+    },
+    "numpy_rbf_kernel_ridge": {
+      "outer_fold_macro_f1_mean": 0.5681951381951382,
+      "outer_fold_macro_f1_sd": 0.07368371762682414,
+      "outer_fold_macro_f1_scores": [
+        0.5277777777777778,
+        0.45714285714285713,
+        0.6178266178266179,
+        0.6119658119658119,
+        0.6262626262626262
+      ],
+      "out_of_fold": {
+        "n": 64,
+        "accuracy": 0.625,
+        "balanced_accuracy": 0.5952380952380952,
+        "macro_f1": 0.5912518853695324,
+        "mcc": 0.3845123147882535,
+        "per_class": {
+          "h7": {
+            "precision": 0.47368421052631576,
+            "recall": 0.6,
+            "f1": 0.5294117647058824,
+            "specificity": 0.7959183673469388,
+            "support": 15
+          },
+          "hm7": {
+            "precision": 0.5833333333333334,
+            "recall": 0.5,
+            "f1": 0.5384615384615384,
+            "specificity": 0.9,
+            "support": 14
+          },
+          "m7": {
+            "precision": 0.7272727272727273,
+            "recall": 0.6857142857142857,
+            "f1": 0.7058823529411764,
+            "specificity": 0.6896551724137931,
+            "support": 35
+          }
+        },
+        "confusion_matrix": [
+          [
+            9,
+            1,
+            5
+          ],
+          [
+            3,
+            7,
+            4
+          ],
+          [
+            7,
+            4,
+            24
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "h7",
+          "hm7",
+          "m7"
+        ],
+        "macro_ovr_roc_auc": 0.722408319649699,
+        "per_class_roc_auc": {
+          "h7": 0.7047619047619048,
+          "hm7": 0.7314285714285714,
+          "m7": 0.7310344827586207
+        },
+        "log_loss": 1.0087669500230045,
+        "multiclass_brier_score": 0.6050725587970103,
+        "calibration_note": "Probabilities are estimator-native; no post-hoc calibration was fit because fold sample counts are small."
+      },
+      "parameters_by_fold": [
+        {
+          "gamma": 0.01,
+          "alpha": 1.0
+        },
+        {
+          "gamma": 0.01,
+          "alpha": 0.1
+        },
+        {
+          "gamma": 0.001,
+          "alpha": 0.1
+        },
+        {
+          "gamma": 0.05,
+          "alpha": 0.1
+        },
+        {
+          "gamma": 0.05,
+          "alpha": 0.1
+        }
+      ],
+      "errors": []
+    },
+    "logistic_regression": {
+      "outer_fold_macro_f1_mean": 0.6103511303511304,
+      "outer_fold_macro_f1_sd": 0.05872871492308905,
+      "outer_fold_macro_f1_scores": [
+        0.5888888888888889,
+        0.6571428571428571,
+        0.5521885521885522,
+        0.5666666666666667,
+        0.6868686868686869
+      ],
+      "out_of_fold": {
+        "n": 64,
+        "accuracy": 0.640625,
+        "balanced_accuracy": 0.6444444444444444,
+        "macro_f1": 0.6214786214786215,
+        "mcc": 0.4402666802125199,
+        "per_class": {
+          "h7": {
+            "precision": 0.5,
+            "recall": 0.7333333333333333,
+            "f1": 0.5945945945945945,
+            "specificity": 0.7755102040816326,
+            "support": 15
+          },
+          "hm7": {
+            "precision": 0.5714285714285714,
+            "recall": 0.5714285714285714,
+            "f1": 0.5714285714285714,
+            "specificity": 0.88,
+            "support": 14
+          },
+          "m7": {
+            "precision": 0.7857142857142857,
+            "recall": 0.6285714285714286,
+            "f1": 0.6984126984126985,
+            "specificity": 0.7931034482758621,
+            "support": 35
+          }
+        },
+        "confusion_matrix": [
+          [
+            11,
+            2,
+            2
+          ],
+          [
+            2,
+            8,
+            4
+          ],
+          [
+            9,
+            4,
+            22
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "h7",
+          "hm7",
+          "m7"
+        ],
+        "macro_ovr_roc_auc": 0.8067034169989835,
+        "per_class_roc_auc": {
+          "h7": 0.8312925170068027,
+          "hm7": 0.8242857142857143,
+          "m7": 0.7645320197044335
+        },
+        "log_loss": 0.9986077996600538,
+        "multiclass_brier_score": 0.5037836418750407,
+        "calibration_note": "Probabilities are estimator-native; no post-hoc calibration was fit because fold sample counts are small."
+      },
+      "parameters_by_fold": [
+        {
+          "C": 0.1
+        },
+        {
+          "C": 1.0
+        },
+        {
+          "C": 1.0
+        },
+        {
+          "C": 10.0
+        },
+        {
+          "C": 0.1
+        }
+      ],
+      "errors": []
+    },
+    "linear_svm": {
+      "outer_fold_macro_f1_mean": 0.5264417064417064,
+      "outer_fold_macro_f1_sd": 0.11209359756965902,
+      "outer_fold_macro_f1_scores": [
+        0.41269841269841273,
+        0.42735042735042733,
+        0.5386243386243387,
+        0.5666666666666667,
+        0.6868686868686869
+      ],
+      "out_of_fold": {
+        "n": 64,
+        "accuracy": 0.59375,
+        "balanced_accuracy": 0.5873015873015873,
+        "macro_f1": 0.5633528265107212,
+        "mcc": 0.3655155846832622,
+        "per_class": {
+          "h7": {
+            "precision": 0.4782608695652174,
+            "recall": 0.7333333333333333,
+            "f1": 0.5789473684210527,
+            "specificity": 0.7551020408163265,
+            "support": 15
+          },
+          "hm7": {
+            "precision": 0.46153846153846156,
+            "recall": 0.42857142857142855,
+            "f1": 0.4444444444444445,
+            "specificity": 0.86,
+            "support": 14
+          },
+          "m7": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1": 0.6666666666666665,
+            "specificity": 0.7586206896551724,
+            "support": 35
+          }
+        },
+        "confusion_matrix": [
+          [
+            11,
+            3,
+            1
+          ],
+          [
+            2,
+            6,
+            6
+          ],
+          [
+            10,
+            4,
+            21
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "h7",
+          "hm7",
+          "m7"
+        ],
+        "macro_ovr_roc_auc": 0.7823856439127375,
+        "per_class_roc_auc": {
+          "h7": 0.7918367346938775,
+          "hm7": 0.7957142857142857,
+          "m7": 0.7596059113300493
+        },
+        "log_loss": 0.8877678404807038,
+        "multiclass_brier_score": 0.511500323714838,
+        "calibration_note": "Probabilities are estimator-native; no post-hoc calibration was fit because fold sample counts are small."
+      },
+      "parameters_by_fold": [
+        {
+          "C": 1.0
+        },
+        {
+          "C": 1.0
+        },
+        {
+          "C": 0.1
+        },
+        {
+          "C": 1.0
+        },
+        {
+          "C": 1.0
+        }
+      ],
+      "errors": []
+    },
+    "rbf_svm": {
+      "outer_fold_macro_f1_mean": 0.5379185193891076,
+      "outer_fold_macro_f1_sd": 0.1669984237766216,
+      "outer_fold_macro_f1_scores": [
+        0.5352941176470588,
+        0.4821428571428572,
+        0.5777777777777778,
+        0.3162393162393162,
+        0.7781385281385281
+      ],
+      "out_of_fold": {
+        "n": 64,
+        "accuracy": 0.625,
+        "balanced_accuracy": 0.5698412698412699,
+        "macro_f1": 0.5744997871434654,
+        "mcc": 0.36290358200567935,
+        "per_class": {
+          "h7": {
+            "precision": 0.5,
+            "recall": 0.4666666666666667,
+            "f1": 0.4827586206896552,
+            "specificity": 0.8571428571428571,
+            "support": 15
+          },
+          "hm7": {
+            "precision": 0.5384615384615384,
+            "recall": 0.5,
+            "f1": 0.5185185185185186,
+            "specificity": 0.88,
+            "support": 14
+          },
+          "m7": {
+            "precision": 0.7027027027027027,
+            "recall": 0.7428571428571429,
+            "f1": 0.7222222222222223,
+            "specificity": 0.6206896551724138,
+            "support": 35
+          }
+        },
+        "confusion_matrix": [
+          [
+            7,
+            1,
+            7
+          ],
+          [
+            3,
+            7,
+            4
+          ],
+          [
+            4,
+            5,
+            26
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "h7",
+          "hm7",
+          "m7"
+        ],
+        "macro_ovr_roc_auc": 0.676979435452342,
+        "per_class_roc_auc": {
+          "h7": 0.5319727891156463,
+          "hm7": 0.7728571428571429,
+          "m7": 0.7261083743842365
+        },
+        "log_loss": 0.9328639496474382,
+        "multiclass_brier_score": 0.5501585200587831,
+        "calibration_note": "Probabilities are estimator-native; no post-hoc calibration was fit because fold sample counts are small."
+      },
+      "parameters_by_fold": [
+        {
+          "C": 1.0,
+          "gamma": 0.01
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.01
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.01
+        },
+        {
+          "C": 1.0,
+          "gamma": "scale"
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.01
+        }
+      ],
+      "errors": []
+    },
+    "random_forest": {
+      "outer_fold_macro_f1_mean": 0.5421861471861472,
+      "outer_fold_macro_f1_sd": 0.06964369384321313,
+      "outer_fold_macro_f1_scores": [
+        0.5303030303030303,
+        0.4777777777777778,
+        0.4750000000000001,
+        0.6015873015873016,
+        0.6262626262626262
+      ],
+      "out_of_fold": {
+        "n": 64,
+        "accuracy": 0.609375,
+        "balanced_accuracy": 0.5857142857142857,
+        "macro_f1": 0.5739926739926741,
+        "mcc": 0.3764037045814055,
+        "per_class": {
+          "h7": {
+            "precision": 0.45,
+            "recall": 0.6,
+            "f1": 0.5142857142857143,
+            "specificity": 0.7755102040816326,
+            "support": 15
+          },
+          "hm7": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "specificity": 0.86,
+            "support": 14
+          },
+          "m7": {
+            "precision": 0.7666666666666667,
+            "recall": 0.6571428571428571,
+            "f1": 0.7076923076923077,
+            "specificity": 0.7586206896551724,
+            "support": 35
+          }
+        },
+        "confusion_matrix": [
+          [
+            9,
+            2,
+            4
+          ],
+          [
+            4,
+            7,
+            3
+          ],
+          [
+            7,
+            5,
+            23
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "h7",
+          "hm7",
+          "m7"
+        ],
+        "macro_ovr_roc_auc": 0.7622491985299867,
+        "per_class_roc_auc": {
+          "h7": 0.7197278911564626,
+          "hm7": 0.7635714285714286,
+          "m7": 0.803448275862069
+        },
+        "log_loss": 0.9102908603561395,
+        "multiclass_brier_score": 0.5196552474455893,
+        "calibration_note": "Probabilities are estimator-native; no post-hoc calibration was fit because fold sample counts are small."
+      },
+      "parameters_by_fold": [
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 2
+        },
+        {
+          "max_depth": null,
+          "min_samples_leaf": 1
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 2
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 2
+        },
+        {
+          "max_depth": null,
+          "min_samples_leaf": 1
+        }
+      ],
+      "errors": []
+    },
+    "extra_trees": {
+      "outer_fold_macro_f1_mean": 0.6038048552754435,
+      "outer_fold_macro_f1_sd": 0.16068164334515211,
+      "outer_fold_macro_f1_scores": [
+        0.7916666666666666,
+        0.6222222222222222,
+        0.5352941176470588,
+        0.37142857142857144,
+        0.6984126984126985
+      ],
+      "out_of_fold": {
+        "n": 64,
+        "accuracy": 0.671875,
+        "balanced_accuracy": 0.611111111111111,
+        "macro_f1": 0.6222156222156223,
+        "mcc": 0.434981327323467,
+        "per_class": {
+          "h7": {
+            "precision": 0.6153846153846154,
+            "recall": 0.5333333333333333,
+            "f1": 0.5714285714285715,
+            "specificity": 0.8979591836734694,
+            "support": 15
+          },
+          "hm7": {
+            "precision": 0.5833333333333334,
+            "recall": 0.5,
+            "f1": 0.5384615384615384,
+            "specificity": 0.9,
+            "support": 14
+          },
+          "m7": {
+            "precision": 0.717948717948718,
+            "recall": 0.8,
+            "f1": 0.7567567567567569,
+            "specificity": 0.6206896551724138,
+            "support": 35
+          }
+        },
+        "confusion_matrix": [
+          [
+            8,
+            1,
+            6
+          ],
+          [
+            2,
+            7,
+            5
+          ],
+          [
+            3,
+            4,
+            28
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "h7",
+          "hm7",
+          "m7"
+        ],
+        "macro_ovr_roc_auc": 0.7773461568535461,
+        "per_class_roc_auc": {
+          "h7": 0.7129251700680272,
+          "hm7": 0.8171428571428572,
+          "m7": 0.8019704433497536
+        },
+        "log_loss": 0.8612871739562382,
+        "multiclass_brier_score": 0.48818086953775486,
+        "calibration_note": "Probabilities are estimator-native; no post-hoc calibration was fit because fold sample counts are small."
+      },
+      "parameters_by_fold": [
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 2
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 2
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 2
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 2
+        },
+        {
+          "max_depth": null,
+          "min_samples_leaf": 1
+        }
+      ],
+      "errors": []
+    },
+    "hist_gradient_boosting": {
+      "outer_fold_macro_f1_mean": 0.5068253968253967,
+      "outer_fold_macro_f1_sd": 0.10021644502206047,
+      "outer_fold_macro_f1_scores": [
+        0.47222222222222215,
+        0.6190476190476191,
+        0.35555555555555546,
+        0.5634920634920634,
+        0.5238095238095238
+      ],
+      "out_of_fold": {
+        "n": 64,
+        "accuracy": 0.609375,
+        "balanced_accuracy": 0.5301587301587302,
+        "macro_f1": 0.5332551319648094,
+        "mcc": 0.3222259018339852,
+        "per_class": {
+          "h7": {
+            "precision": 0.5,
+            "recall": 0.5333333333333333,
+            "f1": 0.5161290322580646,
+            "specificity": 0.8367346938775511,
+            "support": 15
+          },
+          "hm7": {
+            "precision": 0.5,
+            "recall": 0.2857142857142857,
+            "f1": 0.36363636363636365,
+            "specificity": 0.92,
+            "support": 14
+          },
+          "m7": {
+            "precision": 0.675,
+            "recall": 0.7714285714285715,
+            "f1": 0.72,
+            "specificity": 0.5517241379310345,
+            "support": 35
+          }
+        },
+        "confusion_matrix": [
+          [
+            8,
+            1,
+            6
+          ],
+          [
+            3,
+            4,
+            7
+          ],
+          [
+            5,
+            3,
+            27
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "h7",
+          "hm7",
+          "m7"
+        ],
+        "macro_ovr_roc_auc": 0.7943310657596371,
+        "per_class_roc_auc": {
+          "h7": 0.7972789115646258,
+          "hm7": 0.8142857142857143,
+          "m7": 0.7714285714285715
+        },
+        "log_loss": 0.8255377615625026,
+        "multiclass_brier_score": 0.4878990962168094,
+        "calibration_note": "Probabilities are estimator-native; no post-hoc calibration was fit because fold sample counts are small."
+      },
+      "parameters_by_fold": [
+        {
+          "max_iter": 100,
+          "l2_regularization": 1.0
+        },
+        {
+          "max_iter": 100,
+          "l2_regularization": 1.0
+        },
+        {
+          "max_iter": 100,
+          "l2_regularization": 1.0
+        },
+        {
+          "max_iter": 100,
+          "l2_regularization": 1.0
+        },
+        {
+          "max_iter": 100,
+          "l2_regularization": 1.0
+        }
+      ],
+      "errors": []
+    }
+  },
+  "limitations": [
+    "This exploratory task predicts folder group only and is not severity grading.",
+    "Images from the same animal/cornea/field could not be grouped because those IDs were not supplied.",
+    "Feature processing uses RGB signals and luminance; no pretrained visual embedding was available locally.",
+    "OOF CV estimates are exploratory; no independent test set or biological grouping metadata was supplied."
+  ],
+  "run_metadata": {
+    "archive": "/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/drive-download-20261026T090122Z-1-001.zip",
+    "archive_sha256": "98b15de57b7fc210934547643fa59027da51df79affb49367b8af0c4c3c92167",
+    "class_counts": {
+      "h7": 15,
+      "hm7": 14,
+      "m7": 35
+    },
+    "excluded_non_pamr_count": 11,
+    "excluded_other_pamr_count": 0,
+    "duplicate_group_class_conflicts": {},
+    "unavailable_requested_candidates": {
+      "xgboost": "XGBoost is not installed; HistGradientBoostingClassifier is used as the maintained fallback when scikit-learn is available.",
+      "hybrid_a_handcrafted_plus_embedding": "No compatible local pretrained checkpoint and PyTorch/Transformers runtime are available; hybrid candidates were not evaluated.",
+      "hybrid_b_oof_probability_fusion": "No compatible local pretrained checkpoint and PyTorch/Transformers runtime are available; hybrid candidates were not evaluated.",
+      "hybrid_c_oof_stacking": "No compatible local pretrained checkpoint and PyTorch/Transformers runtime are available; hybrid candidates were not evaluated."
+    },
+    "pretrained_embedding_discovery": {
+      "checkpoint_root": "/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_final/checkpoints",
+      "checkpoints": [],
+      "torch_available": false,
+      "transformers_available": false,
+      "evaluated": false,
+      "reason": "Checkpoint discovery does not load or download model weights."
+    },
+    "hybrid_candidates_not_evaluated": "No compatible local pretrained checkpoint and PyTorch/Transformers runtime are available; hybrid candidates were not evaluated.",
+    "versions": {
+      "numpy": "2.5.4",
+      "Pillow": "13.0.0",
+      "scikit-learn": "1.9.1",
+      "torch": "not installed",
+      "transformers": "not installed",
+      "matplotlib": "3.11.2"
+    },
+    "feature_names": [
+      "blue_bright_fraction",
+      "blue_entropy",
+      "blue_gabor_o0_f0.12_mean",
+      "blue_gabor_o0_f0.12_q90",
+      "blue_gabor_o0_f0.12_std",
+      "blue_gabor_o0_f0.22_mean",
+      "blue_gabor_o0_f0.22_q90",
+      "blue_gabor_o0_f0.22_std",
+      "blue_gabor_o135_f0.12_mean",
+      "blue_gabor_o135_f0.12_q90",
+      "blue_gabor_o135_f0.12_std",
+      "blue_gabor_o135_f0.22_mean",
+      "blue_gabor_o135_f0.22_q90",
+      "blue_gabor_o135_f0.22_std",
+      "blue_gabor_o45_f0.12_mean",
+      "blue_gabor_o45_f0.12_q90",
+      "blue_gabor_o45_f0.12_std",
+      "blue_gabor_o45_f0.22_mean",
+      "blue_gabor_o45_f0.22_q90",
+      "blue_gabor_o45_f0.22_std",
+      "blue_gabor_o90_f0.12_mean",
+      "blue_gabor_o90_f0.12_q90",
+      "blue_gabor_o90_f0.12_std",
+      "blue_gabor_o90_f0.22_mean",
+      "blue_gabor_o90_f0.22_q90",
+      "blue_gabor_o90_f0.22_std",
+      "blue_glcm_d1_a0_contrast",
+      "blue_glcm_d1_a0_correlation",
+      "blue_glcm_d1_a0_dissimilarity",
+      "blue_glcm_d1_a0_energy",
+      "blue_glcm_d1_a0_entropy",
+      "blue_glcm_d1_a0_homogeneity",
+      "blue_glcm_d1_a135_contrast",
+      "blue_glcm_d1_a135_correlation",
+      "blue_glcm_d1_a135_dissimilarity",
+      "blue_glcm_d1_a135_energy",
+      "blue_glcm_d1_a135_entropy",
+      "blue_glcm_d1_a135_homogeneity",
+      "blue_glcm_d1_a45_contrast",
+      "blue_glcm_d1_a45_correlation",
+      "blue_glcm_d1_a45_dissimilarity",
+      "blue_glcm_d1_a45_energy",
+      "blue_glcm_d1_a45_entropy",
+      "blue_glcm_d1_a45_homogeneity",
+      "blue_glcm_d1_a90_contrast",
+      "blue_glcm_d1_a90_correlation",
+      "blue_glcm_d1_a90_dissimilarity",
+      "blue_glcm_d1_a90_energy",
+      "blue_glcm_d1_a90_entropy",
+      "blue_glcm_d1_a90_homogeneity",
+      "blue_glcm_d2_a0_contrast",
+      "blue_glcm_d2_a0_correlation",
+      "blue_glcm_d2_a0_dissimilarity",
+      "blue_glcm_d2_a0_energy",
+      "blue_glcm_d2_a0_entropy",
+      "blue_glcm_d2_a0_homogeneity",
+      "blue_glcm_d2_a135_contrast",
+      "blue_glcm_d2_a135_correlation",
+      "blue_glcm_d2_a135_dissimilarity",
+      "blue_glcm_d2_a135_energy",
+      "blue_glcm_d2_a135_entropy",
+      "blue_glcm_d2_a135_homogeneity",
+      "blue_glcm_d2_a45_contrast",
+      "blue_glcm_d2_a45_correlation",
+      "blue_glcm_d2_a45_dissimilarity",
+      "blue_glcm_d2_a45_energy",
+      "blue_glcm_d2_a45_entropy",
+      "blue_glcm_d2_a45_homogeneity",
+      "blue_glcm_d2_a90_contrast",
+      "blue_glcm_d2_a90_correlation",
+      "blue_glcm_d2_a90_dissimilarity",
+      "blue_glcm_d2_a90_energy",
+      "blue_glcm_d2_a90_entropy",
+      "blue_glcm_d2_a90_homogeneity",
+      "blue_glcm_d4_a0_contrast",
+      "blue_glcm_d4_a0_correlation",
+      "blue_glcm_d4_a0_dissimilarity",
+      "blue_glcm_d4_a0_energy",
+      "blue_glcm_d4_a0_entropy",
+      "blue_glcm_d4_a0_homogeneity",
+      "blue_glcm_d4_a135_contrast",
+      "blue_glcm_d4_a135_correlation",
+      "blue_glcm_d4_a135_dissimilarity",
+      "blue_glcm_d4_a135_energy",
+      "blue_glcm_d4_a135_entropy",
+      "blue_glcm_d4_a135_homogeneity",
+      "blue_glcm_d4_a45_contrast",
+      "blue_glcm_d4_a45_correlation",
+      "blue_glcm_d4_a45_dissimilarity",
+      "blue_glcm_d4_a45_energy",
+      "blue_glcm_d4_a45_entropy",
+      "blue_glcm_d4_a45_homogeneity",
+      "blue_glcm_d4_a90_contrast",
+      "blue_glcm_d4_a90_correlation",
+      "blue_glcm_d4_a90_dissimilarity",
+      "blue_glcm_d4_a90_energy",
+      "blue_glcm_d4_a90_entropy",
+      "blue_glcm_d4_a90_homogeneity",
+      "blue_max",
+      "blue_mean",
+      "blue_min",
+      "blue_q10",
+      "blue_q25",
+      "blue_q50",
+      "blue_q75",
+      "blue_q90",
+      "blue_std",
+      "bright_structure_hu_1",
+      "bright_structure_hu_2",
+      "bright_structure_hu_3",
+      "bright_structure_hu_4",
+      "bright_structure_hu_5",
+      "bright_structure_hu_6",
+      "bright_structure_hu_7",
+      "bright_structure_occupancy",
+      "bright_structure_threshold",
+      "green_bright_fraction",
+      "green_entropy",
+      "green_gabor_o0_f0.12_mean",
+      "green_gabor_o0_f0.12_q90",
+      "green_gabor_o0_f0.12_std",
+      "green_gabor_o0_f0.22_mean",
+      "green_gabor_o0_f0.22_q90",
+      "green_gabor_o0_f0.22_std",
+      "green_gabor_o135_f0.12_mean",
+      "green_gabor_o135_f0.12_q90",
+      "green_gabor_o135_f0.12_std",
+      "green_gabor_o135_f0.22_mean",
+      "green_gabor_o135_f0.22_q90",
+      "green_gabor_o135_f0.22_std",
+      "green_gabor_o45_f0.12_mean",
+      "green_gabor_o45_f0.12_q90",
+      "green_gabor_o45_f0.12_std",
+      "green_gabor_o45_f0.22_mean",
+      "green_gabor_o45_f0.22_q90",
+      "green_gabor_o45_f0.22_std",
+      "green_gabor_o90_f0.12_mean",
+      "green_gabor_o90_f0.12_q90",
+      "green_gabor_o90_f0.12_std",
+      "green_gabor_o90_f0.22_mean",
+      "green_gabor_o90_f0.22_q90",
+      "green_gabor_o90_f0.22_std",
+      "green_glcm_d1_a0_contrast",
+      "green_glcm_d1_a0_correlation",
+      "green_glcm_d1_a0_dissimilarity",
+      "green_glcm_d1_a0_energy",
+      "green_glcm_d1_a0_entropy",
+      "green_glcm_d1_a0_homogeneity",
+      "green_glcm_d1_a135_contrast",
+      "green_glcm_d1_a135_correlation",
+      "green_glcm_d1_a135_dissimilarity",
+      "green_glcm_d1_a135_energy",
+      "green_glcm_d1_a135_entropy",
+      "green_glcm_d1_a135_homogeneity",
+      "green_glcm_d1_a45_contrast",
+      "green_glcm_d1_a45_correlation",
+      "green_glcm_d1_a45_dissimilarity",
+      "green_glcm_d1_a45_energy",
+      "green_glcm_d1_a45_entropy",
+      "green_glcm_d1_a45_homogeneity",
+      "green_glcm_d1_a90_contrast",
+      "green_glcm_d1_a90_correlation",
+      "green_glcm_d1_a90_dissimilarity",
+      "green_glcm_d1_a90_energy",
+      "green_glcm_d1_a90_entropy",
+      "green_glcm_d1_a90_homogeneity",
+      "green_glcm_d2_a0_contrast",
+      "green_glcm_d2_a0_correlation",
+      "green_glcm_d2_a0_dissimilarity",
+      "green_glcm_d2_a0_energy",
+      "green_glcm_d2_a0_entropy",
+      "green_glcm_d2_a0_homogeneity",
+      "green_glcm_d2_a135_contrast",
+      "green_glcm_d2_a135_correlation",
+      "green_glcm_d2_a135_dissimilarity",
+      "green_glcm_d2_a135_energy",
+      "green_glcm_d2_a135_entropy",
+      "green_glcm_d2_a135_homogeneity",
+      "green_glcm_d2_a45_contrast",
+      "green_glcm_d2_a45_correlation",
+      "green_glcm_d2_a45_dissimilarity",
+      "green_glcm_d2_a45_energy",
+      "green_glcm_d2_a45_entropy",
+      "green_glcm_d2_a45_homogeneity",
+      "green_glcm_d2_a90_contrast",
+      "green_glcm_d2_a90_correlation",
+      "green_glcm_d2_a90_dissimilarity",
+      "green_glcm_d2_a90_energy",
+      "green_glcm_d2_a90_entropy",
+      "green_glcm_d2_a90_homogeneity",
+      "green_glcm_d4_a0_contrast",
+      "green_glcm_d4_a0_correlation",
+      "green_glcm_d4_a0_dissimilarity",
+      "green_glcm_d4_a0_energy",
+      "green_glcm_d4_a0_entropy",
+      "green_glcm_d4_a0_homogeneity",
+      "green_glcm_d4_a135_contrast",
+      "green_glcm_d4_a135_correlation",
+      "green_glcm_d4_a135_dissimilarity",
+      "green_glcm_d4_a135_energy",
+      "green_glcm_d4_a135_entropy",
+      "green_glcm_d4_a135_homogeneity",
+      "green_glcm_d4_a45_contrast",
+      "green_glcm_d4_a45_correlation",
+      "green_glcm_d4_a45_dissimilarity",
+      "green_glcm_d4_a45_energy",
+      "green_glcm_d4_a45_entropy",
+      "green_glcm_d4_a45_homogeneity",
+      "green_glcm_d4_a90_contrast",
+      "green_glcm_d4_a90_correlation",
+      "green_glcm_d4_a90_dissimilarity",
+      "green_glcm_d4_a90_energy",
+      "green_glcm_d4_a90_entropy",
+      "green_glcm_d4_a90_homogeneity",
+      "green_max",
+      "green_mean",
+      "green_min",
+      "green_q10",
+      "green_q25",
+      "green_q50",
+      "green_q75",
+      "green_q90",
+      "green_std",
+      "luminance_bright_fraction",
+      "luminance_entropy",
+      "luminance_gabor_o0_f0.12_mean",
+      "luminance_gabor_o0_f0.12_q90",
+      "luminance_gabor_o0_f0.12_std",
+      "luminance_gabor_o0_f0.22_mean",
+      "luminance_gabor_o0_f0.22_q90",
+      "luminance_gabor_o0_f0.22_std",
+      "luminance_gabor_o135_f0.12_mean",
+      "luminance_gabor_o135_f0.12_q90",
+      "luminance_gabor_o135_f0.12_std",
+      "luminance_gabor_o135_f0.22_mean",
+      "luminance_gabor_o135_f0.22_q90",
+      "luminance_gabor_o135_f0.22_std",
+      "luminance_gabor_o45_f0.12_mean",
+      "luminance_gabor_o45_f0.12_q90",
+      "luminance_gabor_o45_f0.12_std",
+      "luminance_gabor_o45_f0.22_mean",
+      "luminance_gabor_o45_f0.22_q90",
+      "luminance_gabor_o45_f0.22_std",
+      "luminance_gabor_o90_f0.12_mean",
+      "luminance_gabor_o90_f0.12_q90",
+      "luminance_gabor_o90_f0.12_std",
+      "luminance_gabor_o90_f0.22_mean",
+      "luminance_gabor_o90_f0.22_q90",
+      "luminance_gabor_o90_f0.22_std",
+      "luminance_glcm_d1_a0_contrast",
+      "luminance_glcm_d1_a0_correlation",
+      "luminance_glcm_d1_a0_dissimilarity",
+      "luminance_glcm_d1_a0_energy",
+      "luminance_glcm_d1_a0_entropy",
+      "luminance_glcm_d1_a0_homogeneity",
+      "luminance_glcm_d1_a135_contrast",
+      "luminance_glcm_d1_a135_correlation",
+      "luminance_glcm_d1_a135_dissimilarity",
+      "luminance_glcm_d1_a135_energy",
+      "luminance_glcm_d1_a135_entropy",
+      "luminance_glcm_d1_a135_homogeneity",
+      "luminance_glcm_d1_a45_contrast",
+      "luminance_glcm_d1_a45_correlation",
+      "luminance_glcm_d1_a45_dissimilarity",
+      "luminance_glcm_d1_a45_energy",
+      "luminance_glcm_d1_a45_entropy",
+      "luminance_glcm_d1_a45_homogeneity",
+      "luminance_glcm_d1_a90_contrast",
+      "luminance_glcm_d1_a90_correlation",
+      "luminance_glcm_d1_a90_dissimilarity",
+      "luminance_glcm_d1_a90_energy",
+      "luminance_glcm_d1_a90_entropy",
+      "luminance_glcm_d1_a90_homogeneity",
+      "luminance_glcm_d2_a0_contrast",
+      "luminance_glcm_d2_a0_correlation",
+      "luminance_glcm_d2_a0_dissimilarity",
+      "luminance_glcm_d2_a0_energy",
+      "luminance_glcm_d2_a0_entropy",
+      "luminance_glcm_d2_a0_homogeneity",
+      "luminance_glcm_d2_a135_contrast",
+      "luminance_glcm_d2_a135_correlation",
+      "luminance_glcm_d2_a135_dissimilarity",
+      "luminance_glcm_d2_a135_energy",
+      "luminance_glcm_d2_a135_entropy",
+      "luminance_glcm_d2_a135_homogeneity",
+      "luminance_glcm_d2_a45_contrast",
+      "luminance_glcm_d2_a45_correlation",
+      "luminance_glcm_d2_a45_dissimilarity",
+      "luminance_glcm_d2_a45_energy",
+      "luminance_glcm_d2_a45_entropy",
+      "luminance_glcm_d2_a45_homogeneity",
+      "luminance_glcm_d2_a90_contrast",
+      "luminance_glcm_d2_a90_correlation",
+      "luminance_glcm_d2_a90_dissimilarity",
+      "luminance_glcm_d2_a90_energy",
+      "luminance_glcm_d2_a90_entropy",
+      "luminance_glcm_d2_a90_homogeneity",
+      "luminance_glcm_d4_a0_contrast",
+      "luminance_glcm_d4_a0_correlation",
+      "luminance_glcm_d4_a0_dissimilarity",
+      "luminance_glcm_d4_a0_energy",
+      "luminance_glcm_d4_a0_entropy",
+      "luminance_glcm_d4_a0_homogeneity",
+      "luminance_glcm_d4_a135_contrast",
+      "luminance_glcm_d4_a135_correlation",
+      "luminance_glcm_d4_a135_dissimilarity",
+      "luminance_glcm_d4_a135_energy",
+      "luminance_glcm_d4_a135_entropy",
+      "luminance_glcm_d4_a135_homogeneity",
+      "luminance_glcm_d4_a45_contrast",
+      "luminance_glcm_d4_a45_correlation",
+      "luminance_glcm_d4_a45_dissimilarity",
+      "luminance_glcm_d4_a45_energy",
+      "luminance_glcm_d4_a45_entropy",
+      "luminance_glcm_d4_a45_homogeneity",
+      "luminance_glcm_d4_a90_contrast",
+      "luminance_glcm_d4_a90_correlation",
+      "luminance_glcm_d4_a90_dissimilarity",
+      "luminance_glcm_d4_a90_energy",
+      "luminance_glcm_d4_a90_entropy",
+      "luminance_glcm_d4_a90_homogeneity",
+      "luminance_max",
+      "luminance_mean",
+      "luminance_min",
+      "luminance_q10",
+      "luminance_q25",
+      "luminance_q50",
+      "luminance_q75",
+      "luminance_q90",
+      "luminance_std",
+      "red_bright_fraction",
+      "red_entropy",
+      "red_gabor_o0_f0.12_mean",
+      "red_gabor_o0_f0.12_q90",
+      "red_gabor_o0_f0.12_std",
+      "red_gabor_o0_f0.22_mean",
+      "red_gabor_o0_f0.22_q90",
+      "red_gabor_o0_f0.22_std",
+      "red_gabor_o135_f0.12_mean",
+      "red_gabor_o135_f0.12_q90",
+      "red_gabor_o135_f0.12_std",
+      "red_gabor_o135_f0.22_mean",
+      "red_gabor_o135_f0.22_q90",
+      "red_gabor_o135_f0.22_std",
+      "red_gabor_o45_f0.12_mean",
+      "red_gabor_o45_f0.12_q90",
+      "red_gabor_o45_f0.12_std",
+      "red_gabor_o45_f0.22_mean",
+      "red_gabor_o45_f0.22_q90",
+      "red_gabor_o45_f0.22_std",
+      "red_gabor_o90_f0.12_mean",
+      "red_gabor_o90_f0.12_q90",
+      "red_gabor_o90_f0.12_std",
+      "red_gabor_o90_f0.22_mean",
+      "red_gabor_o90_f0.22_q90",
+      "red_gabor_o90_f0.22_std",
+      "red_glcm_d1_a0_contrast",
+      "red_glcm_d1_a0_correlation",
+      "red_glcm_d1_a0_dissimilarity",
+      "red_glcm_d1_a0_energy",
+      "red_glcm_d1_a0_entropy",
+      "red_glcm_d1_a0_homogeneity",
+      "red_glcm_d1_a135_contrast",
+      "red_glcm_d1_a135_correlation",
+      "red_glcm_d1_a135_dissimilarity",
+      "red_glcm_d1_a135_energy",
+      "red_glcm_d1_a135_entropy",
+      "red_glcm_d1_a135_homogeneity",
+      "red_glcm_d1_a45_contrast",
+      "red_glcm_d1_a45_correlation",
+      "red_glcm_d1_a45_dissimilarity",
+      "red_glcm_d1_a45_energy",
+      "red_glcm_d1_a45_entropy",
+      "red_glcm_d1_a45_homogeneity",
+      "red_glcm_d1_a90_contrast",
+      "red_glcm_d1_a90_correlation",
+      "red_glcm_d1_a90_dissimilarity",
+      "red_glcm_d1_a90_energy",
+      "red_glcm_d1_a90_entropy",
+      "red_glcm_d1_a90_homogeneity",
+      "red_glcm_d2_a0_contrast",
+      "red_glcm_d2_a0_correlation",
+      "red_glcm_d2_a0_dissimilarity",
+      "red_glcm_d2_a0_energy",
+      "red_glcm_d2_a0_entropy",
+      "red_glcm_d2_a0_homogeneity",
+      "red_glcm_d2_a135_contrast",
+      "red_glcm_d2_a135_correlation",
+      "red_glcm_d2_a135_dissimilarity",
+      "red_glcm_d2_a135_energy",
+      "red_glcm_d2_a135_entropy",
+      "red_glcm_d2_a135_homogeneity",
+      "red_glcm_d2_a45_contrast",
+      "red_glcm_d2_a45_correlation",
+      "red_glcm_d2_a45_dissimilarity",
+      "red_glcm_d2_a45_energy",
+      "red_glcm_d2_a45_entropy",
+      "red_glcm_d2_a45_homogeneity",
+      "red_glcm_d2_a90_contrast",
+      "red_glcm_d2_a90_correlation",
+      "red_glcm_d2_a90_dissimilarity",
+      "red_glcm_d2_a90_energy",
+      "red_glcm_d2_a90_entropy",
+      "red_glcm_d2_a90_homogeneity",
+      "red_glcm_d4_a0_contrast",
+      "red_glcm_d4_a0_correlation",
+      "red_glcm_d4_a0_dissimilarity",
+      "red_glcm_d4_a0_energy",
+      "red_glcm_d4_a0_entropy",
+      "red_glcm_d4_a0_homogeneity",
+      "red_glcm_d4_a135_contrast",
+      "red_glcm_d4_a135_correlation",
+      "red_glcm_d4_a135_dissimilarity",
+      "red_glcm_d4_a135_energy",
+      "red_glcm_d4_a135_entropy",
+      "red_glcm_d4_a135_homogeneity",
+      "red_glcm_d4_a45_contrast",
+      "red_glcm_d4_a45_correlation",
+      "red_glcm_d4_a45_dissimilarity",
+      "red_glcm_d4_a45_energy",
+      "red_glcm_d4_a45_entropy",
+      "red_glcm_d4_a45_homogeneity",
+      "red_glcm_d4_a90_contrast",
+      "red_glcm_d4_a90_correlation",
+      "red_glcm_d4_a90_dissimilarity",
+      "red_glcm_d4_a90_energy",
+      "red_glcm_d4_a90_entropy",
+      "red_glcm_d4_a90_homogeneity",
+      "red_max",
+      "red_mean",
+      "red_min",
+      "red_q10",
+      "red_q25",
+      "red_q50",
+      "red_q75",
+      "red_q90",
+      "red_std"
+    ],
+    "feature_config": {
+      "resize": [
+        128,
+        128
+      ],
+      "resampling": "Pillow LANCZOS",
+      "intensity": "RGB channels converted to float32 in [0,1]; no per-image normalization",
+      "glcm_levels": 16,
+      "glcm_distances": [
+        1,
+        2,
+        4
+      ],
+      "glcm_angles_degrees": [
+        0,
+        45,
+        90,
+        135
+      ],
+      "gabor_orientations_degrees": [
+        0,
+        45,
+        90,
+        135
+      ],
+      "gabor_frequencies_cycles_per_pixel": [
+        0.12,
+        0.22
+      ],
+      "segmentation": "Otsu threshold on maximum RGB fluorescence channel; bright-structure Hu moments only; no cell-instance or polygon segmentation"
+    },
+    "segmentation_failure_count": 0,
+    "training_hardware": "SIT compute node sit-gpu; CPU-only training because nvidia-smi reported NVIDIA driver/library mismatch; no usable CUDA runtime"
+  }
+}

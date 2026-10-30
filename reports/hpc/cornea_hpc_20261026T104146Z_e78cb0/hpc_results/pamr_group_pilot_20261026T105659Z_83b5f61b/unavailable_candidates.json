@@ -1,0 +1,6 @@
+{
+  "xgboost": "XGBoost is not installed; HistGradientBoostingClassifier is used as the maintained fallback when scikit-learn is available.",
+  "hybrid_a_handcrafted_plus_embedding": "No compatible local pretrained checkpoint and PyTorch/Transformers runtime are available; hybrid candidates were not evaluated.",
+  "hybrid_b_oof_probability_fusion": "No compatible local pretrained checkpoint and PyTorch/Transformers runtime are available; hybrid candidates were not evaluated.",
+  "hybrid_c_oof_stacking": "No compatible local pretrained checkpoint and PyTorch/Transformers runtime are available; hybrid candidates were not evaluated."
+}

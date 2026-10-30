@@ -1,0 +1,9 @@
+{
+  "classes": {
+    "h7": 0,
+    "hm7": 1,
+    "m7": 2
+  },
+  "target": "experimental source group (PAMR/Hypo/7 day hypo folder h7, hm7, m7)",
+  "not_severity": "These are NOT Control/Mild/Moderate/Severe damage-severity labels."
+}

@@ -1,0 +1,52 @@
+job_started_utc=2026-10-26T12:03:46Z host=sit-gpu slurm_job=3540
+{
+  "self_test": "passed",
+  "images": 6,
+  "max_abs_probability_diff": 0.0,
+  "tolerance": 0.0001,
+  "python": "3.12.3",
+  "predictions": [
+    [
+      "h7_01_4fbc39c3c409ecf7.jpg",
+      "h7"
+    ],
+    [
+      "h7_02_a779182faa7ae6b6.jpg",
+      "h7"
+    ],
+    [
+      "hm7_01_9f846f2b5b258bbe.jpg",
+      "hm7"
+    ],
+    [
+      "hm7_02_32b594f57bb2ae7f.jpg",
+      "hm7"
+    ],
+    [
+      "m7_01_c645f37741c8343b.jpg",
+      "m7"
+    ],
+    [
+      "m7_02_65f3a6d789b092d8.jpg",
+      "m7"
+    ]
+  ]
+}
+
+{
+  "selected": "dinov2_linear_svm",
+  "selection": {
+    "rule": "(declared before the DINOv2 results were inspected):\n  1. exclude candidates with any outer-fold error and the majority baseline;\n  2. rank by mean outer-fold macro-F1;\n  3. candidates within 0.01 of the best mean are tied; break ties by lower outer-fold SD,\n     then higher pooled out-of-fold macro-F1, then simpler inputs\n     (handcrafted < DINOv2-only < hybrid).",
+    "tie_margin": 0.01,
+    "best_mean_outer_macro_f1": 0.7668860877684407,
+    "tied_candidates": [
+      "dinov2_linear_svm",
+      "dinov2_rbf_svm"
+    ],
+    "selected_model": "dinov2_linear_svm",
+    "selected_family": "dinov2",
+    "selected_source_run": "dinov2_hybrid"
+  },
+  "bundle": "/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/export/cornea_hpc_pilot_export"
+}
+job_exit_code=0

@@ -1,0 +1,62 @@
+{
+  "bundle_created_utc": "2026-10-26T12:03:47.444524+00:00",
+  "task": "PAMR experimental source-group classification (h7/hm7/m7)",
+  "not_for": "four-class damage-severity grading; clinical use",
+  "selected_model": "dinov2_linear_svm",
+  "family": "dinov2",
+  "model_file": "model/selected_model.pkl",
+  "model_sha256": "b03298d1a2ee3a9c829421af2ef622b674eacbebc937bebd046710e29a4aea64",
+  "python_class": "cornea_embed_models.EmbeddingOnly",
+  "training_rows": 64,
+  "class_counts": {
+    "h7": 15,
+    "hm7": 14,
+    "m7": 35
+  },
+  "training_manifest_sha256": "b362990d21d2e1488f101d9a4eeb09120e866ab3a303aa64bc0ff85723bf987e",
+  "archive_sha256": "98b15de57b7fc210934547643fa59027da51df79affb49367b8af0c4c3c92167",
+  "source_runs": {
+    "classical": "/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/results/pamr_group_pilot_20261026T105659Z_83b5f61b",
+    "dinov2_hybrid": "/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/results/dinov2_hybrid_20261026_e78cb0/benchmark"
+  },
+  "refit_matches_source_run_artifact": null,
+  "checkpoint": {
+    "model_id": "facebook/dinov2-small",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "license": "Apache-2.0 per model card",
+    "model_card_url": "https://huggingface.co/facebook/dinov2-small/tree/ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "model_card_file": "README.md",
+    "weight_format": "safetensors",
+    "files": {
+      "README.md": {
+        "sha256": "4c20dca454a8e5c670e8de5c7e6040f512aeca5438516f7623eedc4e3b00599c",
+        "bytes": 3033
+      },
+      "config.json": {
+        "sha256": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+        "bytes": 547
+      },
+      "model.safetensors": {
+        "sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+        "bytes": 88249960
+      },
+      "preprocessor_config.json": {
+        "sha256": "14e780d86fa1861f8751f868d7f45425b5feb55c38ca26f152ca5097ab30f828",
+        "bytes": 436
+      }
+    },
+    "downloaded_at_revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+  },
+  "versions_at_export": {
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "Pillow": "13.0.0",
+    "matplotlib": "3.11.2",
+    "torch": "2.14.1+cpu",
+    "transformers": "4.57.1",
+    "safetensors": "0.8.0",
+    "huggingface_hub": "0.36.2"
+  },
+  "python_at_export": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+}

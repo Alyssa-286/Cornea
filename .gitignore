@@ -1,0 +1,25 @@
+# Environments (recreate with the setup instructions)
+.venv*/
+exports/.venv_local_verify/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets
+.env
+webapp/backend/.env
+
+# Runtime / generated
+app_data/
+webapp/data/
+webapp/frontend/node_modules/
+webapp/frontend/dist/
+checkpoints/
+
+# OS / editor noise
+.freebuff/
+~$*
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cornea-microscopy-ml"
+version = "0.1.0"
+description = "Reproducible microscopy feature, classification and data-audit tools"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "Pillow>=9.0", "matplotlib>=3.7", "PyYAML>=6.0"]
+
+[project.optional-dependencies]
+classical = ["scikit-learn>=1.6"]
+embeddings = ["torch>=2.4", "transformers>=4.45", "safetensors>=0.4"]
+test = ["pytest>=8.0"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

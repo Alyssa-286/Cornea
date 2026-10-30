@@ -1,0 +1,33 @@
+{
+  "self_test": "passed",
+  "images": 6,
+  "max_abs_probability_diff": 0.0,
+  "tolerance": 0.0001,
+  "python": "3.12.3",
+  "predictions": [
+    [
+      "h7_01_4fbc39c3c409ecf7.jpg",
+      "h7"
+    ],
+    [
+      "h7_02_a779182faa7ae6b6.jpg",
+      "h7"
+    ],
+    [
+      "hm7_01_9f846f2b5b258bbe.jpg",
+      "hm7"
+    ],
+    [
+      "hm7_02_32b594f57bb2ae7f.jpg",
+      "hm7"
+    ],
+    [
+      "m7_01_c645f37741c8343b.jpg",
+      "m7"
+    ],
+    [
+      "m7_02_65f3a6d789b092d8.jpg",
+      "m7"
+    ]
+  ]
+}

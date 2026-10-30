@@ -1,0 +1,24 @@
+# CorneaScope MVP backend - install into the project-local venv .venv_app (never globally):
+#   uv venv --python 3.12 .venv_app
+#   uv pip install --python .venv_app/Scripts/python.exe -r webapp/backend/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match
+#
+# Model-runtime pins are identical to the exported bundle's requirements.txt
+# (exports/cornea_hpc_pilot_export.zip) so the pickled DINOv2 + linear-SVM pipeline loads unchanged.
+numpy==2.5.4
+scikit-learn==1.9.1
+scipy==1.18.1
+Pillow==13.0.0
+matplotlib==3.11.2
+torch==2.14.1
+transformers==4.57.1
+safetensors==0.8.0
+huggingface_hub==0.36.2
+PyYAML>=6.0
+# Web API
+fastapi>=0.115,<1
+uvicorn>=0.30
+python-multipart>=0.0.9
+pydantic>=2.7,<3
+# Tests
+pytest>=8
+httpx>=0.27

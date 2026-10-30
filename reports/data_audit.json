@@ -1,0 +1,189 @@
+{
+  "audit_schema_version": 1,
+  "archive": "E:\\cornea\\drive-download-20261026T090122Z-1-001.zip",
+  "archive_sha256": "98b15de57b7fc210934547643fa59027da51df79affb49367b8af0c4c3c92167",
+  "archive_integrity_test_bad_member": null,
+  "image_count": 75,
+  "valid_image_count": 75,
+  "corrupt_image_count": 0,
+  "corrupt_files": [],
+  "format_counts": {
+    "GIF": 1,
+    "JPEG": 74
+  },
+  "dimension_counts": {
+    "1024x1024": 74,
+    "2082x1410": 1
+  },
+  "source_folder_group_counts": {
+    "h7": 15,
+    "hm7": 14,
+    "m7": 35
+  },
+  "marker_counts": {
+    "Nucleus": 11,
+    "PAMR": 64
+  },
+  "nested_zip_image_count": 11,
+  "nested_zip_files": [
+    "Nucleus/Control/40x/Control 40X.zip"
+  ],
+  "animated_files": [
+    {
+      "path": "PAMR/Hypo/7 day hypo/40x/m7/PAMR_MET7_40X_7.gif",
+      "frame_count": 14,
+      "policy": "first_frame_only"
+    }
+  ],
+  "exact_duplicate_pairs": [
+    [
+      "PAMR/Hypo/7 day hypo/63x/h7/PAMR_H7_63X_6.jpg",
+      "PAMR/Hypo/7 day hypo/63x/h7/PAMR_H7_63X_7.jpg"
+    ]
+  ],
+  "perceptual_duplicate_pairs": [
+    {
+      "path_a": "PAMR/Hypo/7 day hypo/63x/h7/PAMR_H7_63X_6.jpg",
+      "path_b": "PAMR/Hypo/7 day hypo/63x/h7/PAMR_H7_63X_7.jpg",
+      "hamming_distance": 0
+    },
+    {
+      "path_a": "PAMR/Hypo/7 day hypo/63x/h7/PAMR_H7_63X_3.jpg",
+      "path_b": "PAMR/Hypo/7 day hypo/63x/h7/PAMR_H7_63X_2.jpg",
+      "hamming_distance": 2
+    },
+    {
+      "path_a": "PAMR/Hypo/7 day hypo/63x/m7/PAMR_MET7_63X_22.jpg",
+      "path_b": "PAMR/Hypo/7 day hypo/63x/m7/PAMR_MET7_63X_18.jpg",
+      "hamming_distance": 4
+    }
+  ],
+  "duplicate_groups": {
+    "dup-27db5698e8": [
+      "PAMR/Hypo/7 day hypo/63x/h7/PAMR_H7_63X_6.jpg",
+      "PAMR/Hypo/7 day hypo/63x/h7/PAMR_H7_63X_7.jpg"
+    ],
+    "dup-33338af0fb": [
+      "PAMR/Hypo/7 day hypo/63x/h7/PAMR_H7_63X_3.jpg",
+      "PAMR/Hypo/7 day hypo/63x/h7/PAMR_H7_63X_2.jpg"
+    ],
+    "dup-e73aa17c84": [
+      "PAMR/Hypo/7 day hypo/63x/m7/PAMR_MET7_63X_22.jpg",
+      "PAMR/Hypo/7 day hypo/63x/m7/PAMR_MET7_63X_18.jpg"
+    ]
+  },
+  "duplicate_group_count": 3,
+  "perceptual_hash_method": "8x8 DCT pHash, first frame, grayscale 32x32; Hamming <= 4 considered near duplicate",
+  "unsafe_archive_members": [],
+  "empty_directories": [
+    "Microtubules",
+    "Nucleus/1day hypothermia",
+    "Nucleus/3days hypothermia",
+    "Nucleus/7days hypothermia",
+    "Nucleus/Control/63x",
+    "PAMR/Control",
+    "PAMR/Hypo/1 day hypo",
+    "PAMR/Hypo/3 day hypo",
+    "ZO-1"
+  ],
+  "missing_expected_categories": [
+    "PAMR/Control",
+    "ZO-1",
+    "Microtubules",
+    "PAMR/Hypo/1 day hypo",
+    "PAMR/Hypo/3 day hypo",
+    "Nucleus/1day hypothermia",
+    "Nucleus/3days hypothermia",
+    "Nucleus/7days hypothermia"
+  ],
+  "severity_labels": {
+    "classes": [
+      "Control",
+      "Mild",
+      "Moderate",
+      "Severe"
+    ],
+    "verified_image_level_annotation_found": false,
+    "blocker": "No verified per-image Control/Mild/Moderate/Severe labels were found. The accompanying PPTX contains experimental notes but no image-level four-class annotation schema. Severity model fitting is blocked until experts complete the template.",
+    "template": "manifests/severity_labels_template.csv"
+  },
+  "exploratory_pilot": {
+    "task_name": "PAMR experimental-group folder classification pilot",
+    "eligible_source_groups": [
+      "h7",
+      "hm7",
+      "m7"
+    ],
+    "eligible_image_count": 64,
+    "class_counts": {
+      "h7": 15,
+      "hm7": 14,
+      "m7": 35
+    },
+    "excluded_nucleus_images": 11,
+    "warning": "Predicts source folder group only; this is not severity grading."
+  },
+  "workspace_source_inventory": {
+    "extracted_workspace_image_files": 223,
+    "extracted_workspace_raster_files": 198,
+    "extracted_workspace_czi_files": 25,
+    "extracted_workspace_corrupt_raster_count": 0,
+    "extracted_workspace_dimension_counts": {
+      "1000x1000": 2,
+      "1024x1024": 191,
+      "2082x1410": 3,
+      "259x232": 1,
+      "396x295": 1
+    },
+    "extracted_workspace_unsupported_czi_files": [
+      "my ref/Deeksha Naik/10x 1.czi",
+      "my ref/Deeksha Naik/20x 1.czi",
+      "my ref/Deeksha Naik/20x 1_Maximum intensity projection.czi",
+      "my ref/Deeksha Naik/40x 1.czi",
+      "my ref/Deeksha Naik/40x 1_Maximum intensity projection.czi",
+      "my ref/Deeksha Naik/40x 2.czi",
+      "my ref/Deeksha Naik/40x 3.czi",
+      "my ref/Deeksha Naik/40x 4.czi",
+      "my ref/Deeksha Naik/63x 1.czi",
+      "my ref/Deeksha Naik/63x 1_Maximum intensity projection.czi",
+      "my ref/Deeksha Naik/63x 2.czi",
+      "my ref/Deeksha Naik/63x 2_Maximum intensity projection.czi",
+      "my ref/Deeksha Naik/63x 2a.czi",
+      "my ref/Deeksha Naik/63x 2a_Maximum intensity projection.czi",
+      "my ref/Deeksha Naik/63x 3.czi",
+      "my ref/Deeksha Naik/63x 4.czi",
+      "my ref/Deeksha Naik/63x 5.czi",
+      "my ref/Deeksha Naik/63x 6.czi",
+      "my ref/Deeksha Naik/63x 6_Maximum intensity projection.czi",
+      "my ref/Deeksha Naik/63x 7.czi",
+      "my ref/Deeksha Naik/63x 7_Maximum intensity projection.czi",
+      "my ref/Deeksha Naik/63x 8.czi",
+      "my ref/Deeksha Naik/63x 9.czi",
+      "my ref/Deeksha Naik/63x 9_Maximum intensity projection.czi",
+      "my ref/Deeksha Naik/Image 23_Maximum intensity projection.czi"
+    ],
+    "extracted_workspace_exact_duplicate_pair_count": 65,
+    "extracted_workspace_perceptual_duplicate_pair_count": 77,
+    "workspace_pamr_control_folder_candidates": [
+      "PAMR/PAMR control/63x  3b airy scan.czi - C=0.jpg",
+      "PAMR/PAMR control/PAMR_C_63X_1.jpg",
+      "PAMR/PAMR control/PAMR_C_63X_2.jpg",
+      "PAMR/PAMR control/PAMR_C_63X_3.jpg",
+      "PAMR/PAMR control/PAMR_C_63X_4.jpg",
+      "PAMR/PAMR control/PAMR_C_63X_5.jpg",
+      "PAMR/PAMR control/PAMR_C_63X_6.jpg",
+      "PAMR/PAMR control/PAMR_C_63X_7.jpg"
+    ],
+    "workspace_manifest": "manifests/workspace_image_inventory.csv",
+    "annotation_candidate_files": []
+  },
+  "contact_sheet": "E:\\cornea\\reports\\contact_sheet.jpg",
+  "representative_frame_policy": "first_frame_only",
+  "notes": [
+    "Archive files were inspected in place; no extraction or source mutation was performed.",
+    "Nested ZIP paths were validated before reading and unsafe members were recorded.",
+    "PAMR, ZO-1, nuclear and other marker data are not pooled for the pilot.",
+    "Folder names h7, hm7 and m7 are experimental-group labels only and were not mapped to severity.",
+    "Animal/cornea/field identifiers are not present in the archive schema; CV can only group detected duplicate clusters."
+  ]
+}

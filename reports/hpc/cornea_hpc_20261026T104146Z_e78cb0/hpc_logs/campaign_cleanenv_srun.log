@@ -1,0 +1,170 @@
+srun_started_utc=2026-10-26T10:56:52Z
+{
+  "status": "passed",
+  "purpose": "pre-benchmark import, decode, serialization and prediction smoke only; not evaluation",
+  "sample_count": 6,
+  "unique_duplicate_groups": 6,
+  "known_source_groups": [
+    "h7",
+    "h7",
+    "hm7",
+    "hm7",
+    "m7",
+    "m7"
+  ],
+  "existing_model_fresh_process_predictions": 6,
+  "fresh_process_runs": 2,
+  "probabilities_finite_and_sum_to_one": true,
+  "fresh_process_outputs_identical": true,
+  "numpy_model_serialization_roundtrip": "passed",
+  "torch_available": false,
+  "versions": {
+    "numpy": "2.5.4",
+    "Pillow": "13.0.0",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "pytest": "9.1.1",
+    "torch": "not installed",
+    "transformers": "not installed"
+  }
+}
+..............                                                           [100%]
+14 passed in 1.26s
+{
+  "image_count": 75,
+  "group_counts": {
+    "h7": 15,
+    "hm7": 14,
+    "m7": 35
+  },
+  "corrupt": 0,
+  "severity_blocker": "No verified per-image Control/Mild/Moderate/Severe labels were found. The accompanying PPTX contains experimental notes but no image-level four-class annotation schema. Severity model fitting is blocked until experts complete the template."
+}
+{
+  "task": "four-class corneal endothelial damage severity grading",
+  "marker": "PAMR",
+  "classes": [
+    "Control",
+    "Mild",
+    "Moderate",
+    "Severe"
+  ],
+  "training_status": "blocked",
+  "verified_labels": 0,
+  "eligible_marker_image_count": 64,
+  "severity_class_counts": {},
+  "duplicate_separated_group_counts": {
+    "Control": 0,
+    "Mild": 0,
+    "Moderate": 0,
+    "Severe": 0
+  },
+  "source_folder_group_counts": {
+    "h7": 15,
+    "hm7": 14,
+    "m7": 35
+  },
+  "source_folder_groups_are_not_severity_labels": true,
+  "archive_note": "The uploaded archive has an empty PAMR/Control directory. Separate extracted PAMR control candidates exist outside the archive and are not mixed into this marker-specific task without expert confirmation.",
+  "supplemental_pamr_control_candidates_outside_archive": [],
+  "annotation_file": "",
+  "issues": [
+    "No expert-verified severity annotation file was provided."
+  ],
+  "required_next_step": "Provide verified PAMR severity labels for every eligible image, ensure all four classes have at least two duplicate-separated groups, and rerun scripts/train_severity.py. Do not convert h7/hm7/m7 group names into severity labels."
+}
+    },
+    {
+      "model": "linear_svm",
+      "backend": "sklearn",
+      "outer_fold_macro_f1_mean": 0.5264417064417064,
+      "outer_fold_macro_f1_sd": 0.11209359756965902,
+      "oof_macro_f1": 0.5633528265107212,
+      "oof_accuracy": 0.59375,
+      "oof_balanced_accuracy": 0.5873015873015873,
+      "oof_mcc": 0.3655155846832622,
+      "errors": ""
+    },
+    {
+      "model": "rbf_svm",
+      "backend": "sklearn",
+      "outer_fold_macro_f1_mean": 0.5379185193891076,
+      "outer_fold_macro_f1_sd": 0.1669984237766216,
+      "oof_macro_f1": 0.5744997871434654,
+      "oof_accuracy": 0.625,
+      "oof_balanced_accuracy": 0.5698412698412699,
+      "oof_mcc": 0.36290358200567935,
+      "errors": ""
+    },
+    {
+      "model": "random_forest",
+      "backend": "sklearn",
+      "outer_fold_macro_f1_mean": 0.5421861471861472,
+      "outer_fold_macro_f1_sd": 0.06964369384321313,
+      "oof_macro_f1": 0.5739926739926741,
+      "oof_accuracy": 0.609375,
+      "oof_balanced_accuracy": 0.5857142857142857,
+      "oof_mcc": 0.3764037045814055,
+      "errors": ""
+    },
+    {
+      "model": "extra_trees",
+      "backend": "sklearn",
+      "outer_fold_macro_f1_mean": 0.6038048552754435,
+      "outer_fold_macro_f1_sd": 0.16068164334515211,
+      "oof_macro_f1": 0.6222156222156223,
+      "oof_accuracy": 0.671875,
+      "oof_balanced_accuracy": 0.611111111111111,
+      "oof_mcc": 0.434981327323467,
+      "errors": ""
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "backend": "sklearn",
+      "outer_fold_macro_f1_mean": 0.5068253968253967,
+      "outer_fold_macro_f1_sd": 0.10021644502206047,
+      "oof_macro_f1": 0.5332551319648094,
+      "oof_accuracy": 0.609375,
+      "oof_balanced_accuracy": 0.5301587301587302,
+      "oof_mcc": 0.3222259018339852,
+      "errors": ""
+    }
+  ],
+  "run_dir": "/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/results/pamr_group_pilot_20261026T105659Z_83b5f61b",
+  "model_path": "/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/results/pamr_group_pilot_20261026T105659Z_83b5f61b/selected_pipeline.pkl"
+}
+{
+  "status": "passed",
+  "run_dir": "/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/results/pamr_group_pilot_20261026T105659Z_83b5f61b",
+  "selected_model": "logistic_regression",
+  "candidate_count": 9,
+  "expected_candidates": [
+    "majority_baseline",
+    "numpy_logistic",
+    "numpy_rbf_kernel_ridge",
+    "logistic_regression",
+    "linear_svm",
+    "rbf_svm",
+    "random_forest",
+    "extra_trees",
+    "hist_gradient_boosting"
+  ],
+  "outer_fold_count": 5,
+  "errors": []
+}
+campaign_started_utc=2026-10-26T10:56:52Z
+compute_host=sit-gpu
+python=Python 3.12.3
+prebenchmark_smoke_exit_code=0
+pytest_exit_code=0
+audit_exit_code=0
+severity_exit_code=2
+training_exit_code=0
+candidate_validation_exit_code=0
+finished_utc=2026-10-26T10:57:29Z
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/results/pamr_group_pilot_20261026T105331Z_13d7e99a
+/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/results/pamr_group_pilot_20261026T105659Z_83b5f61b
+srun_exit_code=0
+finished_utc=2026-10-26T10:57:29Z

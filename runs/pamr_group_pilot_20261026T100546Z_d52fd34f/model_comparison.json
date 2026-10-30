@@ -1,0 +1,272 @@
+{
+  "task": "PAMR experimental-group folder classification pilot",
+  "selection_metric": "mean outer-fold macro-F1",
+  "selected_model": "numpy_logistic",
+  "models": {
+    "majority_baseline": {
+      "outer_fold_macro_f1_mean": 0.23578947368421055,
+      "outer_fold_macro_f1_sd": 0.005492096786841569,
+      "outer_fold_macro_f1_scores": [
+        0.23333333333333336,
+        0.23333333333333336,
+        0.23333333333333336,
+        0.24561403508771928,
+        0.23333333333333336
+      ],
+      "out_of_fold": {
+        "n": 64,
+        "accuracy": 0.546875,
+        "balanced_accuracy": 0.3333333333333333,
+        "macro_f1": 0.2356902356902357,
+        "mcc": 0.0,
+        "per_class": {
+          "h7": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "specificity": 1.0,
+            "support": 15
+          },
+          "hm7": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "specificity": 1.0,
+            "support": 14
+          },
+          "m7": {
+            "precision": 0.546875,
+            "recall": 1.0,
+            "f1": 0.7070707070707071,
+            "specificity": 0.0,
+            "support": 35
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            15
+          ],
+          [
+            0,
+            0,
+            14
+          ],
+          [
+            0,
+            0,
+            35
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "h7",
+          "hm7",
+          "m7"
+        ],
+        "macro_ovr_roc_auc": 0.48315740089139103,
+        "per_class_roc_auc": {
+          "h7": 0.49183673469387756,
+          "hm7": 0.4714285714285714,
+          "m7": 0.4862068965517241
+        },
+        "log_loss": 1.0035084898208357,
+        "multiclass_brier_score": 0.5986648285024649,
+        "calibration_note": "Probabilities are estimator-native; no post-hoc calibration was fit because fold sample counts are small."
+      },
+      "parameters_by_fold": [
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "errors": []
+    },
+    "numpy_logistic": {
+      "outer_fold_macro_f1_mean": 0.5738816738816739,
+      "outer_fold_macro_f1_sd": 0.13614364933300405,
+      "outer_fold_macro_f1_scores": [
+        0.4603174603174603,
+        0.7333333333333333,
+        0.4222222222222222,
+        0.5666666666666667,
+        0.6868686868686869
+      ],
+      "out_of_fold": {
+        "n": 64,
+        "accuracy": 0.640625,
+        "balanced_accuracy": 0.6031746031746031,
+        "macro_f1": 0.6002747252747253,
+        "mcc": 0.3993465389451256,
+        "per_class": {
+          "h7": {
+            "precision": 0.5882352941176471,
+            "recall": 0.6666666666666666,
+            "f1": 0.625,
+            "specificity": 0.8571428571428571,
+            "support": 15
+          },
+          "hm7": {
+            "precision": 0.5,
+            "recall": 0.42857142857142855,
+            "f1": 0.4615384615384615,
+            "specificity": 0.88,
+            "support": 14
+          },
+          "m7": {
+            "precision": 0.7142857142857143,
+            "recall": 0.7142857142857143,
+            "f1": 0.7142857142857143,
+            "specificity": 0.6551724137931034,
+            "support": 35
+          }
+        },
+        "confusion_matrix": [
+          [
+            10,
+            2,
+            3
+          ],
+          [
+            1,
+            6,
+            7
+          ],
+          [
+            6,
+            4,
+            25
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "h7",
+          "hm7",
+          "m7"
+        ],
+        "macro_ovr_roc_auc": 0.8086167800453515,
+        "per_class_roc_auc": {
+          "h7": 0.8258503401360544,
+          "hm7": 0.8285714285714286,
+          "m7": 0.7714285714285715
+        },
+        "log_loss": 0.8657928063273101,
+        "multiclass_brier_score": 0.4666158665222364,
+        "calibration_note": "Probabilities are estimator-native; no post-hoc calibration was fit because fold sample counts are small."
+      },
+      "parameters_by_fold": [
+        {
+          "inverse_regularization": 10.0
+        },
+        {
+          "inverse_regularization": 10.0
+        },
+        {
+          "inverse_regularization": 10.0
+        },
+        {
+          "inverse_regularization": 10.0
+        },
+        {
+          "inverse_regularization": 10.0
+        }
+      ],
+      "errors": []
+    },
+    "numpy_rbf_kernel_ridge": {
+      "outer_fold_macro_f1_mean": 0.5681951381951382,
+      "outer_fold_macro_f1_sd": 0.07368371762682414,
+      "outer_fold_macro_f1_scores": [
+        0.5277777777777778,
+        0.45714285714285713,
+        0.6178266178266179,
+        0.6119658119658119,
+        0.6262626262626262
+      ],
+      "out_of_fold": {
+        "n": 64,
+        "accuracy": 0.625,
+        "balanced_accuracy": 0.5952380952380952,
+        "macro_f1": 0.5912518853695324,
+        "mcc": 0.3845123147882535,
+        "per_class": {
+          "h7": {
+            "precision": 0.47368421052631576,
+            "recall": 0.6,
+            "f1": 0.5294117647058824,
+            "specificity": 0.7959183673469388,
+            "support": 15
+          },
+          "hm7": {
+            "precision": 0.5833333333333334,
+            "recall": 0.5,
+            "f1": 0.5384615384615384,
+            "specificity": 0.9,
+            "support": 14
+          },
+          "m7": {
+            "precision": 0.7272727272727273,
+            "recall": 0.6857142857142857,
+            "f1": 0.7058823529411764,
+            "specificity": 0.6896551724137931,
+            "support": 35
+          }
+        },
+        "confusion_matrix": [
+          [
+            9,
+            1,
+            5
+          ],
+          [
+            3,
+            7,
+            4
+          ],
+          [
+            7,
+            4,
+            24
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "h7",
+          "hm7",
+          "m7"
+        ],
+        "macro_ovr_roc_auc": 0.722408319649699,
+        "per_class_roc_auc": {
+          "h7": 0.7047619047619048,
+          "hm7": 0.7314285714285714,
+          "m7": 0.7310344827586207
+        },
+        "log_loss": 1.0087669500230048,
+        "multiclass_brier_score": 0.6050725587970103,
+        "calibration_note": "Probabilities are estimator-native; no post-hoc calibration was fit because fold sample counts are small."
+      },
+      "parameters_by_fold": [
+        {
+          "gamma": 0.01,
+          "alpha": 1.0
+        },
+        {
+          "gamma": 0.01,
+          "alpha": 0.1
+        },
+        {
+          "gamma": 0.001,
+          "alpha": 0.1
+        },
+        {
+          "gamma": 0.05,
+          "alpha": 0.1
+        },
+        {
+          "gamma": 0.05,
+          "alpha": 0.1
+        }
+      ],
+      "errors": []
+    }
+  }
+}

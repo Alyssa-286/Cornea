@@ -1,0 +1,58 @@
+{
+  "seed": 42,
+  "outer_folds": 5,
+  "inner_folds": "up to 3, grouped, inside each outer training fold",
+  "grouping": "exact/perceptual duplicate clusters (biological IDs unavailable)",
+  "selection": {
+    "rule": "(declared before the DINOv2 results were inspected):\n  1. exclude candidates with any outer-fold error and the majority baseline;\n  2. rank by mean outer-fold macro-F1;\n  3. candidates within 0.01 of the best mean are tied; break ties by lower outer-fold SD,\n     then higher pooled out-of-fold macro-F1, then simpler inputs\n     (handcrafted < DINOv2-only < hybrid).",
+    "tie_margin": 0.01,
+    "best_mean_outer_macro_f1": 0.7668860877684407,
+    "tied_candidates": [
+      "dinov2_linear_svm",
+      "dinov2_rbf_svm"
+    ],
+    "selected_model": "dinov2_linear_svm",
+    "selected_family": "dinov2",
+    "selected_source_run": "dinov2_hybrid"
+  },
+  "selected_model": "dinov2_linear_svm",
+  "final_fit_parameters": {
+    "C": 0.01,
+    "classifier": "linear_svm",
+    "pca": null
+  },
+  "candidate_parameter_grid": [
+    {
+      "classifier": "linear_svm",
+      "C": 0.01,
+      "pca": null
+    },
+    {
+      "classifier": "linear_svm",
+      "C": 0.01,
+      "pca": 16
+    },
+    {
+      "classifier": "linear_svm",
+      "C": 0.1,
+      "pca": null
+    },
+    {
+      "classifier": "linear_svm",
+      "C": 0.1,
+      "pca": 16
+    },
+    {
+      "classifier": "linear_svm",
+      "C": 1.0,
+      "pca": null
+    },
+    {
+      "classifier": "linear_svm",
+      "C": 1.0,
+      "pca": 16
+    }
+  ],
+  "uses_dinov2": true,
+  "hardware": "SIT sit-gpu, CPU only; CUDA unusable (driver/library mismatch)"
+}

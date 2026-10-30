@@ -1,0 +1,121 @@
+started_utc=2026-10-26T10:46:17Z
+timestamp_utc=2026-10-26T10:46:17Z
+compute_host=sit-gpu
+user=gpuuser12
+python=Python 3.12.3
+python_executable=/usr/bin/python3
+gpu_inventory:
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 580.178
+gpu_detail:
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 580.178
+python_imports_cuda_and_caches:
+python_platform= Linux-6.8.0-139-generic-x86_64-with-glibc2.39
+numpy=1.26.4
+Pillow=10.2.0
+matplotlib=3.6.3
+PyYAML=6.0.1
+scikit-learn=not installed
+pytest=not installed
+torch=not installed
+torchvision=not installed
+transformers=not installed
+safetensors=not installed
+xgboost=not installed
+tifffile=not installed
+czifile=not installed
+aicspylibczi=not installed
+torch_runtime_error= ModuleNotFoundError("No module named 'torch'")
+cache_root= /home/gpuuser12/.cache/huggingface/hub exists= True
+cache_entries= ['models--Qwen--Qwen2.5-Coder-7B-Instruct', '.locks', 'models--meta-llama--Llama-3.2-3B-Instruct', 'models--meta-llama--Llama-3.1-8B-Instruct', 'models--Qwen--Qwen2.5-7B-Instruct', 'blobs', 'CACHEDIR.TAG', 'models--Qwen--Qwen3-8B', 'models--deepseek-ai--DeepSeek-Coder-V2-Lite-Instruct']
+cache_root= /home/gpuuser12/.cache/torch/hub exists= False
+cache_root= checkpoints exists= False
+archive_image_decode:
+No PAMR JPEG in archive
+archive_image_decode_exit=1
+project_hpc_preflight:
+Cornea SIT HPC preflight
+timestamp_utc=2026-10-26T10:46:17Z
+host=sit-gpu
+user=gpuuser12
+repository=/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_verified
+dataset=/home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_verified/drive-download-20261026T090122Z-1-001.zip
+
+== Host / Python ==
+Linux sit-gpu 6.8.0-139-generic #139-Ubuntu SMP PREEMPT_DYNAMIC Sat Aug  1 03:52:05 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+scripts/hpc_preflight.sh: line 22: python: command not found
+scripts/hpc_preflight.sh: line 23: python: command not found
+
+== Slurm ==
+Slurmctld(primary) at sitgpumaster is UP
+PartitionName=gpu-nodes
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=YES QoS=N/A
+   DefaultTime=NONE DisableRootJobs=NO ExclusiveUser=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=UNLIMITED MinNodes=0 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=sit-gpu
+   PriorityJobFactor=1 PriorityTier=1 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=96 TotalNodes=1 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerNode=UNLIMITED MaxMemPerNode=UNLIMITED
+   TRES=cpu=96,mem=515705M,node=1,billing=96
+
+NodeName=sit-gpu Arch=x86_64 CoresPerSocket=24 
+   CPUAlloc=4 CPUEfctv=96 CPUTot=96 CPULoad=0.00
+   AvailableFeatures=(null)
+   ActiveFeatures=(null)
+   Gres=gpu:2
+   NodeAddr=sit-gpu NodeHostName=sit-gpu Version=23.11.4
+   OS=Linux 6.8.0-139-generic #139-Ubuntu SMP PREEMPT_DYNAMIC Sat Aug  1 03:52:05 UTC 2026 
+   RealMemory=515705 AllocMem=16384 FreeMem=377086 Sockets=2 Boards=1
+   State=MIXED ThreadsPerCore=2 TmpDisk=0 Weight=1 Owner=N/A MCS_label=N/A
+   Partitions=gpu-nodes 
+   BootTime=2026-09-22T07:13:42 SlurmdStartTime=2026-10-24T06:39:29
+   LastBusyTime=2026-10-26T09:39:25 ResumeAfterTime=None
+   CfgTRES=cpu=96,mem=515705M,billing=96
+   AllocTRES=cpu=4,mem=16G
+   CapWatts=n/a
+   CurrentWatts=0 AveWatts=0
+   ExtSensorsJoules=n/a ExtSensorsWatts=0 ExtSensorsTemp=n/a
+
+NODELIST PARTITION AVAIL TIMELIMIT NODES CPUS(A/I/O/T) GRES
+sit-gpu gpu-nodes* up infinite 1 4/92/0/96 gpu:2
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+              3307 gpu-nodes errorech gpuuser1 PD       0:00      1 (Dependency)
+     3306_[0-15%8] gpu-nodes errorech gpuuser1 PD       0:00      1 (Dependency)
+     3305_[0-15%8] gpu-nodes errorech gpuuser1 PD       0:00      1 (Dependency)
+              3304 gpu-nodes errorech gpuuser1 PD       0:00      1 (Dependency)
+              3303 gpu-nodes errorech gpuuser1 PD       0:00      1 (Dependency)
+              3302 gpu-nodes errorech gpuuser1 PD       0:00      1 (Dependency)
+              3301 gpu-nodes errorech gpuuser1 PD       0:00      1 (Dependency)
+      3300_[0-5%2] gpu-nodes errorech gpuuser1 PD       0:00      1 (Dependency)
+     3299_[0-11%2] gpu-nodes errorech gpuuser1 PD       0:00      1 (DependencyNeverSatisfied)
+     3298_[0-11%2] gpu-nodes errorech gpuuser1 PD       0:00      1 (DependencyNeverSatisfied)
+              3530 gpu-nodes cornea-p gpuuser1  R       0:00      1 sit-gpu
+
+== GPU ==
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 580.178
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 580.178
+
+== Dataset / storage ==
+-rw-rw-rw- 1 gpuuser12 gpuuser12 21M Oct 26  2026 /home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/project_verified/drive-download-20261026T090122Z-1-001.zip
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       3.5T  1.6T  1.8T  47% /home
+/dev/sda1       3.5T  1.6T  1.8T  47% /home
+
+== Checkpoints ==
+project_checkpoints=none
+
+== Existing pilot runs ==
+
+== Repository state ==
+git_repository=no
+Preflight report: /home/gpuuser12/cornea-work/cornea_hpc_20261026T104146Z_e78cb0/logs/preflight/hpc_preflight_20261026T104617Z_sit-gpu.txt
+project_hpc_preflight_exit=0
+srun: error: sit-gpu: task 0: Exited with exit code 1
+srun_exit_code=1
+finished_utc=2026-10-26T10:46:17Z
