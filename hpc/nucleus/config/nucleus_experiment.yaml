@@ -1,0 +1,34 @@
+# Nucleus HPC experiment configuration (read by hpc/nucleus/scripts/common.sh via hpc/nucleus/scripts/cfg.py).
+# Edit here, not in the stage scripts. Every run copies this file into its output folder.
+
+# severity  = the research target (Control < Mild < Moderate < Severe). Stage 01 exits 2 (blocked) until expert labels
+#             give every class >= 2 independent groups; dependent Slurm jobs then do not start.
+# condition = exploratory experimental-condition pilot (Control / Hypo / Hypo+Met / Met). Runs without severity labels;
+#             useful to validate the GPU pipeline. Its results are NOT severity results.
+task: severity
+
+seeds: [42, 43, 44]          # outer CV repeats (identical across classical and fine-tuning runs)
+outer_folds: 5
+output_root: runs_hpc        # relative to the repo root on the cluster
+
+classical:
+  full_grid: true            # include HistGradientBoosting on every embedding set (skipped on the laptop)
+  jobs: 8                    # joblib workers; keep <= --cpus-per-task
+
+finetune:
+  archs: [resnet18, efficientnet_b0, mobilenet_v3_large, convnext_tiny]
+  heads: [ce]                # stage 05 (any task)
+  ordinal_heads: [coral, corn]          # stage 06 (severity only)
+  ordinal_archs: [resnet18, efficientnet_b0]
+  epochs: 40                 # upper bound; early stopping on an inner group hold-out picks the epoch
+  batch_size: 16
+  image_size: 224
+
+export:
+  version: nucleus-severity-1.0.0       # use nucleus-condition-pilot-2.0.0-hpc for task: condition
+
+# Historical SIT values (verify with `sinfo -s` before submitting; override with sbatch flags, never edit drivers/CUDA)
+slurm:
+  partition: gpu-nodes
+  controller: sitgpumaster
+  compute_node: sit-gpu

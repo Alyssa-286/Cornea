@@ -1,4 +1,4 @@
-﻿"""Phase 4-7: features, leakage-safe benchmark, model selection and final fit for Nucleus.
+"""Phase 4-7: features, leakage-safe benchmark, model selection and final fit for Nucleus.
 
 Usage (project root):
     .venv_app\\Scripts\\python.exe scripts/nucleus_benchmark.py --task condition     # exploratory condition pilot
@@ -55,7 +55,7 @@ def jdump(path: Path, obj) -> None:
     path.write_text(json.dumps(obj, indent=2, default=str), encoding="utf-8")
 
 
-def compute_features(rows, cache_dir: Path) -> tuple[dict, dict, dict]:
+def compute_features(rows, cache_dir: Path, n_jobs: int = 6) -> tuple[dict, dict, dict]:
     from joblib import Parallel, delayed
     from cornea_ml.nucleus.embed import FrozenEncoder, describe
     from cornea_ml.nucleus.features import handcrafted_features
@@ -79,7 +79,7 @@ def compute_features(rows, cache_dir: Path) -> tuple[dict, dict, dict]:
         n, k = len(planes), len(view_names)
         feats, views, provenance = {}, {}, {}
         t = time.perf_counter()
-        hc = Parallel(n_jobs=6)(delayed(handcrafted_features)(p) for p in planes + flat_views)
+        hc = Parallel(n_jobs=n_jobs)(delayed(handcrafted_features)(p) for p in planes + flat_views)
         names = sorted(hc[0])
         mat = np.array([[h.get(c, np.nan) for c in names] for h in hc], dtype=np.float64)
         feats["handcrafted"], views["handcrafted"] = mat[:n], mat[n:].reshape(n, k, -1)
@@ -107,17 +107,12 @@ def compute_features(rows, cache_dir: Path) -> tuple[dict, dict, dict]:
 
 
 def severity_gate(rows, labels_path: Path) -> tuple[dict[str, str], list[str]]:
-    sys.path.insert(0, str(ROOT / "scripts"))
-    from nucleus_augment import verified_labels
+    """Verified labels restricted to ``rows`` and the list of problems that block training (empty = ready)."""
+    from cornea_ml.nucleus.tasks import severity_problems, verified_labels
     labels = verified_labels(read_csv(labels_path)) if labels_path.is_file() else {}
-    eligible = {r["image_id"]: r for r in rows}
+    eligible = {r["image_id"] for r in rows}
     labels = {k: v for k, v in labels.items() if k in eligible}
-    problems = []
-    for c in SEVERITY_CLASSES:
-        groups = {eligible[i]["leakage_group"] for i, v in labels.items() if v == c}
-        if len(groups) < 2:
-            problems.append(f"class {c}: {len(groups)} independent (duplicate-separated) groups; at least 2 required (5+ recommended)")
-    return labels, problems
+    return labels, severity_problems(rows, labels)
 
 
 def plot_confusion(cm, classes, title, out: Path) -> None:
@@ -151,6 +146,7 @@ def plot_comparison(results, out: Path) -> None:
 
 
 def main() -> int:
+    global SEEDS
     ap = argparse.ArgumentParser()
     ap.add_argument("--task", choices=["condition", "severity"], default="condition")
     ap.add_argument("--jobs", type=int, default=6)
@@ -158,7 +154,14 @@ def main() -> int:
                     help="also run HistGradientBoosting on every embedding set (slow on a laptop CPU; intended for HPC). "
                          "By default HistGB runs on handcrafted features only; XGBoost covers boosting for embeddings.")
     ap.add_argument("--output-root", default=str(ROOT / "runs"))
+    ap.add_argument("--seeds", type=int, nargs="+", default=SEEDS, help="outer CV repeat seeds (must match the fine-tuning runs)")
+    ap.add_argument("--folds", type=int, default=5, help="outer StratifiedGroupKFold splits (must match the fine-tuning runs)")
+    ap.add_argument("--features-only", action="store_true",
+                    help="only compute/cache features (handcrafted + frozen CNN + DINOv2 embeddings) and write features_manifest.json")
+    ap.add_argument("--update-dataset-files", action=argparse.BooleanOptionalAction, default=True,
+                    help="also refresh datasets/Nucleus/splits, manifests and LATEST pointer (disable on HPC: --no-update-dataset-files)")
     args = ap.parse_args()
+    SEEDS = list(args.seeds)
     started = time.perf_counter()
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     manifest = read_csv(NUCLEUS_ROOT / "manifests" / "nucleus_image_manifest.csv")
@@ -179,23 +182,38 @@ def main() -> int:
             jdump(reports / "nucleus_severity_training_blocker.json", blocker)
             log("severity training BLOCKED: " + "; ".join(problems))
             return 0
-        rows = [r for r in pool if r["image_id"] in labels]
-        y = np.array([labels[r["image_id"]] for r in rows]); classes = list(SEVERITY_CLASSES); order = tuple(SEVERITY_CLASSES)
         models = MODELS + ("ordinal_logreg",)
     else:
-        rows = [r for r in manifest if r["model_eligible"] == "True"]
-        y = np.array([r["condition"] for r in rows]); classes = list(CONDITION_CLASSES); order = None
         models = MODELS
+    from cornea_ml.nucleus.tasks import load_task
+    task = load_task(args.task)  # single shared definition of rows/labels/groups (same as scripts/nucleus_finetune.py)
+    rows, y, classes, order = task.rows, task.y, task.classes, task.ordinal_order
 
     out_root = Path(args.output_root).resolve()
+    if args.features_only:
+        cache_dir = out_root / "nucleus_feature_cache"
+        _, _, fprov = compute_features(rows, cache_dir, n_jobs=args.jobs)
+        cache = sorted(cache_dir.glob("features_*.npz"), key=lambda q: q.stat().st_mtime)[-1]
+        from cornea_ml.nucleus import provenance as _prov
+        jdump(out_root / f"features_manifest_{args.task}.json", {
+            "task": args.task, "n_images": len(rows), "image_ids": [r["image_id"] for r in rows], "cache_file": rel(cache),
+            "cache_sha256": hashlib.sha256(cache.read_bytes()).hexdigest(),
+            "feature_sets": {k: {kk: vv for kk, vv in v.items() if kk != "feature_names"} for k, v in fprov.items()},
+            "provenance": _prov.collect(seeds=[42], config={"stage": "features", "policy": "standard8"})})
+        log(f"features cached: {rel(cache)}")
+        return 0
     run_dir = out_root / f"nucleus_{args.task}_{stamp}"
     run_dir.mkdir(parents=True, exist_ok=True)
     log(f"{len(rows)} images; classes {dict(Counter(y))}; run {run_dir.name}")
-    feats, views, provenance = compute_features(rows, out_root / "nucleus_feature_cache")
-    ds = bm.Dataset(ids=[r["image_id"] for r in rows], y=y, groups=np.array([r["leakage_group"] for r in rows]),
+    from cornea_ml.nucleus import provenance as _prov
+    run_prov = _prov.write(run_dir / "run_provenance.json", seeds=SEEDS,
+                           config={"task": args.task, "folds": args.folds, "full_grid": args.full_grid, "jobs": args.jobs, "models": list(models),
+                                   "feature_sets": list(FEATURE_SETS)}, extra={"task_notes": task.notes, "n_originals": len(rows)})
+    feats, views, provenance = compute_features(rows, out_root / "nucleus_feature_cache", n_jobs=args.jobs)
+    ds = bm.Dataset(ids=[r["image_id"] for r in rows], y=y, groups=task.groups,
                     magnification=np.array([r["magnification"] for r in rows], dtype=object),
                     features=feats, view_features=views, classes=classes)
-    splits = bm.outer_splits(ds, SEEDS)
+    splits = bm.outer_splits(ds, SEEDS, n_splits=args.folds)
 
     # ---- split manifests
     split_rows = []
@@ -272,8 +290,8 @@ def main() -> int:
         "notice": CONDITION_NOTICE if args.task == "condition" else "",
         "classes": classes, "class_counts": dict(Counter(ds.y.tolist())), "n_images": len(rows),
         "n_leakage_groups": int(len(set(ds.groups))), "validation": {
-            "scheme": f"StratifiedGroupKFold(5) x {len(SEEDS)} repeats (seeds {SEEDS}); inner StratifiedGroupKFold(3) for hyper-parameters",
-            "grouping": "leakage groups = exact-duplicate + near-duplicate (same-field) families; specimen/cornea IDs are not recorded",
+            "scheme": f"StratifiedGroupKFold({args.folds}) x {len(SEEDS)} repeats (seeds {SEEDS}); inner StratifiedGroupKFold(3) for hyper-parameters",
+            "grouping": "; ".join(task.notes) + " | leakage groups = exact-duplicate + near-duplicate (same-field) families",
             "augmentation": "standard8 views of outer-train images only; validation uses untouched originals",
             "independent_test_set": None,
             "independent_test_note": "No independent cornea/specimen group exists (no specimen IDs; each condition was imaged in its own session). No held-out test score is reported.",
@@ -299,13 +317,21 @@ def main() -> int:
         "preprocessing": PREPROCESS_CONFIG, "feature_provenance": {k: {kk: vv for kk, vv in v.items() if kk != "feature_names"} for k, v in provenance.items()},
         "environment": {"python": platform.python_version(), "numpy": np.__version__, "sklearn": sklearn.__version__,
                         "torch": torch.__version__, "transformers": transformers.__version__, "platform": platform.platform(),
-                        "compute": "local CPU (Intel i5-12450H, 16 GB RAM, no CUDA); SIT HPC not used"},
+                        "compute": run_prov["host"] + (f" (Slurm job {run_prov['slurm'].get('SLURM_JOB_ID')})" if run_prov["slurm"].get("SLURM_JOB_ID") else " (no Slurm job)")
+                                   + (f"; GPU {run_prov['gpu'].get('devices')}" if run_prov["gpu"].get("cuda_available") else "; CPU only")},
+        "provenance_file": "run_provenance.json",
         "run_dir": rel(run_dir), "runtime_seconds": round(time.perf_counter() - started, 1), "created_utc": stamp,
     }
     jdump(run_dir / "metrics.json", metrics_doc)
     jdump(run_dir / "model_comparison.json", [{k: r[k] for k in comp_fields + ["selected_params_per_fold"]} for r in comp])
     jdump(run_dir / "feature_schema.json", {"handcrafted": provenance["handcrafted"]["feature_names"]})
 
+    (run_dir / "COMPLETE").write_text(stamp, encoding="utf-8")
+    (out_root / f"LATEST_nucleus_{args.task}.txt").write_text(rel(run_dir), encoding="utf-8")
+    if not args.update_dataset_files:
+        log(f"selected {best['feature_set']}/{best['model']}: outer macro-F1 {best['outer_macro_f1_mean']:.3f} +- {best['outer_macro_f1_sd']:.3f}; "
+            f"dataset files left untouched (--no-update-dataset-files); runtime {metrics_doc['runtime_seconds']}s")
+        return 0
     # ---- dataset-level split files and report copies
     splits_dir = NUCLEUS_ROOT / "splits"
     base_fields = ["image_id", "filename", "relative_path", "condition", "magnification", "leakage_group"]
@@ -315,7 +341,7 @@ def main() -> int:
     write_csv(splits_dir / "test.csv", [], base_fields + ["note"])
     (splits_dir / "README.md").write_text(
         "# Nucleus splits\n\n- `train.csv`: the originals used to fit the final exported model (their augmented views are in "
-        "`../augmented/condition_pilot_train/`).\n- `validation.csv`: outer-fold assignment (repeat seed 42) of the "
+        f"`../augmented/{'condition_pilot_train' if args.task == 'condition' else 'final_train'}/`).\n- `validation.csv`: outer-fold assignment (repeat seed 42) of the "
         "5-fold stratified *group* cross-validation. Validation images are untouched originals. Full assignments for all "
         "repeats: `../manifests/nucleus_split_manifest.csv`.\n- `test.csv`: **intentionally empty**. No independent "
         "specimen/cornea group exists (no cornea IDs; each condition was imaged in its own session), so no genuine "

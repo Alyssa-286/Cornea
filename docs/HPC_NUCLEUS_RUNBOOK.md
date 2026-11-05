@@ -1,5 +1,10 @@
 # Nucleus pipeline — SIT HPC runbook
 
+> **Superseded (2026-11-05):** use the staged package `hpc/nucleus/` and its step-by-step guide
+> [`hpc/nucleus/NUCLEUS_HPC_EXECUTION_GUIDE.md`](../hpc/nucleus/NUCLEUS_HPC_EXECUTION_GUIDE.md). It adds fine-tuning
+> (CE/CORAL/CORN), provenance, resumable array jobs, integrity-checked model comparison and export. The single job below
+> still works but runs only the classical benchmark.
+
 **Status:** the HPC was not available for the November 6 delivery. Everything was run on the laptop CPU, and those results
 are labelled *local*. This runbook and `scripts/hpc/` are ready for an HPC run once access returns. No HPC result is
 claimed until a job has actually run and its outputs have been reviewed.
@@ -24,7 +29,7 @@ Package pins are identical to the laptop environment (`scripts/hpc/requirements-
 ## 1. Build and transfer the bundle (workstation)
 
 ```powershell
-cd C:\Users\Adarsh\Projects\cornea
+cd E:\cornea
 powershell -ExecutionPolicy Bypass -File scripts\hpc\make_nucleus_hpc_bundle.ps1
 scp hpc_bundle\cornea_nucleus_hpc_bundle.zip <user>@<sit-login-host>:/scratch/<user>/
 ssh <user>@<sit-login-host> "cd /scratch/<user> && sha256sum cornea_nucleus_hpc_bundle.zip && unzip -n cornea_nucleus_hpc_bundle.zip"

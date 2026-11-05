@@ -33,7 +33,11 @@ webapp/
 ## Nucleus Analysis (added for the November 6 demo)
 
 The sidebar's first research entry is **Nucleus Analysis** (`/nucleus`, backend `corneascope_server/nucleus.py`, routes `/api/nucleus/*`).
-Nine tabs: overview, gallery, audit, augmentation, preprocessing, models, inference, annotation and report.
+Ten tabs: overview, gallery, audit, augmentation, preprocessing, models, inference, annotation, report and readiness
+(pipeline status: labels → HPC package → HPC outputs → exported severity model). The Report tab also downloads a generated
+Markdown analysis report (`/api/nucleus/report.md`). Four-class severity predictions (`/api/nucleus/severity/predict`) are
+served only when `exports/nucleus_final_export/model_manifest.json` declares `task_id: "severity"` with the ordered classes
+`Control, Mild, Moderate, Severe`. Otherwise the endpoint returns 409.
 - It loads only `exports/nucleus_final_export` (SHA-256-verified). The bundle code is imported as the separate package `cornea_nucleus`, so it
   cannot shadow the PAMR bundle's `cornea_ml`. Both models run side by side, and a test covers this.
 - It predicts the **experimental condition** an image resembles (Control / Hypo / Hypo+Met / Met). It does not predict severity.

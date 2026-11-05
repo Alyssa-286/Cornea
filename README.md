@@ -41,10 +41,17 @@ model `exports/nucleus_final_export.zip` is an explicitly labelled *experimental
 .venv_app\Scripts\python.exe scripts/nucleus_benchmark.py --task severity
 .venv_app\Scripts\python.exe scripts/nucleus_export.py
 .venv_app\Scripts\python.exe scripts/nucleus_reports.py
-.venv_app\Scripts\python.exe -m pytest tests/test_nucleus.py -q
+.venv_app\Scripts\python.exe -m pytest tests/test_nucleus.py tests/test_nucleus_pipeline.py -q
 ```
 
 Extra packages: `requirements-nucleus.txt` (torchvision, xgboost) on top of `webapp/backend/requirements.txt`.
+
+**HPC (severity benchmark incl. fine-tuned CNNs):** `hpc/nucleus/` holds the staged Slurm package. Follow
+[`hpc/nucleus/NUCLEUS_HPC_EXECUTION_GUIDE.md`](hpc/nucleus/NUCLEUS_HPC_EXECUTION_GUIDE.md). New entry points:
+`scripts/nucleus_finetune.py` (ResNet18 / EfficientNet-B0 / MobileNetV3 / ConvNeXt-Tiny with CE, CORAL or CORN heads),
+`scripts/nucleus_compare.py` (integrity-checked cross-family selection), `scripts/nucleus_export_final.py` (task-generic
+export) and `scripts/nucleus_manifests.py` (group / label / fold-augmentation manifests). Handoff status:
+[`reports/NUCLEUS_ADARSH_HANDOFF_AUDIT.md`](reports/NUCLEUS_ADARSH_HANDOFF_AUDIT.md).
 
 ## Environment
 

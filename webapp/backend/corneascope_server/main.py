@@ -587,8 +587,25 @@ def create_app(config: AppConfig | None = None) -> FastAPI:
         return await asyncio.to_thread(_nuc, nuc.predict_dataset, svc.db, ids, user["username"])
 
     @app.post("/api/nucleus/severity/predict")
-    def nucleus_severity_predict(user: dict = Depends(operator)):
-        raise HTTPException(409, "Four-class Nucleus severity prediction is unavailable: no expert-verified severity labels exist.")
+    async def nucleus_severity_predict(files: list[UploadFile] | None = File(None), user: dict = Depends(operator)):
+        # Served ONLY by a bundle whose manifest declares task_id == "severity" with the ordered four classes.
+        if not nuc.status()["severity_available"]:
+            raise HTTPException(409, "Four-class Nucleus severity prediction is unavailable: no expert-verified severity labels exist "
+                                     "and no validated severity model has been exported.")
+        if not files:
+            raise HTTPException(422, "Upload at least one image")
+        limit = config.max_upload_mb * 1024 * 1024
+        payload = [((f.filename or "upload"), await f.read(limit + 1)) for f in files[: config.max_batch_images + 1]]
+        return await asyncio.to_thread(_nuc, nuc.predict_uploads, svc.db, payload, user["username"])
+
+    @app.get("/api/nucleus/pipeline")
+    def nucleus_pipeline(user: dict = Depends(viewer)):
+        return nuc.pipeline_status(svc.db)
+
+    @app.get("/api/nucleus/report.md")
+    def nucleus_report_md(user: dict = Depends(viewer)):
+        return Response(nuc.analysis_report(svc.db), media_type="text/markdown",
+                        headers={"Content-Disposition": 'attachment; filename="nucleus_analysis_report.md"'})
 
     @app.get("/api/nucleus/history")
     def nucleus_history(limit: int = Query(100, gt=0, le=1000), user: dict = Depends(viewer)):

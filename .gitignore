@@ -30,3 +30,13 @@ runs_hpc/
 hpc_cache/
 runs/nucleus_feature_cache/
 runs/nucleus_benchmark_*.log
+
+# Nucleus HPC package: cluster-side logs/outputs are never committed
+hpc/nucleus/logs/*
+!hpc/nucleus/logs/.gitkeep
+hpc/nucleus/outputs/*
+!hpc/nucleus/outputs/.gitkeep
+runs/smoke/
+runs/verify_condition/
+runs/verify_condition_benchmark.log
+runs/hpc_dryrun/

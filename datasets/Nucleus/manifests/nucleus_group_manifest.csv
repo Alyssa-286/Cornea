@@ -1,0 +1,78 @@
+leakage_group,n_files,n_unique_images,image_ids,filenames,experimental_condition,magnifications,acquisition_group,relations,specimen_ids,model_eligible_condition_pilot,independence_note
+grp-006c16827b,1,1,09e601d1e95b89f5,Nuc_MET7_63X_7.jpg,Met,63X,MET/2.5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-042652d488,1,1,e8012e4e23fed609,Nuc_H7_MET7_63X_3.jpg,Hypo+Met,63X,Hypo+Met/Hypo +2.5mM MT 7 D,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-0488d08c47,1,1,3c03fd2d6a64a361,Nuc_H7_63X_5.jpg,Hypo,63X,Hypo/MT 7,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-051f252be6,1,1,5e38e93ba7ae51a8,Nuc_H7_MET7_40X_2.jpg,Hypo+Met,40X,Hypo+Met/Hypo+5mM MT 7D,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-06026f7c14,1,1,80695513eeff6b1e,Nuc_H7_MET7_63X_2.jpg,Hypo+Met,63X,Hypo+Met/Hypo+5mM MT 7D,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-0a6e885f45,1,1,ed55368208f97b45,Nuc_c_40x_11.jpg,Control,40X,Control,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-0ada794df3,1,1,f866cc16e1f5a57d,Nuc_MET7_63X_1.jpg,Met,63X,MET/5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-0cab39ae2b,2,1,416f82101140eb02,Nuc_H1_20X_1.jpg;Nuc_H1_20X_1_MIP.jpg,H1 (undocumented),20X,H1_deekshaakka_session,byte-identical copy;near_duplicate_family,not recorded,False,files in this group are one biological/acquisition sample; never split across folds
+grp-11157e1079,1,1,2d5df8dba8f81dd3,Nuc_H1_63X_3.jpg,H1 (undocumented),63X,H1_deekshaakka_session,near_duplicate_family,not recorded,False,independent of other groups as far as recorded metadata shows
+grp-1986d50ed2,1,1,78a94aff3ad0a586,Nuc_H7_MET7_40X_3.jpg,Hypo+Met,40X,Hypo+Met/Hypo+5mM MT 7D,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-1bba975de0,1,1,bd4ace8dd1a70dad,Nuc_MET7_63X_11.jpg,Met,63X,MET/5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-238400ea8f,1,1,fd731c7348999944,Nuc_MET7_63X_6.jpg,Met,63X,MET/5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-28ba6ce696,1,1,ca647904727ed31a,Nuc_H7_63X_4.jpg,Hypo,63X,Hypo/MT 7,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-395da92bc6,2,2,a9cff429331fc795;75af4be7ddbcfd90,Nuc_H7_MET7_40X_1.jpg;Nuc_H7_MET7_40X_2.jpg,Hypo+Met,40X,Hypo+Met/Hypo +2.5mM MT 7 D,near_duplicate_family,not recorded,True,files in this group are one biological/acquisition sample; never split across folds
+grp-3bf3144cfa,1,1,d54f312b2b71c4aa,Nuc_MET7_40X_2.jpg,Met,40X,MET/5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-3d6b48ab3b,1,1,d617c5e98df58940,Nuc_MET7_63X_3.jpg,Met,63X,MET/2.5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-3ebac11c85,1,1,17903d61e55a017f,Nuc_MET7_40X_4.jpg,Met,40X,MET/5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-45a90788d2,1,1,0a81a098f807e550,Nuc_MET7_63X_3.jpg,Met,63X,MET/5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-487e33f79a,1,1,bbb4e7579a4a8d6a,Nuc_MET7_40X_2.jpg,Met,40X,MET/2.5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-4ab7102d23,1,1,be9aa45e821a8c99,Nuc_H7_MET7_63X_1.png,Hypo+Met,63X,Hypo+Met/Hypo +2.5mM MT 7 D,single image,not recorded,False,independent of other groups as far as recorded metadata shows
+grp-564d66e477,2,1,8807d92dc7962263,Nuc_H1_63X_1.jpg;Nuc_H1_63X_1_MIP.jpg,H1 (undocumented),63X,H1_deekshaakka_session,byte-identical copy;near_duplicate_family,not recorded,False,files in this group are one biological/acquisition sample; never split across folds
+grp-56708d3c19,1,1,ba2f354811782943,Nuc_MET7_63X_12.jpg,Met,63X,MET/5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-60bbc4fa12,1,1,8945fec19f9a85d9,Nuc_H7_63X_3.jpg,Hypo,63X,Hypo/MT 7,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-6113bb8f58,1,1,20b3b188fd7bb72c,Nuc_H7_MET7_63X_1.png,Hypo+Met,63X,Hypo+Met/Hypo +2.5mM MT 7 D 2,single image,not recorded,False,independent of other groups as far as recorded metadata shows
+grp-622cb0cf3d,1,1,4205d2aef69471c2,2.5 medformin_7D_63X_3.czi nuclei- C=3.tif,Met,63X,MET/2.5 mM met 7 days,single image,not recorded,False,independent of other groups as far as recorded metadata shows
+grp-65b1dbc0ca,1,1,c72308cc9be36829,Nuc_H7_MET7_63X_4.jpg,Hypo+Met,63X,Hypo+Met/Hypo +2.5mM MT 7 D,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-66d340e5b4,1,1,b0deb587911b77cd,Nuc_MET7_40X_1.jpg,Met,40X,MET/2.5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-6c84677813,1,1,eee093768baa49e8,Nuc_H1_40X_3.jpg,H1 (undocumented),40X,H1_deekshaakka_session,near_duplicate_family,not recorded,False,independent of other groups as far as recorded metadata shows
+grp-6fe9fe83cb,1,1,323f55039a2ee42f,Nuc_H1_40X_4.jpg,H1 (undocumented),40X,H1_deekshaakka_session,near_duplicate_family,not recorded,False,independent of other groups as far as recorded metadata shows
+grp-71520d9b89,1,1,727184d01bf53a56,Nuc_MET7_63X_8.jpg,Met,63X,MET/2.5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-7794bce649,1,1,c103a1cbc2673c45,Nuc_MET7_40X_6.jpg,Met,40X,MET/5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-7b6852e9ad,2,2,6bda8a2e21b157ee;167bb054ee27d337,Nuc_c_40x_3.jpg;Nuc_c_40x_4.jpg,Control,40X,Control,near_duplicate_family,not recorded,True,files in this group are one biological/acquisition sample; never split across folds
+grp-7c9efd3556,1,1,08bee79fb98b0494,Nuc_MET7_63X_2.jpg,Met,63X,MET/5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-7cd868946c,2,1,d2eadac18f43db96,Nuc_H1_63X_2.jpg;Nuc_H1_63X_2_MIP.jpg,H1 (undocumented),63X,H1_deekshaakka_session,byte-identical copy;near_duplicate_family,not recorded,False,files in this group are one biological/acquisition sample; never split across folds
+grp-7db746cb2a,1,1,2761a7c375cb8c11,Nuc_MET7_63X_9.jpg,Met,63X,MET/5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-7ef462b170,1,1,ed0b777e3defa185,Nuc_H7_MET7_63X_2.jpg,Hypo+Met,63X,Hypo+Met/Hypo +2.5mM MT 7 D 2,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-800b496e03,1,1,21dec8b81977629d,Nuc_H7_MET7_40X_5.jpg,Hypo+Met,40X,Hypo+Met/Hypo +2.5mM MT 7 D,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-8167b0a05a,1,1,df9a8f18716e2f39,Nuc_c_40x_10.jpg,Control,40X,Control,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-81f1799ffd,1,1,e906fadad1a857a8,Nuc_MET7_63X_5.jpg,Met,63X,MET/5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-8360d14e13,1,1,3d30e1e1e38f25fd,Nuc_H7_63X_6.jpg,Hypo,63X,Hypo/MT 7,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-850452c891,1,1,75aad2ebea501730,Nuc_H1_63X_5.jpg,H1 (undocumented),63X,H1_deekshaakka_session,near_duplicate_family,not recorded,False,independent of other groups as far as recorded metadata shows
+grp-8834e338b7,1,1,d999a62d045637b1,Nuc_H1_63X_4.jpg,H1 (undocumented),63X,H1_deekshaakka_session,near_duplicate_family,not recorded,False,independent of other groups as far as recorded metadata shows
+grp-88a2764553,1,1,575538d6fc1ccc44,Nuc_H1_10X_1.jpg,H1 (undocumented),10X,H1_deekshaakka_session,near_duplicate_family,not recorded,False,independent of other groups as far as recorded metadata shows
+grp-8a9dc5ef14,1,1,29d4f1bd42319a4a,Nuc_H7_MET7_63X_2.jpg,Hypo+Met,63X,Hypo+Met/Hypo +2.5mM MT 7 D,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-8b05743b1c,1,1,75422dabb181a0c8,Nuc_MET7_40X_5.jpg,Met,40X,MET/5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-8e43552697,1,1,fd2e83121f363750,Nuc_MET7_63X_5.jpg,Met,63X,MET/2.5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-915b0a4b20,1,1,f178c66841234aba,Nuc_c_40x_2.jpg,Control,40X,Control,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-9532a3f7b3,1,1,aeaec093b808069a,Nuc_c_40x_1.jpg,Control,40X,Control,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-95dba93860,1,1,f264321c474012e8,Nuc_c_40x_7.jpg,Control,40X,Control,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-a319aee2e1,1,1,ee5a5b813e154838,Nuc_H1_63X_8.jpg,H1 (undocumented),63X,H1_deekshaakka_session,near_duplicate_family,not recorded,False,independent of other groups as far as recorded metadata shows
+grp-a95f30da37,2,1,2842fdcfcb700859,Nuc_H1_63X_7.jpg;Nuc_H1_63X_7_MIP.jpg,H1 (undocumented),63X,H1_deekshaakka_session,byte-identical copy;near_duplicate_family,not recorded,False,files in this group are one biological/acquisition sample; never split across folds
+grp-af49e3839d,1,1,15e87a3bdfd4ee58,Nuc_MET7_63X_10.jpg,Met,63X,MET/5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-b8682d3886,1,1,b00ecd353d9d633d,Nuc_MET7_63X_2.jpg,Met,63X,MET/2.5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-b86f99412b,1,1,57c5b1718ec3a250,Nuc_H7_63X_9.jpg,Hypo,63X,Hypo/MT 7,single image,not recorded,False,independent of other groups as far as recorded metadata shows
+grp-bc2254b14f,1,1,f64ccfe84523b306,Nuc_MET7_40X_3.jpg,Met,40X,MET/5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-bc923fe34b,1,1,87cb035c3f33bebf,Nuc_MET7_63X_4.jpg,Met,63X,MET/2.5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-bd7e6fcd1f,1,1,201fe80792482ab9,Nuc_H7_MET7_40X_1.jpg,Hypo+Met,40X,Hypo+Met/Hypo+5mM MT 7D,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-bda643621d,1,1,147df4219b129d26,Nuc_c_40x_9.jpg,Control,40X,Control,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-c056c2710f,2,1,73da812ba1834b08,Nuc_H1_63X_6.jpg;Nuc_H1_63X_6_MIP.jpg,H1 (undocumented),63X,H1_deekshaakka_session,byte-identical copy;near_duplicate_family,not recorded,False,files in this group are one biological/acquisition sample; never split across folds
+grp-c3bfe5191f,1,1,fa2f87e652ea4623,Nuc_c_40x_6.jpg,Control,40X,Control,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-c680a4457b,1,1,f8c5d52386f61d14,Nuc_H7_MET7_40X_.jpg,Hypo+Met,40X,Hypo+Met/Hypo +2.5mM MT 7 D,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-ce0352ee5c,1,1,189f41ec693af220,Nuc_MET7_40X_1.jpg,Met,40X,MET/5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-d239b51d49,1,1,fe6f843dd76fdcd1,Nuc_H7_MET7_63X_1.jpg,Hypo+Met,63X,Hypo+Met/Hypo+5mM MT 7D,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-d3213d3e23,1,1,8dec1dc8c4106840,Nuc_H1_Image23_MIP.jpg,H1 (undocumented),,H1_deekshaakka_session,near_duplicate_family,not recorded,False,independent of other groups as far as recorded metadata shows
+grp-d49707c57f,1,1,b16ffe5f8a706b45,Nuc_H7_MET7_40X_4.jpg,Hypo+Met,40X,Hypo+Met/Hypo +2.5mM MT 7 D,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-d8efa359f2,2,1,52aae5922958142f,Nuc_H1_40X_1.jpg;Nuc_H1_40X_1_MIP.jpg,H1 (undocumented),40X,H1_deekshaakka_session,byte-identical copy;near_duplicate_family,not recorded,False,files in this group are one biological/acquisition sample; never split across folds
+grp-da18bad479,1,1,f976f9ff5ae7eacc,Nuc_MET7_63X_6.jpg,Met,63X,MET/2.5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-db7a29fc49,2,1,dff555fcb73f032d,Nuc_H1_63X_9.jpg;Nuc_H1_63X_9_MIP.jpg,H1 (undocumented),63X,H1_deekshaakka_session,byte-identical copy;near_duplicate_family,not recorded,False,files in this group are one biological/acquisition sample; never split across folds
+grp-e425458ae3,2,2,3974cd43519ff885;75b14fc5e0d02204,Nuc_H7_63X_1.jpg;Nuc_H7_63X_2.jpg,Hypo,63X,Hypo/MT 7,near_duplicate_family,not recorded,True,files in this group are one biological/acquisition sample; never split across folds
+grp-e6791548d0,1,1,12a94083b0d98143,Nuc_H7_40X_1.jpg,Hypo,40X,Hypo/MT 7,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-e6db63f594,1,1,1e873f3935b0146d,Nuc_c_40x_5.jpg,Control,40X,Control,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-e73aac0b9a,1,1,206e5a9e01e3b1e9,Nuc_H1_40X_2.jpg,H1 (undocumented),40X,H1_deekshaakka_session,near_duplicate_family,not recorded,False,independent of other groups as far as recorded metadata shows
+grp-e95ec59983,2,2,4da1e533bda9f071;da670ba4458da9a9,Nuc_MET7_63X_7.jpg;Nuc_MET7_63X_8.jpg,Met,63X,MET/5 mM met 7 days,near_duplicate_family,not recorded,True,files in this group are one biological/acquisition sample; never split across folds
+grp-f23df7ee94,2,1,34cb5a539cba64cf,Nuc_H1_63X_2a.jpg;Nuc_H1_63X_2a_MIP.jpg,H1 (undocumented),63X,H1_deekshaakka_session,byte-identical copy;near_duplicate_family,not recorded,False,files in this group are one biological/acquisition sample; never split across folds
+grp-f7c18721ac,1,1,58a411e1497dd8f5,Nuc_c_40x_8.jpg,Control,40X,Control,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-fc1637bd43,1,1,719c117f584e04ea,Nuc_MET7_63X_4.jpg,Met,63X,MET/5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows
+grp-fc23c70729,1,1,fcb23bf06831afe7,Nuc_MET7_63X_1.jpg,Met,63X,MET/2.5 mM met 7 days,single image,not recorded,True,independent of other groups as far as recorded metadata shows

@@ -4,8 +4,10 @@ Isolation rules
   * Loads ONLY the exported Nucleus bundle (exports/nucleus_final_export). Its code is imported as the
     separate package ``cornea_nucleus`` so it can never shadow the PAMR bundle's ``cornea_ml``.
   * Never calls, or falls back to, the PAMR h7/hm7/m7 model.
-  * The bundle predicts experimental condition (Control / Hypo / Hypo+Met / Met). Four-class severity
-    stays gated (HTTP 409) until a validated severity bundle exists.
+  * The bundle declares its task in model_manifest.json. A condition-pilot bundle predicts experimental
+    condition (Control / Hypo / Hypo+Met / Met) and four-class severity stays gated (HTTP 409). Severity is
+    served only by a bundle whose manifest says task_id == "severity" with the ordered classes
+    Control < Mild < Moderate < Severe (produced by the HPC pipeline from expert labels).
   * Never writes to datasets/; annotation exports go to webapp/data/exports/.
 """
 
@@ -253,6 +255,28 @@ class NucleusService:
         "augmentation_before_after_h1_preview.jpg": ("sheets", "augmentation_before_after_h1_preview.jpg"),
         "augmentation_catalogue.jpg": ("sheets", "augmentation_catalogue.jpg"),
         "nucleus_severity_training_blocker.json": ("nreports", "nucleus_severity_training_blocker.json"),
+        "nucleus_group_manifest.csv": ("manifests", "nucleus_group_manifest.csv"),
+        "nucleus_label_manifest.csv": ("manifests", "nucleus_label_manifest.csv"),
+        "nucleus_fold_augmentation_index.csv": ("manifests", "nucleus_fold_augmentation_index.csv"),
+        "NUCLEUS_ADARSH_HANDOFF_AUDIT.md": ("reports_root", "NUCLEUS_ADARSH_HANDOFF_AUDIT.md"),
+        "NUCLEUS_HPC_EXECUTION_GUIDE.md": ("hpc", "NUCLEUS_HPC_EXECUTION_GUIDE.md"),
+        "NUCLEUS_HPC_TOMORROW_RUNBOOK.md": ("hpc", "NUCLEUS_HPC_TOMORROW_RUNBOOK.md"),
+        # expert annotation pack (reference standard) and acquisition metadata
+        "nucleus_expert_annotation_sheet.xlsx": ("annotations", "nucleus_expert_annotation_sheet.xlsx"),
+        "nucleus_annotation_template.csv": ("annotations", "nucleus_annotation_template.csv"),
+        "nucleus_annotation_guidelines.md": ("annotations", "nucleus_annotation_guidelines.md"),
+        "nucleus_czi_metadata.csv": ("manifests", "nucleus_czi_metadata.csv"),
+        # research documents
+        "NUCLEUS_TAKEOVER_STATUS.md": ("reports_root", "NUCLEUS_TAKEOVER_STATUS.md"),
+        "NUCLEUS_DATASET_AUDIT.md": ("reports_root", "NUCLEUS_DATASET_AUDIT.md"),
+        "NUCLEUS_ALGORITHM_SELECTION_RATIONALE.md": ("reports_root", "NUCLEUS_ALGORITHM_SELECTION_RATIONALE.md"),
+        "NUCLEUS_EXPERIMENT_PROTOCOL.md": ("reports_root", "NUCLEUS_EXPERIMENT_PROTOCOL.md"),
+        "NUCLEUS_MODEL_SELECTION_DEFENSE.md": ("reports_root", "NUCLEUS_MODEL_SELECTION_DEFENSE.md"),
+        "NUCLEUS_LITERATURE_REVIEW.md": ("reports_root", "NUCLEUS_LITERATURE_REVIEW.md"),
+        "nucleus_literature_references.csv": ("reports_root", "nucleus_literature_references.csv"),
+        "NUCLEUS_HPC_READINESS_REPORT.md": ("reports_root", "NUCLEUS_HPC_READINESS_REPORT.md"),
+        "NUCLEUS_MINI_PROJECT_REVIEW.md": ("reports_root", "NUCLEUS_MINI_PROJECT_REVIEW.md"),
+        "NUCLEUS_MINI_PROJECT_REVIEW.pptx": ("reports_root", "NUCLEUS_MINI_PROJECT_REVIEW.pptx"),
     }
 
     def _report_path(self, name: str) -> Path:
@@ -261,7 +285,8 @@ class NucleusService:
         kind, fname = self.REPORT_FILES[name]
         base = {"report": self.config.project_root / "reports", "nreports": self.nroot / "reports", "manifests": self.nroot / "manifests",
                 "annotations": self.nroot / "annotations", "eval": self.bundle_dir / "evaluation",
-                "sheets": self.nroot / "reports" / "contact_sheets"}[kind]
+                "sheets": self.nroot / "reports" / "contact_sheets", "reports_root": self.config.project_root / "reports",
+                "hpc": self.config.project_root / "hpc" / "nucleus"}[kind]
         path = base / fname
         if not path.is_file():
             raise FileNotFoundError(name)
@@ -291,8 +316,18 @@ class NucleusService:
                 code = str(self.bundle_dir / "code")
                 if not (self.bundle_dir / "model_manifest.json").is_file():
                     raise NucleusUnavailable("Nucleus model bundle not found at exports/nucleus_final_export")
-                if code not in sys.path:
-                    sys.path.insert(0, code)
+                # A different bundle's 'cornea_nucleus' may already be imported (bundle swapped after an HPC export):
+                # drop it so this bundle runs its own shipped code, never another bundle's.
+                loaded = sys.modules.get("cornea_nucleus")
+                if loaded is not None and not str(Path(getattr(loaded, "__file__", "") or "").resolve()).startswith(str(Path(code).resolve())):
+                    for name in [m for m in sys.modules if m == "cornea_nucleus" or m.startswith("cornea_nucleus.")]:
+                        del sys.modules[name]
+                for p in list(sys.path):
+                    if p != code and (Path(p) / "cornea_nucleus").is_dir():
+                        sys.path.remove(p)
+                if code in sys.path:
+                    sys.path.remove(code)
+                sys.path.insert(0, code)
                 from cornea_nucleus.nucleus.predictor import NucleusPredictor  # bundle-local package, never PAMR's cornea_ml
                 self._predictor = NucleusPredictor(self.bundle_dir)
             except Exception as exc:
@@ -322,9 +357,25 @@ class NucleusService:
                 "class_counts": manifest.get("class_counts"), "created_utc": manifest.get("created_utc"),
                 "cv_macro_f1_mean": cv.get("outer_macro_f1_mean"), "cv_macro_f1_sd": cv.get("outer_macro_f1_sd"),
                 "cv_balanced_accuracy": cv.get("outer_balanced_accuracy_mean"),
-                "severity_available": False,
-                "severity_notice": "Four-class severity prediction is unavailable: no expert-verified Nucleus severity labels exist.",
+                "task_id": manifest.get("task_id") or ("condition" if manifest else None),
+                "model_kind": manifest.get("model_kind", "sklearn_pipeline") if manifest else None,
+                "severity_available": self.severity_bundle(manifest) and self.state != "error",
+                "severity_notice": ("Four-class severity model loaded from an expert-labelled, cross-validated bundle."
+                                    if self.severity_bundle(manifest) else
+                                    "Four-class severity prediction is unavailable: no expert-verified Nucleus severity labels exist."),
                 "probability_note": "Model probability estimates (not calibrated). Confidence is not clinical certainty."}
+
+    @staticmethod
+    def severity_bundle(manifest: dict[str, Any] | None) -> bool:
+        return bool(manifest) and manifest.get("task_id") == "severity" and tuple(manifest.get("classes") or ()) == SEVERITY_CLASSES
+
+    def verified_severity_labels(self) -> dict[str, str]:
+        out = {}
+        for r in _read_csv(self.nroot / "annotations" / "nucleus_labels.csv"):
+            lab = (r.get("severity_label") or "").strip()
+            if lab in SEVERITY_CLASSES and (r.get("annotator") or "").strip() and (r.get("annotation_date") or "").strip():
+                out[r["image_id"]] = lab
+        return out
 
     def _store(self, db: Database, results: list[dict[str, Any]], hashes: list[str], actor: str) -> dict[str, Any]:
         batch, stamp = "nuc-" + secrets.token_hex(5), utcnow()
@@ -374,11 +425,15 @@ class NucleusService:
         predictor = self.require()
         with self._plock:
             results = predictor.predict_images(paths, [by_id[i]["filename"] for i in image_ids])
+        severity = self.severity_bundle(_read_json(self.bundle_dir / "model_manifest.json"))
+        labels = self.verified_severity_labels() if severity else {}
         for r, i in zip(results, image_ids):
             row = by_id[i]
             r["image_id"] = i
             r["recorded_condition"] = row["condition"]
-            r["used_in_training"] = row["model_eligible"] == "True"
+            if severity:
+                r["recorded_severity"] = labels.get(i, "")
+            r["used_in_training"] = (i in labels) if severity else row["model_eligible"] == "True"
             r["evaluation_note"] = ("training image: functional check only, NOT an accuracy estimate (see cross-validation)"
                                     if r["used_in_training"] else "not used in training: technical inference only (no ground truth)")
         return self._store(db, results, [by_id[i]["sha256"] for i in image_ids], actor)
@@ -432,6 +487,78 @@ class NucleusService:
                 "ready_for_training": all(c["passed"] for c in checks),
                 "next_step": "Export the label CSV, copy it to datasets/Nucleus/annotations/nucleus_labels.csv after expert review, then run "
                              "scripts/nucleus_augment.py and scripts/nucleus_benchmark.py --task severity."}
+
+    def pipeline_status(self, db: Database) -> dict[str, Any]:
+        """End-to-end readiness: labels -> HPC package -> HPC outputs -> exported severity model -> app."""
+        root = self.config.project_root
+        labels = self.verified_severity_labels()
+        label_rows = _read_csv(self.nroot / "annotations" / "nucleus_labels.csv")
+        blocker = _read_json(self.nroot / "reports" / "nucleus_severity_training_blocker.json") or {}
+        manifest = _read_json(self.bundle_dir / "model_manifest.json") or {}
+        hpc_dir = root / "hpc" / "nucleus"
+        stages_dir = root / "runs_hpc" / "stages"
+        stages: dict[str, str] = {}
+        if stages_dir.is_dir():
+            for f in sorted(stages_dir.iterdir()):
+                if f.suffix in (".done", ".failed", ".blocked", ".running"):
+                    stages[f.stem] = f.suffix[1:]
+        selection = _read_json(root / "runs_hpc" / "comparison" / "selection.json")
+        by_class = dict(Counter(labels.values()))
+        labels_ready = not blocker.get("problems") and len(by_class) == 4
+        steps = [
+            {"step": "Dataset audit, duplicate grouping and manifests", "state": "done" if self.manifest() else "pending"},
+            {"step": "Training-only augmentation and previews",
+             "state": "done" if (self.nroot / "manifests" / "nucleus_augmentation_manifest.csv").is_file() else "pending"},
+            {"step": "Expert severity labels (>= 2 independent groups per class)", "state": "done" if labels_ready else "blocked",
+             "detail": f"{len(labels)} verified of {len(label_rows)} unique images; by class {by_class or 'none'}"},
+            {"step": "HPC package and execution guide",
+             "state": "done" if (hpc_dir / "NUCLEUS_HPC_EXECUTION_GUIDE.md").is_file() else "pending"},
+            {"step": "HPC run outputs returned (runs_hpc/)", "state": "done" if selection else ("partial" if stages else "pending"),
+             "detail": ", ".join(f"{k}: {v}" for k, v in stages.items()) or "no runs_hpc/ folder yet"},
+            {"step": "Validated four-class severity model exported and loaded",
+             "state": ("done" if self.severity_bundle(manifest) and self.state == "ready"
+                       else "ready_to_load" if self.severity_bundle(manifest) else "pending"),
+             "detail": f"current bundle task: {manifest.get('task_id') or ('condition' if manifest else 'none')}"},
+        ]
+        return {"steps": steps, "verified_labels": len(labels), "verified_by_class": by_class, "unique_images": len(label_rows),
+                "blocker_problems": blocker.get("problems", []), "hpc_stages": stages,
+                "hpc_selection": (selection or {}).get("selected"),
+                "bundle_task": manifest.get("task_id") or ("condition" if manifest else None),
+                "app_annotations": self.readiness(db)}
+
+    def analysis_report(self, db: Database) -> str:
+        """Markdown snapshot of the current Nucleus state (dataset, labels, model, validation, readiness)."""
+        o = self.overview(db)
+        st, pipe = o["model"], self.pipeline_status(db)
+        s = o["summary"]
+        res = self.results()
+        lines = ["# CorneaScope Nucleus analysis report", "", f"Generated {utcnow()} UTC.", "",
+                 "## Dataset", "", "| quantity | value |", "|---|---|"]
+        for k in ("primary_files", "unique_primary_images_by_sha256", "exact_duplicate_pairs", "model_eligible_condition_pilot",
+                  "model_eligible_leakage_groups"):
+            if k in s:
+                lines.append(f"| {k.replace('_', ' ')} | {s[k]} |")
+        lines += ["", "## Severity labels", "",
+                  f"Verified expert labels: **{pipe['verified_labels']}** of {pipe['unique_images']} unique images; "
+                  f"by class {pipe['verified_by_class'] or 'none'}."]
+        lines += [f"- {p}" for p in pipe["blocker_problems"]]
+        lines += ["", "## Model", "", f"- Bundle task: **{st.get('task') or 'none'}** (`{st.get('model_version')}`)",
+                  f"- Severity prediction available: **{'yes' if st['severity_available'] else 'no'}** - {st['severity_notice']}",
+                  f"- Notice: {st.get('notice') or '-'}"]
+        if st.get("cv_macro_f1_mean") is not None:
+            lines.append(f"- Cross-validated macro-F1 {st['cv_macro_f1_mean']:.3f} +- {st.get('cv_macro_f1_sd') or 0:.3f}; "
+                         f"balanced accuracy {st.get('cv_balanced_accuracy') or 0:.3f}")
+        if res.get("available"):
+            pooled = res["metrics"].get("cross_validation", {}).get("pooled_oof_first_repeat", {})
+            if pooled.get("per_class"):
+                lines += ["", "| class | precision | recall | F1 | n |", "|---|---|---|---|---|"]
+                lines += [f"| {c} | {v['precision']:.3f} | {v['recall']:.3f} | {v['f1']:.3f} | {v['support']} |"
+                          for c, v in pooled["per_class"].items()]
+        lines += ["", "## Pipeline readiness", "", "| step | state | detail |", "|---|---|---|"]
+        lines += [f"| {x['step']} | {x['state']} | {x.get('detail', '')} |" for x in pipe["steps"]]
+        lines += ["", "Predictions are stored in the CorneaScope database (`nucleus_predictions`).",
+                  "This report is a research summary, not a clinical assessment.", ""]
+        return "\n".join(lines)
 
     def export_labels(self, db: Database, actor: str) -> tuple[str, str]:
         anns = {a["image_id"]: a for a in self.annotations(db)}
