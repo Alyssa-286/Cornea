@@ -1,0 +1,13 @@
+{
+  "zip": "exports/nucleus_final_export.zip",
+  "zip_sha256": "a0e12d57082937c323d5684c37e429605d2228c059e0a2b6e9542679cc84daf0",
+  "zip_mb": 84.4,
+  "smoke_test": {
+    "fresh_process": true,
+    "isolated_python (-I)": true,
+    "images": 7,
+    "labels_match": true,
+    "max_abs_probability_diff": 4.499999999999296e-07,
+    "passed": true
+  }
+}

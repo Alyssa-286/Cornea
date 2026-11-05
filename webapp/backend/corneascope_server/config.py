@@ -58,6 +58,8 @@ class AppConfig:
     # Overrides used by tests to simulate a missing model bundle.
     bundle_dirs_override: tuple[Path, ...] | None = None
     export_zip_override: Path | None = None
+    # Override used by tests to point the Nucleus module at a different (or missing) bundle.
+    nucleus_bundle_override: Path | None = None
 
     @property
     def database(self) -> Path:

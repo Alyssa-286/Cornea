@@ -1,6 +1,7 @@
 import type {
   Alert, AlertDetail, Annotation, AuditEntry, Dashboard, Health, Item, ModelStatus, Notification, PredictionBatch,
   Readiness, Reading, Results, Sample, SevImage, Settings, SeverityGate, SystemInfo, Unit, User,
+  NucAnnotation, NucAugmentation, NucBatch, NucDuplicate, NucImage, NucModelStatus, NucOverview, NucReadiness, NucResults,
 } from "./types";
 
 export class ApiError extends Error {
@@ -100,6 +101,24 @@ export const api = {
   deleteAnnotation: (id: number) => del<{ ok: boolean }>(`/severity/annotations/${id}`),
   readiness: (marker: string) => get<Readiness>(`/severity/readiness${qs({ marker })}`),
   severityExportUrl: (marker: string) => `/api/severity/export.csv${qs({ marker })}`,
+
+  nucOverview: () => get<NucOverview>("/nucleus/overview"),
+  nucImages: (p: { scope?: string; condition?: string; q?: string }) => get<NucImage[]>(`/nucleus/images${qs(p)}`),
+  nucDuplicates: () => get<NucDuplicate[]>("/nucleus/duplicates"),
+  nucThumbUrl: (id: string, size = 320) => `/api/nucleus/images/${encodeURIComponent(id)}/thumb?size=${size}`,
+  nucPreprocessUrl: (id: string) => `/api/nucleus/images/${encodeURIComponent(id)}/preprocessing.png`,
+  nucAugmentation: () => get<NucAugmentation>("/nucleus/augmentation"),
+  nucAugThumbUrl: (index: number, size = 240) => `/api/nucleus/augmentation/${index}/thumb?size=${size}`,
+  nucResults: () => get<NucResults>("/nucleus/results"),
+  nucFileUrl: (name: string) => `/api/nucleus/files/${encodeURIComponent(name)}`,
+  nucModel: () => get<NucModelStatus>("/nucleus/model"),
+  nucPredict: (files: File[]) => { const f = new FormData(); files.forEach((x) => f.append("files", x, x.name)); return post<NucBatch>("/nucleus/predict", f); },
+  nucPredictDataset: (image_ids: string[]) => post<NucBatch>("/nucleus/predict-dataset", { image_ids }),
+  nucAnnotations: () => get<NucAnnotation[]>("/nucleus/annotations"),
+  nucAnnotate: (a: { image_id: string; severity_label: string; confidence?: string; specimen_id?: string; notes?: string }) => post<NucAnnotation>("/nucleus/annotations", a),
+  nucDeleteAnnotation: (id: string) => del<{ ok: boolean }>(`/nucleus/annotations/${encodeURIComponent(id)}`),
+  nucReadiness: () => get<NucReadiness>("/nucleus/readiness"),
+  nucLabelsExportUrl: "/api/nucleus/labels/export.csv",
 
   settings: () => get<Settings>("/settings"),
   saveSettings: <K extends keyof Settings>(section: K, value: Settings[K]) => put<Settings[K]>(`/settings/${section}`, value),

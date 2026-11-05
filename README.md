@@ -27,6 +27,25 @@ legacy/server_api_draft/  earlier unfinished API draft, kept for reference only
 
 Manifest `relative_path` values for extracted workspace images are relative to `datasets/`. Historical reports and run logs keep the paths that were recorded at the time.
 
+## Nucleus module (independent of PAMR)
+
+`src/cornea_ml/nucleus/` + `scripts/nucleus_*.py` audit, augment, benchmark and export the Nucleus (DAPI) images; CorneaScope shows the
+whole workflow under **Nucleus Analysis**. See `datasets/Nucleus/README.md` and `reports/NUCLEUS_DEMO_REPORT.md`. No expert severity labels
+exist, so the four-class severity model is blocked (`datasets/Nucleus/reports/nucleus_severity_training_blocker.json`); the exported
+model `exports/nucleus_final_export.zip` is an explicitly labelled *experimental-condition* pilot (Control / Hypo / Hypo+Met / Met).
+
+```powershell
+.venv_app\Scripts\python.exe scripts/nucleus_audit.py
+.venv_app\Scripts\python.exe scripts/nucleus_augment.py
+.venv_app\Scripts\python.exe scripts/nucleus_benchmark.py --task condition
+.venv_app\Scripts\python.exe scripts/nucleus_benchmark.py --task severity
+.venv_app\Scripts\python.exe scripts/nucleus_export.py
+.venv_app\Scripts\python.exe scripts/nucleus_reports.py
+.venv_app\Scripts\python.exe -m pytest tests/test_nucleus.py -q
+```
+
+Extra packages: `requirements-nucleus.txt` (torchvision, xgboost) on top of `webapp/backend/requirements.txt`.
+
 ## Environment
 
 The code runs its audit and NumPy baseline with Python, NumPy, Pillow, and Matplotlib. Scikit-learn enables the additional logistic regression, linear and RBF SVM, Random Forest, Extra Trees, and histogram gradient boosting candidates. Frozen visual embeddings need a local compatible checkpoint plus PyTorch and Transformers. Downloads are disabled unless explicitly enabled with a pinned commit revision in the embedding API.

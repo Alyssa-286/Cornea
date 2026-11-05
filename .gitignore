@@ -23,3 +23,10 @@ checkpoints/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Nucleus: local HPC bundle (rebuild with scripts/hpc/make_nucleus_hpc_bundle.ps1), HPC outputs, feature cache
+hpc_bundle/
+runs_hpc/
+hpc_cache/
+runs/nucleus_feature_cache/
+runs/nucleus_benchmark_*.log

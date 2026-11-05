@@ -1,0 +1,17 @@
+{
+  "policy": "standard8",
+  "views_per_image": 8,
+  "seed": 42,
+  "generated_files": 616,
+  "by_kind_and_class": {
+    "experimental_condition|Control": 88,
+    "experimental_condition|Hypo": 56,
+    "experimental_condition|Hypo+Met": 112,
+    "experimental_condition|Met": 224,
+    "unlabelled_preview|": 136
+  },
+  "condition_pilot_parents": 60,
+  "verified_severity_parents": 0,
+  "unlabelled_preview_parents": 17,
+  "date": "2026-11-05"
+}

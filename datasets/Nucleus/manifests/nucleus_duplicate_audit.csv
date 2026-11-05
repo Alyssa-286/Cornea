@@ -1,0 +1,55 @@
+image_a,image_b,relation,sha256_equal,phash_hamming,max_dihedral_corr_64px
+Nucleus/Control/40x/Nuc_c_40x_3.jpg,Nucleus/Control/40x/Nuc_c_40x_4.jpg,near_duplicate_suspected,False,12,0.9254
+Nucleus/deekshaakka/Nuc_H1_10X_1.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/10x_1_Nucleus.jpg,near_duplicate_suspected,False,0,0.9998
+Nucleus/deekshaakka/Nuc_H1_20X_1.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/20x_1_Nucleus.jpg,near_duplicate_suspected,False,4,0.9977
+Nucleus/deekshaakka/Nuc_H1_40X_1.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/40x_1_Nucleus.jpg,near_duplicate_suspected,False,0,0.9999
+Nucleus/deekshaakka/Nuc_H1_40X_2.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/40x_2_Nucleus.jpg,near_duplicate_suspected,False,0,0.9999
+Nucleus/deekshaakka/Nuc_H1_40X_3.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/40x_3_Nucleus.jpg,near_duplicate_suspected,False,0,0.9998
+Nucleus/deekshaakka/Nuc_H1_40X_4.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/40x_4_Nucleus.jpg,near_duplicate_suspected,False,0,0.9999
+Nucleus/deekshaakka/Nuc_H1_63X_1.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/63x_1_Nucleus.jpg,near_duplicate_suspected,False,0,0.9997
+Nucleus/deekshaakka/Nuc_H1_63X_2.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/63x_2_Nucleus.jpg,near_duplicate_suspected,False,2,0.9998
+Nucleus/deekshaakka/Nuc_H1_63X_2a.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/63x_2a_Nucleus.jpg,near_duplicate_suspected,False,0,0.9998
+Nucleus/deekshaakka/Nuc_H1_63X_3.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/63x_3_Nucleus.jpg,near_duplicate_suspected,False,0,0.9999
+Nucleus/deekshaakka/Nuc_H1_63X_4.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/63x_4_Nucleus.jpg,near_duplicate_suspected,False,0,0.9997
+Nucleus/deekshaakka/Nuc_H1_63X_5.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/63x_5_Nucleus.jpg,near_duplicate_suspected,False,0,0.9998
+Nucleus/deekshaakka/Nuc_H1_63X_6.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/63x_6_Nucleus.jpg,near_duplicate_suspected,False,0,0.9993
+Nucleus/deekshaakka/Nuc_H1_63X_7.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/63x_7_Nucleus.jpg,near_duplicate_suspected,False,0,0.9994
+Nucleus/deekshaakka/Nuc_H1_63X_8.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/63x_8_Nucleus.jpg,near_duplicate_suspected,False,2,0.9997
+Nucleus/deekshaakka/Nuc_H1_63X_9.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/63x_9_Nucleus.jpg,near_duplicate_suspected,False,2,0.9996
+Nucleus/deekshaakka/Nuc_H1_Image23_MIP.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Image_23_Nucleus.jpg,near_duplicate_suspected,False,0,0.9998
+Nucleus/Hypo/MT 7/63x/Nuc_H7_63X_1.jpg,Nucleus/Hypo/MT 7/63x/Nuc_H7_63X_2.jpg,near_duplicate_suspected,False,10,0.939
+Nucleus/Hypo+Met/Hypo +2.5mM MT 7 D/40x/Nuc_H7_MET7_40X_1.jpg,Nucleus/Hypo+Met/Hypo +2.5mM MT 7 D/40x/Nuc_H7_MET7_40X_2.jpg,near_duplicate_suspected,False,14,0.94
+Nucleus/MET/5 mM met 7 days/63x/Nuc_MET7_63X_7.jpg,Nucleus/MET/5 mM met 7 days/63x/Nuc_MET7_63X_8.jpg,near_duplicate_suspected,False,2,0.9649
+Nucleus/deekshaakka/Nuc_H1_10X_1.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_10X_1.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_20X_1.jpg,Nucleus/deekshaakka/Nuc_H1_20X_1_MIP.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_20X_1.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_20X_1.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_20X_1.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_20X_1_MIP.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_40X_1.jpg,Nucleus/deekshaakka/Nuc_H1_40X_1_MIP.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_40X_1.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_40X_1.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_40X_1.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_40X_1_MIP.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_40X_2.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_40X_2.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_40X_3.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_40X_3.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_40X_4.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_40X_4.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_63X_1.jpg,Nucleus/deekshaakka/Nuc_H1_63X_1_MIP.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_63X_1.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_63X_1.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_63X_1.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_63X_1_MIP.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_63X_2.jpg,Nucleus/deekshaakka/Nuc_H1_63X_2_MIP.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_63X_2.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_63X_2.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_63X_2.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_63X_2_MIP.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_63X_2a.jpg,Nucleus/deekshaakka/Nuc_H1_63X_2a_MIP.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_63X_2a.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_63X_2a.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_63X_2a.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_63X_2a_MIP.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_63X_3.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_63X_3.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_63X_4.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_63X_4.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_63X_5.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_63X_5.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_63X_6.jpg,Nucleus/deekshaakka/Nuc_H1_63X_6_MIP.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_63X_6.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_63X_6.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_63X_6.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_63X_6_MIP.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_63X_7.jpg,Nucleus/deekshaakka/Nuc_H1_63X_7_MIP.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_63X_7.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_63X_7.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_63X_7.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_63X_7_MIP.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_63X_8.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_63X_8.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_63X_9.jpg,Nucleus/deekshaakka/Nuc_H1_63X_9_MIP.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_63X_9.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_63X_9.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_63X_9.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_63X_9_MIP.jpg,exact_duplicate,True,0,1.0
+Nucleus/deekshaakka/Nuc_H1_Image23_MIP.jpg,my ref/DeekshaNaik_H1_JPG/Nucleus/Nuc_H1_Image23_MIP.jpg,exact_duplicate,True,0,1.0

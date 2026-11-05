@@ -35,11 +35,12 @@ from .schemas import (AlertActionIn, AnnotationIn, FolderIn, ItemIn, LoginIn, Re
 from .security import AuthError, LoginThrottle, has_role, login, logout, resolve_token, sensor_key_hash, sync_users
 from .settings_store import SECTIONS, SettingsError, all_settings, get_section, update_section
 from .severity import AnnotationError, SeverityWorkspace
+from .nucleus import NucleusError, NucleusService, NucleusUnavailable
 
 log = logging.getLogger("corneascope")
 COOKIE = "cs_session"
 DOMAIN_ERRORS = (storage.StorageError, inventory.InventoryError, alert_engine.AlertError, demo.DemoError,
-                 SettingsError, AnnotationError)
+                 SettingsError, AnnotationError, NucleusError)
 
 
 class Services:
@@ -50,6 +51,7 @@ class Services:
         self.notifier = Notifier(self.db, config)
         self.model = ModelService(config)
         self.severity = SeverityWorkspace(config)
+        self.nucleus = NucleusService(config, self.db)
         self.throttle = LoginThrottle()
         self.user_problems = sync_users(self.db, config.users)
         self.scheduler_last: dict[str, Any] = {"last_run_utc": None, "last_error": "", "runs": 0}
@@ -74,6 +76,7 @@ def create_app(config: AppConfig | None = None) -> FastAPI:
         task = None
         if config.preload_model:
             threading.Thread(target=svc.model.load, name="model-preload", daemon=True).start()
+            threading.Thread(target=svc.nucleus.load, name="nucleus-model-preload", daemon=True).start()
         if config.scheduler_enabled:
             async def loop():
                 while True:
@@ -494,6 +497,132 @@ def create_app(config: AppConfig | None = None) -> FastAPI:
     def severity_export(marker: str = "PAMR", user: dict = Depends(operator)):
         name, content = svc.severity.export_csv(svc.db, marker, user["username"])
         return _csv_response(content, name)
+
+    # ------------------------------------------------------------------ Nucleus module (independent of PAMR)
+    nuc = svc.nucleus
+
+    def _nuc(fn, *args):
+        try:
+            return fn(*args)
+        except NucleusUnavailable as exc:
+            raise HTTPException(503, f"Nucleus model unavailable: {exc}") from None
+
+    @app.get("/api/nucleus/overview")
+    def nucleus_overview(user: dict = Depends(viewer)):
+        return nuc.overview(svc.db)
+
+    @app.get("/api/nucleus/images")
+    def nucleus_images(scope: str = "primary", condition: str = "", q: str = Query("", max_length=100), user: dict = Depends(viewer)):
+        return nuc.images(scope, condition, q)
+
+    @app.get("/api/nucleus/duplicates")
+    def nucleus_duplicates(user: dict = Depends(viewer)):
+        return nuc.duplicate_pairs()
+
+    @app.get("/api/nucleus/images/{image_id}/thumb")
+    def nucleus_thumb(image_id: str, size: int = 320, user: dict = Depends(viewer)):
+        try:
+            return FileResponse(nuc.image_thumb(image_id, size), media_type="image/jpeg", headers={"Cache-Control": "private, max-age=86400"})
+        except NucleusError:
+            raise HTTPException(404, "Unknown image") from None
+
+    @app.get("/api/nucleus/images/{image_id}/original")
+    def nucleus_original(image_id: str, user: dict = Depends(viewer)):
+        try:
+            return FileResponse(nuc.image_original(image_id))
+        except NucleusError:
+            raise HTTPException(404, "Unknown image") from None
+
+    @app.get("/api/nucleus/images/{image_id}/preprocessing.png")
+    def nucleus_preprocessing(image_id: str, user: dict = Depends(viewer)):
+        try:
+            return Response(nuc.preprocessing_preview(image_id), media_type="image/png")
+        except NucleusError:
+            raise HTTPException(404, "Unknown image") from None
+
+    @app.get("/api/nucleus/augmentation")
+    def nucleus_augmentation(user: dict = Depends(viewer)):
+        return nuc.augmentation()
+
+    @app.get("/api/nucleus/augmentation/{index}/thumb")
+    def nucleus_aug_thumb(index: int, size: int = 240, user: dict = Depends(viewer)):
+        try:
+            return FileResponse(nuc.augmented_thumb(index, size), media_type="image/jpeg", headers={"Cache-Control": "private, max-age=86400"})
+        except NucleusError:
+            raise HTTPException(404, "Unknown augmented image") from None
+
+    @app.get("/api/nucleus/results")
+    def nucleus_results(user: dict = Depends(viewer)):
+        return nuc.results()
+
+    @app.get("/api/nucleus/files/{name}")
+    def nucleus_file(name: str, user: dict = Depends(viewer)):
+        try:
+            path = nuc.report_file(name)
+        except FileNotFoundError:
+            raise HTTPException(404, "Report file not found") from None
+        inline = path.suffix.lower() in (".png", ".jpg", ".md", ".csv", ".json")
+        return FileResponse(path, filename=name, content_disposition_type="inline" if inline else "attachment")
+
+    @app.get("/api/nucleus/model")
+    def nucleus_model(user: dict = Depends(viewer)):
+        return nuc.status()
+
+    @app.post("/api/nucleus/model/load")
+    async def nucleus_model_load(user: dict = Depends(operator)):
+        await asyncio.to_thread(nuc.load)
+        return nuc.status()
+
+    @app.post("/api/nucleus/predict")
+    async def nucleus_predict(files: list[UploadFile] = File(...), user: dict = Depends(operator)):
+        limit = config.max_upload_mb * 1024 * 1024
+        payload = [((f.filename or "upload"), await f.read(limit + 1)) for f in files[: config.max_batch_images + 1]]
+        return await asyncio.to_thread(_nuc, nuc.predict_uploads, svc.db, payload, user["username"])
+
+    @app.post("/api/nucleus/predict-dataset")
+    async def nucleus_predict_dataset(body: dict[str, Any], user: dict = Depends(operator)):
+        ids = body.get("image_ids") or []
+        if not isinstance(ids, list) or not all(isinstance(i, str) for i in ids):
+            raise HTTPException(422, "image_ids must be a list of strings")
+        return await asyncio.to_thread(_nuc, nuc.predict_dataset, svc.db, ids, user["username"])
+
+    @app.post("/api/nucleus/severity/predict")
+    def nucleus_severity_predict(user: dict = Depends(operator)):
+        raise HTTPException(409, "Four-class Nucleus severity prediction is unavailable: no expert-verified severity labels exist.")
+
+    @app.get("/api/nucleus/history")
+    def nucleus_history(limit: int = Query(100, gt=0, le=1000), user: dict = Depends(viewer)):
+        rows = svc.db.query("SELECT * FROM nucleus_predictions ORDER BY id DESC LIMIT ?", (limit,))
+        for r in rows:
+            r["probabilities"] = json.loads(r["probabilities"])
+        return rows
+
+    @app.get("/api/nucleus/annotations")
+    def nucleus_annotations(user: dict = Depends(viewer)):
+        return nuc.annotations(svc.db)
+
+    @app.post("/api/nucleus/annotations")
+    def nucleus_annotate(body: dict[str, Any], user: dict = Depends(operator)):
+        return nuc.annotate(svc.db, body, user["username"])
+
+    @app.delete("/api/nucleus/annotations/{image_id}")
+    def nucleus_annotation_delete(image_id: str, user: dict = Depends(operator)):
+        nuc.delete_annotation(svc.db, image_id, user["username"])
+        return {"ok": True}
+
+    @app.get("/api/nucleus/readiness")
+    def nucleus_readiness(user: dict = Depends(viewer)):
+        return nuc.readiness(svc.db)
+
+    @app.get("/api/nucleus/labels/export.csv")
+    def nucleus_labels_export(user: dict = Depends(operator)):
+        name, content = nuc.export_labels(svc.db, user["username"])
+        return _csv_response(content, name)
+
+    @app.get("/api/reports/nucleus_predictions.csv")
+    def report_nucleus_predictions(user: dict = Depends(viewer)):
+        return _rows_csv(svc.db.query("SELECT batch_id, input_name, sha256, predicted_class, probabilities, confidence, uncertainty, warnings, "
+                                      "model_version, task, actor, created_utc FROM nucleus_predictions ORDER BY id"), "nucleus_predictions.csv")
 
     # ------------------------------------------------------------------ reports
     def _csv_response(content: str, filename: str) -> Response:

@@ -1,0 +1,15 @@
+# Same pins as the laptop run (.venv_app) so HPC results are directly comparable and the exported pickle loads in CorneaScope.
+numpy==2.5.4
+scikit-learn==1.9.1
+scipy==1.18.1
+Pillow==13.0.0
+matplotlib==3.11.2
+joblib
+torch==2.14.1
+torchvision==0.29.1
+transformers==4.57.1
+safetensors==0.8.0
+huggingface_hub==0.36.2
+xgboost==3.4.1
+PyYAML>=6.0
+pytest>=8

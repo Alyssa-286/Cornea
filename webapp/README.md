@@ -30,6 +30,19 @@ webapp/
   data/                   created at runtime: corneascope.db, uploads/, thumbs/, exports/ (git-ignored)
 ```
 
+## Nucleus Analysis (added for the November 6 demo)
+
+The sidebar's first research entry is **Nucleus Analysis** (`/nucleus`, backend `corneascope_server/nucleus.py`, routes `/api/nucleus/*`).
+Nine tabs: overview, gallery, audit, augmentation, preprocessing, models, inference, annotation and report.
+- It loads only `exports/nucleus_final_export` (SHA-256-verified). The bundle code is imported as the separate package `cornea_nucleus`, so it
+  cannot shadow the PAMR bundle's `cornea_ml`. Both models run side by side, and a test covers this.
+- It predicts the **experimental condition** an image resembles (Control / Hypo / Hypo+Met / Met). It does not predict severity.
+  `POST /api/nucleus/severity/predict` always returns 409 until expert labels exist.
+- Nucleus severity annotations live in their own table (`nucleus_annotations`), are audited, and are exported to `webapp/data/exports/`.
+  Nothing is written to `datasets/`.
+- PAMR pages are unchanged in function and are labelled "PAMR pilot (separate)" in the navigation.
+- After installing, add the Nucleus extras: `uv pip install --python .venv_app\Scripts\python.exe -r requirements-nucleus.txt --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match`.
+
 ## 1. Install (Windows, once)
 
 Prerequisites:

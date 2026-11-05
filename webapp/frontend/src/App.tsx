@@ -9,6 +9,7 @@ import CommandCentre from "./pages/CommandCentre";
 import Inventory from "./pages/Inventory";
 import Login from "./pages/Login";
 import ModelResults from "./pages/ModelResults";
+import NucleusPage from "./pages/Nucleus";
 import Reports from "./pages/Reports";
 import SettingsPage from "./pages/Settings";
 import SeverityWorkspace from "./pages/Severity";
@@ -19,9 +20,10 @@ const NAV = [
   { to: "/storage", label: "Storage Monitoring", short: "Storage", icon: "❄", primary: true },
   { to: "/inventory", label: "Cornea Inventory", short: "Inventory", icon: "▤", primary: true },
   { to: "/alerts", label: "Alerts", short: "Alerts", icon: "⚑", primary: true },
-  { to: "/ai", label: "AI Cornea Analysis", short: "AI", icon: "✦" },
-  { to: "/results", label: "Model Results", short: "Results", icon: "▥" },
-  { to: "/severity", label: "Severity Workspace", short: "Severity", icon: "✎" },
+  { to: "/nucleus", label: "Nucleus Analysis", short: "Nucleus", icon: "✦" },
+  { to: "/ai", label: "PAMR pilot (separate)", short: "PAMR", icon: "◇" },
+  { to: "/results", label: "PAMR pilot results", short: "PAMR results", icon: "▥" },
+  { to: "/severity", label: "PAMR severity labels", short: "PAMR labels", icon: "✎" },
   { to: "/reports", label: "Reports", short: "Reports", icon: "⇩" },
   { to: "/settings", label: "Settings & Audit", short: "Settings", icon: "⚙" },
 ];
@@ -97,6 +99,7 @@ export default function App() {
           <Route path="/storage" element={<Storage />} />
           <Route path="/inventory" element={<Inventory />} />
           <Route path="/alerts" element={<Alerts />} />
+          <Route path="/nucleus" element={<NucleusPage />} />
           <Route path="/ai" element={<AiAnalysis />} />
           <Route path="/results" element={<ModelResults />} />
           <Route path="/severity" element={<SeverityWorkspace />} />

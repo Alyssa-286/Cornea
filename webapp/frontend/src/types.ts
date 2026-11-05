@@ -147,3 +147,49 @@ export interface SystemInfo {
   model_state: string; users: { username: string; role: Role; source: string; active: number }[];
   auth_problems: string[]; channels: Record<string, string>; sensor_contract: Record<string, unknown>;
 }
+
+// ------------------------------------------------------------------ Nucleus module
+export interface NucImage {
+  image_id: string; filename: string; relative_path: string; scope: string; condition: string; condition_detail: string;
+  magnification: string; is_mip: string; width: string; height: string; format: string; mode: string; file_size_bytes: string;
+  sha256: string; duplicate_role: string; parent_image_id: string; relation: string; exact_duplicate_group: string;
+  near_duplicate_group: string; leakage_group: string; acquisition_group: string; model_eligible: string; exclusion_reason: string;
+  quality_issues: string; source_file: string;
+}
+export interface NucCheck { check: string; value: number; passed: boolean }
+export interface NucReadiness { unique_images: number; annotated: number; by_class: Record<string, number>; groups_by_class: Record<string, number>; checks: NucCheck[]; ready_for_training: boolean; next_step: string }
+export interface NucModelStatus {
+  state: string; error: string; load_seconds: number | null; bundle_present: boolean; model_version?: string; task?: string; notice?: string;
+  classes?: string[]; feature_set?: string; estimator?: string; params?: Record<string, unknown>; model_sha256?: string; training_rows?: number;
+  class_counts?: Record<string, number>; cv_macro_f1_mean?: number; cv_macro_f1_sd?: number; cv_balanced_accuracy?: number;
+  severity_available: boolean; severity_notice: string; probability_note: string;
+}
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export interface NucOverview { available: boolean; summary: Record<string, any>; augmentation: Record<string, any>; severity_blocker: { notice: string } | null; severity_readiness: NucReadiness; model: NucModelStatus; pamr_isolation: string }
+export interface NucDuplicate { image_a: string; image_b: string; relation: string; sha256_equal: string; phash_hamming: string; max_dihedral_corr_64px: string }
+export interface NucView { index: number; transform: string; description: string; seed: string; realised: string; file: string }
+export interface NucAugParent { parent_image_id: string; parent_filename: string; parent_group_id: string; label_kind: string; verified_class: string; views: NucView[] }
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export interface NucAugmentation { summary: Record<string, any>; parents: NucAugParent[]; total_files: number; rules: string[] }
+export interface NucPerClass { precision: number; recall: number; f1: number; specificity: number; support: number }
+export interface NucPooled {
+  macro_f1: number; balanced_accuracy: number; mcc: number; confusion_matrix: number[][]; confusion_matrix_labels: string[];
+  per_class: Record<string, NucPerClass>; per_class_roc_auc?: Record<string, number>; per_class_pr_auc?: Record<string, number>; ordinal_metrics_note?: string;
+}
+export interface NucMetrics {
+  notice: string; classes: string[]; n_images: number;
+  validation: { scheme: string; grouping: string; augmentation: string; independent_test_note: string };
+  selected: { feature_set: string; model: string; final_params: Record<string, unknown>; selection_rule: string; tied_candidates: string[]; model_sha256: string };
+  training_performance: { macro_f1: number; balanced_accuracy: number; accuracy: number; note: string };
+  cross_validation: { outer_macro_f1_mean: number; outer_macro_f1_sd: number; outer_balanced_accuracy_mean: number; pooled_oof_mcc_mean_over_repeats: number; pooled_oof_macro_f1_mean_over_repeats: number; pooled_oof_first_repeat: NucPooled };
+  baselines: Record<string, { outer_macro_f1_mean: number; outer_macro_f1_sd: number }>;
+  augmentation_ablation: { feature_set: string; model: string; policy: string; views_per_image: number; outer_macro_f1_mean: number; outer_macro_f1_sd: number }[];
+  oof_by_magnification: Record<string, { n_predictions: number; accuracy: number; true_class_counts_per_repeat: Record<string, number> }>;
+}
+export interface NucResults { available: boolean; reason?: string; metrics: NucMetrics; comparison: Record<string, string>[]; files: { name: string; bytes: number }[] }
+export interface NucPrediction {
+  input: string; sha256: string; predicted_class: string; probabilities: Record<string, number>; confidence: number; margin: number;
+  normalised_entropy: number; uncertainty: string; warnings: string[]; model_version: string; task: string; evaluation_note?: string; recorded_condition?: string;
+}
+export interface NucBatch { batch_id: string; predicted_utc: string; model_version: string; task: string; notice: string; probability_note: string; severity_notice: string; images: number; predictions: NucPrediction[] }
+export interface NucAnnotation { id: number; image_id: string; severity_label: string; confidence: string; specimen_id: string; notes: string; annotator: string; revision: number; updated_utc: string }

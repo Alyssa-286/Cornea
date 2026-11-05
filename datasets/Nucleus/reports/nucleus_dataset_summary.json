@@ -1,0 +1,108 @@
+{
+  "total_files_all_scopes": 131,
+  "primary_files": 89,
+  "primary_files_by_folder": {
+    "Control": 11,
+    "deekshaakka": 25,
+    "Hypo": 8,
+    "Hypo+Met": 16,
+    "MET": 29
+  },
+  "deekshaakka_files": 25,
+  "deekshaakka_unique": 17,
+  "alternate_export_reference_files": 42,
+  "unique_primary_images_by_sha256": 81,
+  "exact_duplicate_groups": 17,
+  "exact_duplicate_pairs": 33,
+  "near_duplicate_pairs_suspected": 21,
+  "near_duplicate_groups": 21,
+  "unique_primary_by_magnification": {
+    "40X": 32,
+    "10X": 1,
+    "20X": 1,
+    "63X": 46,
+    "unknown": 1
+  },
+  "unique_primary_by_condition": {
+    "Control": 11,
+    "H1 (undocumented)": 17,
+    "Hypo": 8,
+    "Hypo+Met": 16,
+    "Met": 29
+  },
+  "unique_primary_by_acquisition_group": {
+    "Control": 11,
+    "H1_deekshaakka_session": 17,
+    "Hypo/MT 7": 8,
+    "Hypo+Met/Hypo +2.5mM MT 7 D": 9,
+    "Hypo+Met/Hypo +2.5mM MT 7 D 2": 2,
+    "Hypo+Met/Hypo+5mM MT 7D": 5,
+    "MET/2.5 mM met 7 days": 11,
+    "MET/5 mM met 7 days": 18
+  },
+  "model_eligible_condition_pilot": 60,
+  "model_eligible_by_condition": {
+    "Control": 11,
+    "Hypo": 7,
+    "Hypo+Met": 14,
+    "Met": 28
+  },
+  "model_eligible_by_condition_and_magnification": {
+    "Control|40X": 11,
+    "Hypo|40X": 1,
+    "Hypo|63X": 6,
+    "Hypo+Met|40X": 8,
+    "Hypo+Met|63X": 6,
+    "Met|40X": 8,
+    "Met|63X": 20
+  },
+  "model_eligible_leakage_groups": 56,
+  "excluded_primary": {
+    "Nucleus/deekshaakka/Nuc_H1_10X_1.jpg": "experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_20X_1.jpg": "experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_20X_1_MIP.jpg": "exact duplicate copy; experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_40X_1.jpg": "experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_40X_1_MIP.jpg": "exact duplicate copy; experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_40X_2.jpg": "experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_40X_3.jpg": "experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_40X_4.jpg": "experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_63X_1.jpg": "experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_63X_1_MIP.jpg": "exact duplicate copy; experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_63X_2.jpg": "experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_63X_2_MIP.jpg": "exact duplicate copy; experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_63X_2a.jpg": "experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_63X_2a_MIP.jpg": "exact duplicate copy; experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_63X_3.jpg": "experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_63X_4.jpg": "experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_63X_5.jpg": "experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_63X_6.jpg": "experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_63X_6_MIP.jpg": "exact duplicate copy; experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_63X_7.jpg": "experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_63X_7_MIP.jpg": "exact duplicate copy; experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_63X_8.jpg": "experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_63X_9.jpg": "experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_63X_9_MIP.jpg": "exact duplicate copy; experimental condition undocumented",
+    "Nucleus/deekshaakka/Nuc_H1_Image23_MIP.jpg": "experimental condition undocumented",
+    "Nucleus/Hypo/MT 7/63x/Nuc_H7_63X_9.jpg": "non-standard export (JPEG RGB 2082x1410)",
+    "Nucleus/Hypo+Met/Hypo +2.5mM MT 7 D/63x/Nuc_H7_MET7_63X_1.png": "non-standard export (PNG RGBA 259x232)",
+    "Nucleus/Hypo+Met/Hypo +2.5mM MT 7 D 2/63x/Nuc_H7_MET7_63X_1.png": "non-standard export (PNG RGBA 396x295)",
+    "Nucleus/MET/2.5 mM met 7 days/2.5 medformin_7D_63X_3.czi nuclei- C=3.tif": "non-standard export (TIFF P 1024x1024)"
+  },
+  "verified_severity_labels": 0,
+  "verified_severity_by_class": {
+    "Control": 0,
+    "Mild": 0,
+    "Moderate": 0,
+    "Severe": 0
+  },
+  "unlabelled_unique_primary": 81,
+  "specimen_ids_recorded": 0,
+  "missing_metadata": [
+    "cornea / specimen (animal) identifiers: not recorded for any image",
+    "field identifiers linking 10X/20X/40X/63X views of the same region: not recorded",
+    "physical pixel size (um/px): not available in the JPG exports",
+    "experimental condition of the H1 (deekshaakka) series: not documented",
+    "expert severity grades: none"
+  ],
+  "generated_utc": "2026-11-05T10:09:26+00:00"
+}

@@ -1,0 +1,5 @@
+# Nucleus module extras, installed into the project-local .venv_app on top of webapp/backend/requirements.txt:
+#   uv pip install --python .venv_app/Scripts/python.exe -r requirements-nucleus.txt --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match
+# torchvision must match the pinned torch==2.14.1 (CPU build). Used for the frozen ResNet18 / EfficientNet-B0 / MobileNetV3 baselines.
+torchvision==0.29.1
+xgboost==3.4.1

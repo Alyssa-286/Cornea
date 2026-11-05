@@ -1,0 +1,8 @@
+input_file,role,recorded_condition,predicted_class,probability_Control,probability_Hypo,probability_Hypo+Met,probability_Met
+Nuc_c_40x_1.jpg,"training original (functional check, not an accuracy estimate)",Control,Control,0.99883262,0.00000001,0.00000022,0.00116716
+Nuc_H7_40X_1.jpg,"training original (functional check, not an accuracy estimate)",Hypo,Hypo,0.00001104,0.99807421,0.00178091,0.00013385
+Nuc_H7_MET7_40X_.jpg,"training original (functional check, not an accuracy estimate)",Hypo+Met,Hypo+Met,0.00027433,0.00170927,0.99788101,0.00013540
+Nuc_MET7_40X_1.jpg,"training original (functional check, not an accuracy estimate)",Met,Met,0.00076858,0.00005840,0.00002680,0.99914622
+Nuc_H1_10X_1.jpg,"unlabelled H1 image, not used in training (technical inference test, no ground truth)",H1 (undocumented),Control,0.86999618,0.00000309,0.12928536,0.00071537
+Nuc_H1_20X_1.jpg,"unlabelled H1 image, not used in training (technical inference test, no ground truth)",H1 (undocumented),Control,0.89834193,0.00003727,0.05856845,0.04305235
+Nuc_H1_40X_1.jpg,"unlabelled H1 image, not used in training (technical inference test, no ground truth)",H1 (undocumented),Met,0.07515990,0.01679936,0.00201245,0.90602830

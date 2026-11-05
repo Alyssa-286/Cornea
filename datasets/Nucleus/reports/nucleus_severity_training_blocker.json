@@ -1,0 +1,21 @@
+{
+  "task": "Nucleus four-class severity (Control < Mild < Moderate < Severe)",
+  "status": "blocked",
+  "checked_utc": "20261105T101624Z",
+  "verified_labels": 0,
+  "verified_by_class": {},
+  "eligible_unique_images": 77,
+  "problems": [
+    "class Control: 0 independent (duplicate-separated) groups; at least 2 required (5+ recommended)",
+    "class Mild: 0 independent (duplicate-separated) groups; at least 2 required (5+ recommended)",
+    "class Moderate: 0 independent (duplicate-separated) groups; at least 2 required (5+ recommended)",
+    "class Severe: 0 independent (duplicate-separated) groups; at least 2 required (5+ recommended)"
+  ],
+  "notice": "Four-class Nucleus severity (Control / Mild / Moderate / Severe) is not available: no expert-verified severity labels exist yet. Predictions are disabled until labels are supplied and a leakage-safe evaluation passes.",
+  "how_to_unblock": [
+    "Experts fill severity_label, annotator and annotation_date in datasets/Nucleus/annotations/nucleus_labels.csv (or in CorneaScope > Nucleus > Annotation)",
+    "Record specimen_id (cornea) wherever known so validation can group by cornea",
+    "Each class needs >= 2 (ideally >= 5) independent groups",
+    "Re-run: scripts/nucleus_augment.py then scripts/nucleus_benchmark.py --task severity"
+  ]
+}

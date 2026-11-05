@@ -1,0 +1,456 @@
+"""Nucleus (DAPI) module for CorneaScope: dataset, audit, augmentation, preprocessing, results, inference, annotation.
+
+Isolation rules
+  * Loads ONLY the exported Nucleus bundle (exports/nucleus_final_export). Its code is imported as the
+    separate package ``cornea_nucleus`` so it can never shadow the PAMR bundle's ``cornea_ml``.
+  * Never calls, or falls back to, the PAMR h7/hm7/m7 model.
+  * The bundle predicts experimental condition (Control / Hypo / Hypo+Met / Met). Four-class severity
+    stays gated (HTTP 409) until a validated severity bundle exists.
+  * Never writes to datasets/; annotation exports go to webapp/data/exports/.
+"""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import io
+import json
+import logging
+import secrets
+import sys
+import threading
+import time
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+from PIL import Image
+
+from .config import AppConfig
+from .db import Database, utcnow
+
+log = logging.getLogger("corneascope.nucleus")
+SEVERITY_CLASSES = ("Control", "Mild", "Moderate", "Severe")
+SUPPORTED = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp"}
+MIN_GROUPS_PER_CLASS = 2
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS nucleus_predictions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, batch_id TEXT NOT NULL, input_name TEXT NOT NULL, sha256 TEXT NOT NULL,
+  predicted_class TEXT NOT NULL, probabilities TEXT NOT NULL, confidence REAL NOT NULL, uncertainty TEXT NOT NULL,
+  warnings TEXT NOT NULL DEFAULT '', model_version TEXT NOT NULL, task TEXT NOT NULL, actor TEXT NOT NULL, created_utc TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS nucleus_annotations (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, image_id TEXT NOT NULL UNIQUE, severity_label TEXT NOT NULL
+    CHECK (severity_label IN ('Control','Mild','Moderate','Severe')),
+  confidence TEXT NOT NULL DEFAULT '', specimen_id TEXT NOT NULL DEFAULT '', notes TEXT NOT NULL DEFAULT '',
+  annotator TEXT NOT NULL, revision INTEGER NOT NULL DEFAULT 1, created_utc TEXT NOT NULL, updated_utc TEXT NOT NULL);
+"""
+
+
+class NucleusError(ValueError):
+    pass
+
+
+class NucleusUnavailable(RuntimeError):
+    pass
+
+
+def _read_csv(path: Path) -> list[dict[str, str]]:
+    if not path.is_file():
+        return []
+    with path.open(newline="", encoding="utf-8-sig") as fh:
+        return list(csv.DictReader(fh))
+
+
+def _read_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
+class NucleusService:
+    def __init__(self, config: AppConfig, db: Database):
+        self.config = config
+        root = config.project_root
+        self.datasets = root / "datasets"
+        self.nroot = self.datasets / "Nucleus"
+        self.bundle_dir = getattr(config, "nucleus_bundle_override", None) or (root / "exports" / "nucleus_final_export")
+        self.report_md = root / "reports" / "NUCLEUS_DEMO_REPORT.md"
+        self.state, self.error, self.load_seconds = "not_loaded", "", None
+        self._predictor = None
+        self._lock, self._plock = threading.Lock(), threading.Lock()
+        with db.tx() as conn:
+            conn.executescript(SCHEMA)
+        self._manifest: list[dict[str, str]] | None = None
+
+    # ------------------------------------------------------------------ data
+    def manifest(self) -> list[dict[str, str]]:
+        if self._manifest is None:
+            self._manifest = _read_csv(self.nroot / "manifests" / "nucleus_image_manifest.csv")
+        return self._manifest
+
+    def _by_id(self) -> dict[str, dict[str, str]]:
+        return {r["image_id"]: r for r in self.manifest()}
+
+    def overview(self, db: Database) -> dict[str, Any]:
+        summary = _read_json(self.nroot / "reports" / "nucleus_dataset_summary.json") or {}
+        aug = _read_json(self.nroot / "reports" / "nucleus_augmentation_summary.json") or {}
+        blocker = _read_json(self.nroot / "reports" / "nucleus_severity_training_blocker.json")
+        return {"available": bool(self.manifest()), "summary": summary, "augmentation": aug,
+                "severity_blocker": blocker, "severity_readiness": self.readiness(db), "model": self.status(),
+                "pamr_isolation": "PAMR is a separate module (see the PAMR pilot pages). No PAMR image, feature or model is used here."}
+
+    def images(self, scope: str = "primary", condition: str = "", q: str = "") -> list[dict[str, Any]]:
+        out = []
+        for r in self.manifest():
+            if scope and scope != "all" and r["scope"] != scope:
+                continue
+            if condition and r["condition"] != condition:
+                continue
+            if q and q.lower() not in r["relative_path"].lower():
+                continue
+            out.append({k: r[k] for k in ("image_id", "filename", "relative_path", "scope", "condition", "condition_detail", "magnification",
+                                          "is_mip", "width", "height", "format", "mode", "file_size_bytes", "sha256", "duplicate_role",
+                                          "parent_image_id", "relation", "exact_duplicate_group", "near_duplicate_group", "leakage_group",
+                                          "acquisition_group", "model_eligible", "exclusion_reason", "quality_issues", "source_file")})
+        return out
+
+    def duplicate_pairs(self) -> list[dict[str, str]]:
+        return _read_csv(self.nroot / "manifests" / "nucleus_duplicate_audit.csv")
+
+    def _resolve_dataset_file(self, relative: str) -> Path:
+        path = (self.datasets / relative).resolve()
+        if self.datasets.resolve() not in path.parents or path.suffix.lower() not in SUPPORTED or not path.is_file():
+            raise NucleusError("Unknown image")
+        return path
+
+    def _thumb(self, src: Path, key: str, size: int) -> Path:
+        size = max(64, min(int(size), 1024))
+        out = self.config.thumbs_dir / "nucleus" / f"{key}_{size}.jpg"
+        if not out.exists():
+            with Image.open(src) as im:
+                im.seek(0)
+                rgb = np.asarray(im.convert("RGB"), dtype=np.float32) / 255.0
+            plane = rgb[:, :, 2]
+            lo, hi = np.percentile(plane, [1, 99.5])
+            disp = np.clip((plane - lo) / max(hi - lo, 1e-6), 0, 1)
+            b = np.uint8(disp * 255)
+            img = Image.fromarray(np.stack([b // 6, b // 2, b], axis=2))  # blue-cyan LUT for visibility (display only)
+            img.thumbnail((size, size), Image.Resampling.BOX)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            img.save(out, quality=88)
+        return out
+
+    def image_thumb(self, image_id: str, size: int = 320) -> Path:
+        row = self._by_id().get(image_id)
+        if not row:
+            raise NucleusError("Unknown image")
+        return self._thumb(self._resolve_dataset_file(row["relative_path"]), image_id, size)
+
+    def image_original(self, image_id: str) -> Path:
+        row = self._by_id().get(image_id)
+        if not row:
+            raise NucleusError("Unknown image")
+        return self._resolve_dataset_file(row["relative_path"])
+
+    # ------------------------------------------------------------------ augmentation
+    def augmentation(self) -> dict[str, Any]:
+        rows = _read_csv(self.nroot / "manifests" / "nucleus_augmentation_manifest.csv")
+        by_parent: dict[str, dict[str, Any]] = {}
+        for i, r in enumerate(rows):
+            p = by_parent.setdefault(r["parent_image_id"], {"parent_image_id": r["parent_image_id"], "parent_filename": r["parent_filename"],
+                                                             "parent_group_id": r["parent_group_id"], "label_kind": r["label_kind"],
+                                                             "verified_class": r["verified_class"], "views": []})
+            p["views"].append({"index": i, "transform": r["transform"], "description": r["transform_description"],
+                               "seed": r["seed"], "realised": r["realised_parameters"], "file": r["generated_file"]})
+        return {"summary": _read_json(self.nroot / "reports" / "nucleus_augmentation_summary.json") or {},
+                "parents": list(by_parent.values()), "total_files": len(rows),
+                "rules": ["Augmented files are training-only derivatives and never independent samples.",
+                          "Views of an original always stay in that original's training fold.",
+                          "Validation and test images are untouched originals.",
+                          "No hue shifts, channel swaps or elastic deformation."]}
+
+    def augmented_thumb(self, index: int, size: int = 240) -> Path:
+        rows = _read_csv(self.nroot / "manifests" / "nucleus_augmentation_manifest.csv")
+        if not 0 <= index < len(rows):
+            raise NucleusError("Unknown augmented image")
+        r = rows[index]
+        return self._thumb(self._resolve_dataset_file(r["generated_file"]), f"aug_{hashlib.sha256(r['generated_file'].encode()).hexdigest()[:16]}", size)
+
+    # ------------------------------------------------------------------ preprocessing preview
+    def preprocessing_preview(self, image_id: str) -> bytes:
+        src = self.image_original(image_id)
+        with Image.open(src) as im:
+            im.seek(0)
+            rgb = np.asarray(im.convert("RGB"), dtype=np.float32) / 255.0
+        plane = rgb[:, :, 2]
+        h, w = plane.shape
+        side = max(h, w)
+        sq = np.zeros((side, side), np.float32)
+        sq[(side - h) // 2:(side - h) // 2 + h, (side - w) // 2:(side - w) // 2 + w] = plane
+
+        def to_img(a: np.ndarray, n: int, stretch: bool = False) -> Image.Image:
+            if stretch:
+                lo, hi = np.percentile(a, [1, 99.5]); a = np.clip((a - lo) / max(hi - lo, 1e-6), 0, 1)
+            g = Image.fromarray(np.uint8(np.clip(a, 0, 1) * 255)).resize((n, n), Image.Resampling.BOX)
+            return g
+        canon = np.asarray(to_img(sq, 512), dtype=np.float32) / 255.0
+        model224 = to_img(canon, 224)
+        from scipy import ndimage
+        smooth = ndimage.gaussian_filter(canon.astype(np.float64), 2.0)
+        hist = np.bincount(np.uint8(np.clip(smooth, 0, 1) * 255).ravel(), minlength=256).astype(float)
+        p = hist / hist.sum(); om = np.cumsum(p); mu = np.cumsum(p * np.arange(256)); denom = om * (1 - om)
+        score = np.where(denom > 1e-12, (mu[-1] * om - mu) ** 2 / np.maximum(denom, 1e-12), 0)
+        mask = smooth > (np.argmax(score) / 255.0)
+        tiles = [("1. original RGB export", Image.fromarray(np.uint8(rgb * 255)).resize((256, 256), Image.Resampling.BOX)),
+                 ("2. DAPI (blue) plane", to_img(plane, 256).convert("RGB")),
+                 ("3. display stretch 1-99.5%", to_img(plane, 256, True).convert("RGB")),
+                 ("4. canonical 512 px", to_img(canon, 256).convert("RGB")),
+                 ("5. encoder input 224 px", model224.resize((256, 256), Image.Resampling.NEAREST).convert("RGB")),
+                 ("6. Otsu mask (morphology)", Image.fromarray(np.uint8(mask) * 255).resize((256, 256), Image.Resampling.NEAREST).convert("RGB"))]
+        from PIL import ImageDraw
+        sheet = Image.new("RGB", (3 * 262, 2 * 282), "white")
+        d = ImageDraw.Draw(sheet)
+        for k, (label, t) in enumerate(tiles):
+            x, y = (k % 3) * 262 + 3, (k // 3) * 282 + 3
+            sheet.paste(t, (x, y)); d.text((x + 2, y + 260), label, fill="black")
+        buf = io.BytesIO(); sheet.save(buf, "PNG")
+        return buf.getvalue()
+
+    # ------------------------------------------------------------------ results
+    def results(self) -> dict[str, Any]:
+        ev = self.bundle_dir / "evaluation"
+        metrics = _read_json(ev / "metrics.json")
+        if metrics is None:
+            return {"available": False, "reason": "No exported Nucleus evaluation found (run scripts/nucleus_benchmark.py and scripts/nucleus_export.py)."}
+        comparison = _read_csv(ev / "model_comparison.csv")
+        per_class = [r for r in _read_csv(ev / "per_class_metrics_all.csv")
+                     if r["candidate"] == f"{metrics['selected']['feature_set']}/{metrics['selected']['model']}/standard8"]
+        return {"available": True, "metrics": metrics, "comparison": comparison, "selected_per_class": per_class,
+                "files": self.report_files()}
+
+    REPORT_FILES = {
+        "NUCLEUS_DEMO_REPORT.md": ("report", "NUCLEUS_DEMO_REPORT.md"),
+        "nucleus_dataset_audit.md": ("nreports", "nucleus_dataset_audit.md"),
+        "nucleus_augmentation_report.md": ("nreports", "nucleus_augmentation_report.md"),
+        "nucleus_model_comparison.md": ("nreports", "nucleus_model_comparison.md"),
+        "nucleus_dataset_summary.png": ("nreports", "nucleus_dataset_summary.png"),
+        "nucleus_image_manifest.csv": ("manifests", "nucleus_image_manifest.csv"),
+        "nucleus_duplicate_audit.csv": ("manifests", "nucleus_duplicate_audit.csv"),
+        "nucleus_augmentation_manifest.csv": ("manifests", "nucleus_augmentation_manifest.csv"),
+        "nucleus_split_manifest.csv": ("manifests", "nucleus_split_manifest.csv"),
+        "nucleus_labels.csv": ("annotations", "nucleus_labels.csv"),
+        "annotation_instructions.md": ("annotations", "annotation_instructions.md"),
+        "metrics.json": ("eval", "metrics.json"),
+        "model_comparison.csv": ("eval", "model_comparison.csv"),
+        "per_class_metrics_all.csv": ("eval", "per_class_metrics_all.csv"),
+        "oof_predictions_selected.csv": ("eval", "oof_predictions_selected.csv"),
+        "confusion_matrix_oof.png": ("eval", "confusion_matrix_oof.png"),
+        "model_comparison.png": ("eval", "model_comparison.png"),
+        "nucleus_all_primary.jpg": ("sheets", "nucleus_all_primary.jpg"),
+        "nucleus_h1_deekshaakka.jpg": ("sheets", "nucleus_h1_deekshaakka.jpg"),
+        "nucleus_duplicate_pairs.jpg": ("sheets", "nucleus_duplicate_pairs.jpg"),
+        "augmentation_before_after_condition_pilot.jpg": ("sheets", "augmentation_before_after_condition_pilot.jpg"),
+        "augmentation_before_after_h1_preview.jpg": ("sheets", "augmentation_before_after_h1_preview.jpg"),
+        "augmentation_catalogue.jpg": ("sheets", "augmentation_catalogue.jpg"),
+        "nucleus_severity_training_blocker.json": ("nreports", "nucleus_severity_training_blocker.json"),
+    }
+
+    def _report_path(self, name: str) -> Path:
+        if name not in self.REPORT_FILES:
+            raise FileNotFoundError(name)
+        kind, fname = self.REPORT_FILES[name]
+        base = {"report": self.config.project_root / "reports", "nreports": self.nroot / "reports", "manifests": self.nroot / "manifests",
+                "annotations": self.nroot / "annotations", "eval": self.bundle_dir / "evaluation",
+                "sheets": self.nroot / "reports" / "contact_sheets"}[kind]
+        path = base / fname
+        if not path.is_file():
+            raise FileNotFoundError(name)
+        return path
+
+    def report_files(self) -> list[dict[str, Any]]:
+        out = []
+        for name in self.REPORT_FILES:
+            try:
+                p = self._report_path(name)
+                out.append({"name": name, "bytes": p.stat().st_size})
+            except FileNotFoundError:
+                continue
+        return out
+
+    def report_file(self, name: str) -> Path:
+        return self._report_path(name)
+
+    # ------------------------------------------------------------------ model
+    def load(self) -> None:
+        with self._lock:
+            if self.state == "ready":
+                return
+            self.state, self.error = "loading", ""
+            started = time.perf_counter()
+            try:
+                code = str(self.bundle_dir / "code")
+                if not (self.bundle_dir / "model_manifest.json").is_file():
+                    raise NucleusUnavailable("Nucleus model bundle not found at exports/nucleus_final_export")
+                if code not in sys.path:
+                    sys.path.insert(0, code)
+                from cornea_nucleus.nucleus.predictor import NucleusPredictor  # bundle-local package, never PAMR's cornea_ml
+                self._predictor = NucleusPredictor(self.bundle_dir)
+            except Exception as exc:
+                self.state = "error"
+                self.error = f"{type(exc).__name__}: {exc}".replace(str(self.config.project_root), ".")[:500]
+                log.warning("nucleus model load failed: %s", self.error)
+                return
+            self.load_seconds = round(time.perf_counter() - started, 2)
+            self.state = "ready"
+
+    def require(self):
+        if self.state != "ready":
+            self.load()
+        if self.state != "ready":
+            raise NucleusUnavailable(self.error or "Nucleus model unavailable")
+        return self._predictor
+
+    def status(self) -> dict[str, Any]:
+        manifest = _read_json(self.bundle_dir / "model_manifest.json") or {}
+        metrics = _read_json(self.bundle_dir / "evaluation" / "metrics.json") or {}
+        cv = metrics.get("cross_validation", {})
+        return {"state": self.state, "error": self.error, "load_seconds": self.load_seconds,
+                "bundle_present": bool(manifest), "model_version": manifest.get("model_version"), "task": manifest.get("task"),
+                "notice": manifest.get("notice"), "not_for": manifest.get("not_for"), "classes": manifest.get("classes"),
+                "feature_set": manifest.get("feature_set"), "estimator": manifest.get("estimator"), "params": manifest.get("params"),
+                "model_sha256": manifest.get("model_sha256"), "training_rows": manifest.get("training_rows"),
+                "class_counts": manifest.get("class_counts"), "created_utc": manifest.get("created_utc"),
+                "cv_macro_f1_mean": cv.get("outer_macro_f1_mean"), "cv_macro_f1_sd": cv.get("outer_macro_f1_sd"),
+                "cv_balanced_accuracy": cv.get("outer_balanced_accuracy_mean"),
+                "severity_available": False,
+                "severity_notice": "Four-class severity prediction is unavailable: no expert-verified Nucleus severity labels exist.",
+                "probability_note": "Model probability estimates (not calibrated). Confidence is not clinical certainty."}
+
+    def _store(self, db: Database, results: list[dict[str, Any]], hashes: list[str], actor: str) -> dict[str, Any]:
+        batch, stamp = "nuc-" + secrets.token_hex(5), utcnow()
+        for r, h in zip(results, hashes):
+            r["sha256"] = h
+            db.execute("INSERT INTO nucleus_predictions(batch_id, input_name, sha256, predicted_class, probabilities, confidence, uncertainty,"
+                       " warnings, model_version, task, actor, created_utc) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                       (batch, r["input"], h, r["predicted_class"], json.dumps(r["probabilities"]), r["confidence"], r["uncertainty"],
+                        "; ".join(r["warnings"]), r["model_version"], r["task"], actor, stamp))
+        db.audit(actor, "nucleus.predict", "nucleus_prediction_batch", batch, {"images": len(results)})
+        st = self.status()
+        return {"batch_id": batch, "predicted_utc": stamp, "model_version": st["model_version"], "task": st["task"],
+                "notice": st["notice"], "probability_note": st["probability_note"], "severity_notice": st["severity_notice"],
+                "images": len(results), "predictions": results}
+
+    def predict_uploads(self, db: Database, files: list[tuple[str, bytes]], actor: str) -> dict[str, Any]:
+        if not files:
+            raise NucleusError("No images supplied")
+        if len(files) > self.config.max_batch_images:
+            raise NucleusError(f"At most {self.config.max_batch_images} images per batch")
+        blobs, names, hashes = [], [], []
+        for name, data in files:
+            if len(data) > self.config.max_upload_mb * 1024 * 1024:
+                raise NucleusError(f"{Path(name).name}: file exceeds {self.config.max_upload_mb} MB")
+            if Path(name).suffix.lower() not in SUPPORTED:
+                raise NucleusError(f"{Path(name).name}: unsupported file type")
+            try:
+                with Image.open(io.BytesIO(data)) as im:
+                    im.verify()
+            except Exception:
+                raise NucleusError(f"{Path(name).name}: not a readable image") from None
+            blobs.append(data); names.append(Path(name).name); hashes.append(hashlib.sha256(data).hexdigest())
+        predictor = self.require()
+        with self._plock:
+            results = predictor.predict_images(blobs, names)
+        return self._store(db, results, hashes, actor)
+
+    def predict_dataset(self, db: Database, image_ids: list[str], actor: str) -> dict[str, Any]:
+        by_id = self._by_id()
+        if not image_ids or len(image_ids) > self.config.max_batch_images:
+            raise NucleusError("Choose between 1 and the batch limit of images")
+        paths = []
+        for i in image_ids:
+            if i not in by_id:
+                raise NucleusError("Unknown image")
+            paths.append(self._resolve_dataset_file(by_id[i]["relative_path"]))
+        predictor = self.require()
+        with self._plock:
+            results = predictor.predict_images(paths, [by_id[i]["filename"] for i in image_ids])
+        for r, i in zip(results, image_ids):
+            row = by_id[i]
+            r["image_id"] = i
+            r["recorded_condition"] = row["condition"]
+            r["used_in_training"] = row["model_eligible"] == "True"
+            r["evaluation_note"] = ("training image: functional check only, NOT an accuracy estimate (see cross-validation)"
+                                    if r["used_in_training"] else "not used in training: technical inference only (no ground truth)")
+        return self._store(db, results, [by_id[i]["sha256"] for i in image_ids], actor)
+
+    # ------------------------------------------------------------------ annotations (severity, Nucleus only)
+    def annotations(self, db: Database) -> list[dict[str, Any]]:
+        return db.query("SELECT * FROM nucleus_annotations ORDER BY updated_utc DESC")
+
+    def annotate(self, db: Database, body: dict[str, Any], actor: str) -> dict[str, Any]:
+        image_id = str(body.get("image_id", ""))
+        label = str(body.get("severity_label", ""))
+        row = self._by_id().get(image_id)
+        if not row or row["scope"] != "primary" or row["duplicate_role"] != "representative":
+            raise NucleusError("Annotate unique primary Nucleus images only (duplicates inherit the representative's label)")
+        if label not in SEVERITY_CLASSES:
+            raise NucleusError("severity_label must be one of Control, Mild, Moderate, Severe (chosen explicitly by an expert)")
+        fields = {k: str(body.get(k, ""))[:500] for k in ("confidence", "specimen_id", "notes")}
+        if fields["confidence"] and fields["confidence"] not in ("low", "medium", "high"):
+            raise NucleusError("confidence must be low, medium or high")
+        stamp = utcnow()
+        existing = db.one("SELECT * FROM nucleus_annotations WHERE image_id = ?", (image_id,))
+        if existing:
+            db.execute("UPDATE nucleus_annotations SET severity_label=?, confidence=?, specimen_id=?, notes=?, annotator=?, "
+                       "revision=revision+1, updated_utc=? WHERE image_id=?",
+                       (label, fields["confidence"], fields["specimen_id"], fields["notes"], actor, stamp, image_id))
+        else:
+            db.execute("INSERT INTO nucleus_annotations(image_id, severity_label, confidence, specimen_id, notes, annotator, created_utc, updated_utc)"
+                       " VALUES(?,?,?,?,?,?,?,?)", (image_id, label, fields["confidence"], fields["specimen_id"], fields["notes"], actor, stamp, stamp))
+        db.audit(actor, "nucleus.annotate", "nucleus_image", image_id, {"label": label, "previous": existing["severity_label"] if existing else None})
+        return db.one("SELECT * FROM nucleus_annotations WHERE image_id = ?", (image_id,)) or {}
+
+    def delete_annotation(self, db: Database, image_id: str, actor: str) -> None:
+        if not db.one("SELECT id FROM nucleus_annotations WHERE image_id = ?", (image_id,)):
+            raise NucleusError("No annotation for that image")
+        db.execute("DELETE FROM nucleus_annotations WHERE image_id = ?", (image_id,))
+        db.audit(actor, "nucleus.annotation_delete", "nucleus_image", image_id, {})
+
+    def readiness(self, db: Database) -> dict[str, Any]:
+        by_id = self._by_id()
+        unique = [r for r in self.manifest() if r["scope"] == "primary" and r["duplicate_role"] == "representative"]
+        anns = db.query("SELECT image_id, severity_label, specimen_id FROM nucleus_annotations")
+        groups: dict[str, set[str]] = {c: set() for c in SEVERITY_CLASSES}
+        for a in anns:
+            r = by_id.get(a["image_id"])
+            if r:
+                groups[a["severity_label"]].add(a["specimen_id"] or r["leakage_group"])
+        checks = [{"check": f"{c}: >= {MIN_GROUPS_PER_CLASS} independent groups", "value": len(groups[c]), "passed": len(groups[c]) >= MIN_GROUPS_PER_CLASS}
+                  for c in SEVERITY_CLASSES]
+        return {"unique_images": len(unique), "annotated": len(anns), "by_class": dict(Counter(a["severity_label"] for a in anns)),
+                "groups_by_class": {c: len(v) for c, v in groups.items()}, "checks": checks,
+                "ready_for_training": all(c["passed"] for c in checks),
+                "next_step": "Export the label CSV, copy it to datasets/Nucleus/annotations/nucleus_labels.csv after expert review, then run "
+                             "scripts/nucleus_augment.py and scripts/nucleus_benchmark.py --task severity."}
+
+    def export_labels(self, db: Database, actor: str) -> tuple[str, str]:
+        anns = {a["image_id"]: a for a in self.annotations(db)}
+        buf = io.StringIO()
+        fields = ["image_id", "relative_path", "filename", "condition", "magnification", "acquisition_group", "leakage_group", "severity_label",
+                  "annotator", "annotation_date", "confidence", "specimen_id", "field_id", "condition_hint", "notes"]
+        w = csv.DictWriter(buf, fieldnames=fields)
+        w.writeheader()
+        for r in self.manifest():
+            if r["scope"] != "primary" or r["duplicate_role"] != "representative":
+                continue
+            a = anns.get(r["image_id"], {})
+            w.writerow({"image_id": r["image_id"], "relative_path": r["relative_path"], "filename": r["filename"], "condition": r["condition"],
+                        "magnification": r["magnification"], "acquisition_group": r["acquisition_group"], "leakage_group": r["leakage_group"],
+                        "severity_label": a.get("severity_label", ""), "annotator": a.get("annotator", ""),
+                        "annotation_date": (a.get("updated_utc") or "")[:10], "confidence": a.get("confidence", ""),
+                        "specimen_id": a.get("specimen_id", ""), "field_id": r.get("field_id", ""), "condition_hint": "", "notes": a.get("notes", "")})
+        name = f"nucleus_labels_{utcnow().replace(':', '').replace('-', '')}.csv"
+        self.config.exports_dir.mkdir(parents=True, exist_ok=True)
+        (self.config.exports_dir / name).write_text(buf.getvalue(), encoding="utf-8")
+        db.audit(actor, "nucleus.labels_export", "nucleus_labels", name, {"labelled": len(anns)})
+        return name, buf.getvalue()
