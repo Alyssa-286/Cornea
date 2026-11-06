@@ -1,0 +1,361 @@
+{
+  "task": "Nucleus experimental-condition pilot (nominal 4-class)",
+  "notice": "Exploratory experimental-condition pilot (Control / Hypo / Hypo+Met / Met, 7-day series). It predicts resemblance to an experimental condition group. It is NOT a damage-severity grade, not validated across independent corneas, and not a clinical assessment.",
+  "classes": [
+    "Control",
+    "Hypo",
+    "Hypo+Met",
+    "Met"
+  ],
+  "class_counts": {
+    "Control": 11,
+    "Hypo": 7,
+    "Hypo+Met": 14,
+    "Met": 28
+  },
+  "n_images": 60,
+  "n_leakage_groups": 56,
+  "validation": {
+    "scheme": "StratifiedGroupKFold(5) x 3 repeats (seeds [42, 43, 44]); inner StratifiedGroupKFold(3) for hyper-parameters",
+    "grouping": "exploratory experimental-condition pilot; NOT severity | leakage groups = exact-duplicate + near-duplicate (same-field) families",
+    "augmentation": "standard8 views of outer-train images only; validation uses untouched originals",
+    "independent_test_set": null,
+    "independent_test_note": "No independent cornea/specimen group exists (no specimen IDs; each condition was imaged in its own session). No held-out test score is reported."
+  },
+  "selected": {
+    "feature_set": "dinov2_small+handcrafted",
+    "model": "logreg",
+    "policy": "standard8",
+    "final_params": {
+      "C": 0.1
+    },
+    "final_param_search": [
+      {
+        "params": {
+          "C": 0.01
+        },
+        "inner_macro_f1": 0.7510108083637496
+      },
+      {
+        "params": {
+          "C": 0.1
+        },
+        "inner_macro_f1": 0.7895424836601307
+      },
+      {
+        "params": {
+          "C": 1.0
+        },
+        "inner_macro_f1": 0.7895424836601307
+      }
+    ],
+    "selection_rule": "highest mean outer-fold macro-F1 (0.683); 2 candidate(s) within 0.01 resolved by pre-declared complexity order (simpler model/feature set preferred)",
+    "tied_candidates": [
+      "dinov2_small+handcrafted/logreg (0.676)",
+      "dinov2_small+handcrafted/linear_svm (0.683)"
+    ],
+    "model_sha256": "69d4c8fe1ad3e32ccb83beb9c70eb8eabfafadd0dfa05f121bf1ef5ddb588697"
+  },
+  "training_performance": {
+    "note": "Final model evaluated on its own training originals - NOT a generalisation estimate.",
+    "macro_f1": 1.0,
+    "balanced_accuracy": 1.0,
+    "accuracy": 1.0
+  },
+  "cross_validation": {
+    "outer_macro_f1_mean": 0.6758971583971584,
+    "outer_macro_f1_sd": 0.21565669561525577,
+    "outer_balanced_accuracy_mean": 0.7033333333333333,
+    "pooled_oof_macro_f1_mean_over_repeats": 0.6863611660942869,
+    "pooled_oof_balanced_accuracy_mean_over_repeats": 0.6902056277056277,
+    "pooled_oof_mcc_mean_over_repeats": 0.6464575905010964,
+    "pooled_oof_first_repeat": {
+      "n": 60,
+      "accuracy": 0.7166666666666667,
+      "balanced_accuracy": 0.6112012987012987,
+      "macro_f1": 0.6002676701829244,
+      "mcc": 0.5771404385285815,
+      "per_class": {
+        "Control": {
+          "precision": 0.7692307692307693,
+          "recall": 0.9090909090909091,
+          "f1": 0.8333333333333333,
+          "specificity": 0.9387755102040817,
+          "support": 11
+        },
+        "Hypo": {
+          "precision": 0.25,
+          "recall": 0.14285714285714285,
+          "f1": 0.18181818181818182,
+          "specificity": 0.9433962264150944,
+          "support": 7
+        },
+        "Hypo+Met": {
+          "precision": 0.5833333333333334,
+          "recall": 0.5,
+          "f1": 0.5384615384615384,
+          "specificity": 0.8913043478260869,
+          "support": 14
+        },
+        "Met": {
+          "precision": 0.8064516129032258,
+          "recall": 0.8928571428571429,
+          "f1": 0.8474576271186439,
+          "specificity": 0.8125,
+          "support": 28
+        }
+      },
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          4,
+          2
+        ],
+        [
+          2,
+          2,
+          7,
+          3
+        ],
+        [
+          1,
+          1,
+          1,
+          25
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "Control",
+        "Hypo",
+        "Hypo+Met",
+        "Met"
+      ],
+      "macro_ovr_roc_auc": 0.8447762303123016,
+      "per_class_roc_auc": {
+        "Control": 0.9833024118738405,
+        "Hypo": 0.6684636118598383,
+        "Hypo+Met": 0.8043478260869565,
+        "Met": 0.9229910714285714
+      },
+      "log_loss": 1.15551223552277,
+      "multiclass_brier_score": 0.4714811230702081,
+      "calibration_note": "Probabilities are estimator-native; no post-hoc calibration was fit because fold sample counts are small.",
+      "per_class_pr_auc": {
+        "Control": 0.9273743932834844,
+        "Hypo": 0.2285463571177857,
+        "Hypo+Met": 0.5377749650503106,
+        "Met": 0.9285126627109976
+      },
+      "macro_pr_auc": 0.6555520945406446,
+      "quadratic_weighted_kappa": null,
+      "mean_absolute_ordinal_error": null,
+      "ordinal_metrics_note": "Not applicable: experimental conditions are nominal, not ordered severity grades."
+    },
+    "fold_macro_f1": [
+      0.7142857142857143,
+      0.9272727272727272,
+      0.5,
+      0.33636363636363636,
+      0.4807692307692308,
+      0.8314393939393939,
+      0.6415584415584416,
+      0.6022727272727273,
+      0.6461038961038961,
+      0.8022727272727272,
+      0.875,
+      0.9272727272727272,
+      1.0,
+      0.3205128205128205,
+      0.5333333333333333
+    ]
+  },
+  "baselines": {
+    "majority": {
+      "outer_macro_f1_mean": 0.15882352941176467,
+      "outer_macro_f1_sd": 0.009942991232100186
+    },
+    "magnification_only": {
+      "outer_macro_f1_mean": 0.2209559884559885,
+      "outer_macro_f1_sd": 0.04225385535367147
+    }
+  },
+  "augmentation_ablation": [
+    {
+      "feature_set": "resnet18",
+      "model": "rbf_svm",
+      "policy": "standard8",
+      "views_per_image": 8,
+      "outer_macro_f1_mean": 0.5921013246013247,
+      "outer_macro_f1_sd": 0.1406308189025386
+    },
+    {
+      "feature_set": "dinov2_small+handcrafted",
+      "model": "logreg",
+      "policy": "standard8",
+      "views_per_image": 8,
+      "outer_macro_f1_mean": 0.6758971583971584,
+      "outer_macro_f1_sd": 0.21565669561525577
+    },
+    {
+      "feature_set": "dinov2_small+handcrafted",
+      "model": "linear_svm",
+      "policy": "standard8",
+      "views_per_image": 8,
+      "outer_macro_f1_mean": 0.6833320383320384,
+      "outer_macro_f1_sd": 0.19021173881112843
+    },
+    {
+      "feature_set": "dinov2_small+handcrafted",
+      "model": "linear_svm",
+      "policy": "none",
+      "views_per_image": 0,
+      "outer_macro_f1_mean": 0.5420179820179821,
+      "outer_macro_f1_sd": 0.15717738164556153
+    },
+    {
+      "feature_set": "dinov2_small+handcrafted",
+      "model": "linear_svm",
+      "policy": "dihedral4",
+      "views_per_image": 4,
+      "outer_macro_f1_mean": 0.635832500832501,
+      "outer_macro_f1_sd": 0.2139991732417876
+    },
+    {
+      "feature_set": "dinov2_small+handcrafted",
+      "model": "logreg",
+      "policy": "none",
+      "views_per_image": 0,
+      "outer_macro_f1_mean": 0.6103457653457653,
+      "outer_macro_f1_sd": 0.16528245804770533
+    },
+    {
+      "feature_set": "dinov2_small+handcrafted",
+      "model": "logreg",
+      "policy": "dihedral4",
+      "views_per_image": 4,
+      "outer_macro_f1_mean": 0.6523221223221224,
+      "outer_macro_f1_sd": 0.22655890293065797
+    },
+    {
+      "feature_set": "resnet18",
+      "model": "rbf_svm",
+      "policy": "none",
+      "views_per_image": 0,
+      "outer_macro_f1_mean": 0.4937606837606838,
+      "outer_macro_f1_sd": 0.11106183277826033
+    },
+    {
+      "feature_set": "resnet18",
+      "model": "rbf_svm",
+      "policy": "dihedral4",
+      "views_per_image": 4,
+      "outer_macro_f1_mean": 0.5639302364302364,
+      "outer_macro_f1_sd": 0.11021321262339044
+    }
+  ],
+  "oof_by_magnification": {
+    "40X": {
+      "n_predictions": 84,
+      "accuracy": 0.8214285714285714,
+      "true_class_counts_per_repeat": {
+        "Control": 11,
+        "Met": 8,
+        "Hypo+Met": 8,
+        "Hypo": 1
+      }
+    },
+    "63X": {
+      "n_predictions": 96,
+      "accuracy": 0.7083333333333334,
+      "true_class_counts_per_repeat": {
+        "Hypo": 6,
+        "Hypo+Met": 6,
+        "Met": 20
+      }
+    }
+  },
+  "not_run_locally": {},
+  "preprocessing": {
+    "channel": "blue (DAPI); for single-channel inputs the grey plane is used; RGBA alpha is discarded",
+    "dtype": "float32 in [0, 1] (8-bit input divided by 255; 16-bit by 65535)",
+    "aspect_ratio": "preserved: non-square images are centre-padded with zeros to square before resizing",
+    "resize_resampling": "Pillow BOX (area) when downsampling",
+    "contrast": "none applied to model input; percentile (1-99.5) stretch is used for display previews only",
+    "denoising": "none (evaluated visually; JPEG noise is low and smoothing would blur nuclear edges)",
+    "normalisation": "per-feature standardisation is fitted inside each training fold, never on validation data"
+  },
+  "feature_provenance": {
+    "handcrafted": {
+      "seconds": 5.0
+    },
+    "dinov2_small": {
+      "encoder": "dinov2_small",
+      "input": "DAPI plane replicated to 3 channels, 224x224 (pad-to-square, no centre crop), ImageNet normalisation",
+      "output": "CLS + mean patch token (768-d)",
+      "weights_frozen": true,
+      "model_id": "facebook/dinov2-small",
+      "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+      "source": "project-local checkpoint",
+      "license": "Apache-2.0 (per checkpoint README)",
+      "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+      "dim": 768,
+      "seconds": 4.9
+    },
+    "resnet18": {
+      "encoder": "resnet18",
+      "input": "DAPI plane replicated to 3 channels, 224x224 (pad-to-square, no centre crop), ImageNet normalisation",
+      "output": "global-average-pooled penultimate features",
+      "weights_frozen": true,
+      "model_id": "torchvision.resnet18",
+      "weights": "ResNet18_Weights.IMAGENET1K_V1",
+      "license": "BSD-3-Clause (torchvision)",
+      "source": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+      "dim": 512,
+      "seconds": 0.8
+    },
+    "efficientnet_b0": {
+      "encoder": "efficientnet_b0",
+      "input": "DAPI plane replicated to 3 channels, 224x224 (pad-to-square, no centre crop), ImageNet normalisation",
+      "output": "global-average-pooled penultimate features",
+      "weights_frozen": true,
+      "model_id": "torchvision.efficientnet_b0",
+      "weights": "EfficientNet_B0_Weights.IMAGENET1K_V1",
+      "license": "BSD-3-Clause (torchvision)",
+      "source": "https://download.pytorch.org/models/efficientnet_b0_rwightman-7f5810bc.pth",
+      "dim": 1280,
+      "seconds": 0.7
+    },
+    "mobilenet_v3_large": {
+      "encoder": "mobilenet_v3_large",
+      "input": "DAPI plane replicated to 3 channels, 224x224 (pad-to-square, no centre crop), ImageNet normalisation",
+      "output": "global-average-pooled penultimate features",
+      "weights_frozen": true,
+      "model_id": "torchvision.mobilenet_v3_large",
+      "weights": "MobileNet_V3_Large_Weights.IMAGENET1K_V2",
+      "license": "BSD-3-Clause (torchvision)",
+      "source": "https://download.pytorch.org/models/mobilenet_v3_large-5c1a4163.pth",
+      "dim": 960,
+      "seconds": 0.6
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "sklearn": "1.9.1",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.1",
+    "platform": "Linux-6.8.0-139-generic-x86_64-with-glibc2.39",
+    "compute": "sit-gpu (Slurm job 3897); GPU [{'index': 0, 'name': 'NVIDIA L40', 'memory_gb': 44.6}]"
+  },
+  "provenance_file": "run_provenance.json",
+  "run_dir": "runs_hpc/nucleus_condition_20261106T033329Z",
+  "runtime_seconds": 412.1,
+  "created_utc": "20261106T033329Z"
+}

@@ -1,0 +1,41 @@
+{
+  "task": "condition",
+  "selected": {
+    "family": "classical",
+    "run": "nucleus_condition_20261106T033329Z",
+    "candidate": "dinov2_small+handcrafted/logreg",
+    "feature_set": "dinov2_small+handcrafted",
+    "model": "logreg",
+    "policy": "standard8",
+    "outer_macro_f1_mean": 0.6758971583971584,
+    "outer_macro_f1_sd": 0.21565669561525577,
+    "outer_balanced_accuracy_mean": 0.7033333333333333,
+    "pooled_mcc_mean": 0.6464575905010964,
+    "qwk": null,
+    "ordinal_mae": null,
+    "complexity": 4,
+    "per_class_recall": {
+      "Control": 0.9090909090909091,
+      "Hypo": 0.14285714285714285,
+      "Hypo+Met": 0.5,
+      "Met": 0.8928571428571429
+    },
+    "selection_rule": "highest mean outer-fold macro-F1 (0.683); 2 candidate(s) within 0.01 resolved by pre-declared complexity (simpler preferred)",
+    "tied_candidates": [
+      "dinov2_small+handcrafted/logreg (0.676)",
+      "dinov2_small+handcrafted/linear_svm (0.683)"
+    ],
+    "baselines": {
+      "magnification_only": 0.2209559884559885,
+      "majority": 0.15882352941176467
+    },
+    "beats_baselines": true
+  },
+  "runs": [
+    "/home/gpuuser12/cornea-work/cornea_nucleus/runs_hpc/nucleus_condition_20261106T033329Z",
+    "/home/gpuuser12/cornea-work/cornea_nucleus/runs_hpc/nucleus_condition_ft_convnext_tiny__ce_cv",
+    "/home/gpuuser12/cornea-work/cornea_nucleus/runs_hpc/nucleus_condition_ft_efficientnet_b0__ce_cv",
+    "/home/gpuuser12/cornea-work/cornea_nucleus/runs_hpc/nucleus_condition_ft_mobilenet_v3_large__ce_cv",
+    "/home/gpuuser12/cornea-work/cornea_nucleus/runs_hpc/nucleus_condition_ft_resnet18__ce_cv"
+  ]
+}

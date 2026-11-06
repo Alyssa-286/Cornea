@@ -1,0 +1,17 @@
+{
+  "channel": "blue (DAPI); for single-channel inputs the grey plane is used; RGBA alpha is discarded",
+  "dtype": "float32 in [0, 1] (8-bit input divided by 255; 16-bit by 65535)",
+  "aspect_ratio": "preserved: non-square images are centre-padded with zeros to square before resizing",
+  "resize_resampling": "Pillow BOX (area) when downsampling",
+  "contrast": "none applied to model input; percentile (1-99.5) stretch is used for display previews only",
+  "denoising": "none (evaluated visually; JPEG noise is low and smoothing would blur nuclear edges)",
+  "normalisation": "per-feature standardisation is fitted inside each training fold, never on validation data",
+  "canonical_size": 512,
+  "encoder": {
+    "encoder": "dinov2_small",
+    "input": "DAPI plane replicated to 3 channels, 224x224 (pad-to-square, no centre crop), ImageNet normalisation",
+    "output": "CLS + mean patch token (768-d)",
+    "weights_frozen": true
+  },
+  "input_requirements": "Nucleus (DAPI) fluorescence image, ideally a 1024x1024 RGB JPEG export with the signal in the blue channel; other sizes are padded to square; other formats trigger a warning"
+}

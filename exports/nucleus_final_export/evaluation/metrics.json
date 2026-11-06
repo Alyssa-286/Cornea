@@ -1,5 +1,6 @@
 {
-  "task": "Nucleus experimental-condition pilot (nominal 4-class)",
+  "task": "Nucleus experimental-condition pilot",
+  "task_id": "condition",
   "notice": "Exploratory experimental-condition pilot (Control / Hypo / Hypo+Met / Met, 7-day series). It predicts resemblance to an experimental condition group. It is NOT a damage-severity grade, not validated across independent corneas, and not a clinical assessment.",
   "classes": [
     "Control",
@@ -7,60 +8,28 @@
     "Hypo+Met",
     "Met"
   ],
+  "n_images": 60,
   "class_counts": {
     "Control": 11,
     "Hypo": 7,
     "Hypo+Met": 14,
     "Met": 28
   },
-  "n_images": 60,
-  "n_leakage_groups": 56,
-  "validation": {
-    "scheme": "StratifiedGroupKFold(5) x 3 repeats (seeds [42, 43, 44]); inner StratifiedGroupKFold(3) for hyper-parameters",
-    "grouping": "leakage groups = exact-duplicate + near-duplicate (same-field) families; specimen/cornea IDs are not recorded",
-    "augmentation": "standard8 views of outer-train images only; validation uses untouched originals",
-    "independent_test_set": null,
-    "independent_test_note": "No independent cornea/specimen group exists (no specimen IDs; each condition was imaged in its own session). No held-out test score is reported."
-  },
   "selected": {
+    "candidate": "dinov2_small+handcrafted/logreg",
+    "family": "classical",
     "feature_set": "dinov2_small+handcrafted",
     "model": "logreg",
     "policy": "standard8",
     "final_params": {
       "C": 0.1
     },
-    "final_param_search": [
-      {
-        "params": {
-          "C": 0.01
-        },
-        "inner_macro_f1": 0.7510108083637496
-      },
-      {
-        "params": {
-          "C": 0.1
-        },
-        "inner_macro_f1": 0.7895424836601307
-      },
-      {
-        "params": {
-          "C": 1.0
-        },
-        "inner_macro_f1": 0.7895424836601307
-      }
-    ],
-    "selection_rule": "highest mean outer-fold macro-F1 (0.683); 2 candidate(s) within 0.01 resolved by pre-declared complexity order (simpler model/feature set preferred)",
+    "selection_rule": "highest mean outer-fold macro-F1 (0.683); 2 candidate(s) within 0.01 resolved by pre-declared complexity (simpler preferred)",
     "tied_candidates": [
       "dinov2_small+handcrafted/logreg (0.676)",
       "dinov2_small+handcrafted/linear_svm (0.683)"
     ],
-    "model_sha256": "3dae47baffea0a48776703c8e23b06c227d51adc0497cb275737a1e3757fb0da"
-  },
-  "training_performance": {
-    "note": "Final model evaluated on its own training originals - NOT a generalisation estimate.",
-    "macro_f1": 1.0,
-    "balanced_accuracy": 1.0,
-    "accuracy": 1.0
+    "beats_baselines": true
   },
   "cross_validation": {
     "outer_macro_f1_mean": 0.6758971583971584,
@@ -137,23 +106,23 @@
         "Hypo+Met",
         "Met"
       ],
-      "macro_ovr_roc_auc": 0.8467911558220872,
+      "macro_ovr_roc_auc": 0.8447762303123016,
       "per_class_roc_auc": {
         "Control": 0.9833024118738405,
-        "Hypo": 0.6738544474393531,
-        "Hypo+Met": 0.8059006211180124,
-        "Met": 0.9241071428571429
+        "Hypo": 0.6684636118598383,
+        "Hypo+Met": 0.8043478260869565,
+        "Met": 0.9229910714285714
       },
-      "log_loss": 1.1472543079970667,
-      "multiclass_brier_score": 0.4721468280748067,
+      "log_loss": 1.15551223552277,
+      "multiclass_brier_score": 0.4714811230702081,
       "calibration_note": "Probabilities are estimator-native; no post-hoc calibration was fit because fold sample counts are small.",
       "per_class_pr_auc": {
         "Control": 0.9273743932834844,
-        "Hypo": 0.2359925788497217,
-        "Hypo+Met": 0.5441614357224955,
-        "Met": 0.930318186781059
+        "Hypo": 0.2285463571177857,
+        "Hypo+Met": 0.5377749650503106,
+        "Met": 0.9285126627109976
       },
-      "macro_pr_auc": 0.6594616486591902,
+      "macro_pr_auc": 0.6555520945406446,
       "quadratic_weighted_kappa": null,
       "mean_absolute_ordinal_error": null,
       "ordinal_metrics_note": "Not applicable: experimental conditions are nominal, not ordered severity grades."
@@ -185,6 +154,19 @@
       "outer_macro_f1_mean": 0.2209559884559885,
       "outer_macro_f1_sd": 0.04225385535367147
     }
+  },
+  "validation": {
+    "scheme": "StratifiedGroupKFold(5) x 3 repeats (seeds [42, 43, 44]); inner StratifiedGroupKFold(3) for hyper-parameters",
+    "grouping": "exploratory experimental-condition pilot; NOT severity",
+    "augmentation": "standard8 views of outer-train images only",
+    "independent_test_set": null,
+    "independent_test_note": "No independent test score: no held-out specimen set exists unless recorded in the labels."
+  },
+  "training_performance": {
+    "note": "Final model evaluated on its own training originals - NOT a generalisation estimate.",
+    "macro_f1": 1.0,
+    "balanced_accuracy": 1.0,
+    "accuracy": 1.0
   },
   "augmentation_ablation": [
     {
@@ -240,8 +222,8 @@
       "model": "logreg",
       "policy": "dihedral4",
       "views_per_image": 4,
-      "outer_macro_f1_mean": 0.6574231324231324,
-      "outer_macro_f1_sd": 0.22082217713814503
+      "outer_macro_f1_mean": 0.6523221223221224,
+      "outer_macro_f1_sd": 0.22655890293065797
     },
     {
       "feature_set": "resnet18",
@@ -256,8 +238,8 @@
       "model": "rbf_svm",
       "policy": "dihedral4",
       "views_per_image": 4,
-      "outer_macro_f1_mean": 0.5480144855144855,
-      "outer_macro_f1_sd": 0.0903203453404185
+      "outer_macro_f1_mean": 0.5639302364302364,
+      "outer_macro_f1_sd": 0.11021321262339044
     }
   ],
   "oof_by_magnification": {
@@ -281,89 +263,5 @@
       }
     }
   },
-  "not_run_locally": {
-    "candidates": [
-      "dinov2_small/hist_gb",
-      "resnet18/hist_gb",
-      "efficientnet_b0/hist_gb",
-      "mobilenet_v3_large/hist_gb",
-      "dinov2_small+handcrafted/hist_gb"
-    ],
-    "reason": "On the laptop CPU, HistGradientBoosting took 47-467 s per candidate on the 156 handcrafted features (varying with load) and ran for more than 19 minutes without finishing on the 768-d DINOv2 features. XGBoost covers gradient boosting for every embedding set. Run with --full-grid on HPC (scripts/hpc/nucleus_job.sbatch) to include them."
-  },
-  "preprocessing": {
-    "channel": "blue (DAPI); for single-channel inputs the grey plane is used; RGBA alpha is discarded",
-    "dtype": "float32 in [0, 1] (8-bit input divided by 255; 16-bit by 65535)",
-    "aspect_ratio": "preserved: non-square images are centre-padded with zeros to square before resizing",
-    "resize_resampling": "Pillow BOX (area) when downsampling",
-    "contrast": "none applied to model input; percentile (1-99.5) stretch is used for display previews only",
-    "denoising": "none (evaluated visually; JPEG noise is low and smoothing would blur nuclear edges)",
-    "normalisation": "per-feature standardisation is fitted inside each training fold, never on validation data"
-  },
-  "feature_provenance": {
-    "handcrafted": {
-      "seconds": 32.7
-    },
-    "dinov2_small": {
-      "encoder": "dinov2_small",
-      "input": "DAPI plane replicated to 3 channels, 224x224 (pad-to-square, no centre crop), ImageNet normalisation",
-      "output": "CLS + mean patch token (768-d)",
-      "weights_frozen": true,
-      "model_id": "facebook/dinov2-small",
-      "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
-      "source": "project-local checkpoint",
-      "license": "Apache-2.0 (per checkpoint README)",
-      "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
-      "dim": 768,
-      "seconds": 75.7
-    },
-    "resnet18": {
-      "encoder": "resnet18",
-      "input": "DAPI plane replicated to 3 channels, 224x224 (pad-to-square, no centre crop), ImageNet normalisation",
-      "output": "global-average-pooled penultimate features",
-      "weights_frozen": true,
-      "model_id": "torchvision.resnet18",
-      "weights": "ResNet18_Weights.IMAGENET1K_V1",
-      "license": "BSD-3-Clause (torchvision)",
-      "source": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
-      "dim": 512,
-      "seconds": 21.9
-    },
-    "efficientnet_b0": {
-      "encoder": "efficientnet_b0",
-      "input": "DAPI plane replicated to 3 channels, 224x224 (pad-to-square, no centre crop), ImageNet normalisation",
-      "output": "global-average-pooled penultimate features",
-      "weights_frozen": true,
-      "model_id": "torchvision.efficientnet_b0",
-      "weights": "EfficientNet_B0_Weights.IMAGENET1K_V1",
-      "license": "BSD-3-Clause (torchvision)",
-      "source": "https://download.pytorch.org/models/efficientnet_b0_rwightman-7f5810bc.pth",
-      "dim": 1280,
-      "seconds": 15.2
-    },
-    "mobilenet_v3_large": {
-      "encoder": "mobilenet_v3_large",
-      "input": "DAPI plane replicated to 3 channels, 224x224 (pad-to-square, no centre crop), ImageNet normalisation",
-      "output": "global-average-pooled penultimate features",
-      "weights_frozen": true,
-      "model_id": "torchvision.mobilenet_v3_large",
-      "weights": "MobileNet_V3_Large_Weights.IMAGENET1K_V2",
-      "license": "BSD-3-Clause (torchvision)",
-      "source": "https://download.pytorch.org/models/mobilenet_v3_large-5c1a4163.pth",
-      "dim": 960,
-      "seconds": 10.2
-    }
-  },
-  "environment": {
-    "python": "3.12.13",
-    "numpy": "2.5.4",
-    "sklearn": "1.9.1",
-    "torch": "2.14.1+cpu",
-    "transformers": "4.57.1",
-    "platform": "Windows-11-10.0.26200-SP0",
-    "compute": "local CPU (Intel i5-12450H, 16 GB RAM, no CUDA); SIT HPC not used"
-  },
-  "run_dir": "runs/nucleus_condition_20261105T110625Z",
-  "runtime_seconds": 710.4,
-  "created_utc": "20261105T110625Z"
+  "independent_test_set": null
 }

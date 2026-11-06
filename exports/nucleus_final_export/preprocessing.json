@@ -7,11 +7,10 @@
   "denoising": "none (evaluated visually; JPEG noise is low and smoothing would blur nuclear edges)",
   "normalisation": "per-feature standardisation is fitted inside each training fold, never on validation data",
   "canonical_size": 512,
-  "encoder": {
+  "model_input": {
     "encoder": "dinov2_small",
     "input": "DAPI plane replicated to 3 channels, 224x224 (pad-to-square, no centre crop), ImageNet normalisation",
     "output": "CLS + mean patch token (768-d)",
     "weights_frozen": true
-  },
-  "input_requirements": "Nucleus (DAPI) fluorescence image, ideally a 1024x1024 RGB JPEG export with the signal in the blue channel; other sizes are padded to square; other formats trigger a warning"
+  }
 }
