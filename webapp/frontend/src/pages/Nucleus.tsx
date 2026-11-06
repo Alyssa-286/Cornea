@@ -3,13 +3,13 @@ import { Bar, BarChart, Cell, ErrorBar, ResponsiveContainer, Tooltip, XAxis, YAx
 import { api } from "../api";
 import { useAuth } from "../auth";
 import { Banner, Card, download, Empty, ErrorBox, Field, Kpi, Modal, num, pct, Pill, saveBlob, Spinner, Tabs, toCsv, toast, useAsync } from "../components/ui";
-import type { NucAugmentation, NucBatch, NucImage, NucOverview, NucPipeline, NucPrediction, NucResults } from "../types";
+import type { NucAugmentation, NucBatch, NucImage, NucOverview, NucPipeline, NucPrediction, NucProvisionalBatch, NucResults } from "../types";
 
-type Tab = "overview" | "gallery" | "audit" | "augment" | "preprocess" | "models" | "infer" | "annotate" | "report" | "readiness";
+type Tab = "overview" | "gallery" | "audit" | "augment" | "preprocess" | "models" | "infer" | "severity" | "annotate" | "report" | "readiness";
 const TABS: [Tab, string][] = [
   ["overview", "1 · Overview"], ["gallery", "2 · Gallery"], ["audit", "3 · Audit"], ["augment", "4 · Augmentation"],
-  ["preprocess", "5 · Preprocessing"], ["models", "6 · Models"], ["infer", "7 · Inference"], ["annotate", "8 · Annotation"], ["report", "9 · Report"],
-  ["readiness", "10 · Readiness"],
+  ["preprocess", "5 · Preprocessing"], ["models", "6 · Models"], ["infer", "7 · Condition pilot"], ["severity", "8 · Severity (provisional)"],
+  ["annotate", "9 · Annotation"], ["report", "10 · Report"], ["readiness", "11 · Readiness"],
 ];
 // condition colours (pilot) + ordinal severity colours (Control < Mild < Moderate < Severe)
 const COND_COLOR: Record<string, string> = { Control: "#22c55e", Hypo: "#f59e0b", "Hypo+Met": "#a78bfa", Met: "#38bdf8", Mild: "#facc15", Moderate: "#fb923c", Severe: "#ef4444" };
@@ -260,6 +260,75 @@ function ProbBars({ p, top }: { p: NucPrediction; top: string }) {
     </BarChart></ResponsiveContainer></div>;
 }
 
+// ------------------------------------------------------------------ 8 provisional severity (research-derived)
+const GRADE_TONE: Record<string, "ok" | "warn" | "danger" | "neutral" | "violet"> = { CONTROL: "ok", MILD: "warn", MODERATE: "violet", SEVERE: "danger", INSUFFICIENT_EVIDENCE: "neutral" };
+const FEATURE_LABEL: Record<string, string> = {
+  nuclei_count: "Nuclei segmented", spacing_index: "Spacing index (NN dist / nuclear diameter)", spacing_cv: "Spacing CV (disorder)",
+  gap_fraction: "Cell-free gap fraction", area_cv: "Nuclear area CV (pleomorphism)", irregular_fraction: "Irregular nuclei fraction",
+  condensed_fraction: "Condensed nuclei fraction", fragment_ratio: "DAPI fragments per nucleus", focus_score: "Focus score",
+  calibrated_nuclear_density_per_mm2: "Nuclear density (/mm², calibrated)", jcs_ecd_band_information_only: "JCS ECD band (information only)",
+};
+
+function ProvisionalSeverity() {
+  const { can } = useAuth();
+  const [files, setFiles] = useState<File[]>([]);
+  const [pixel, setPixel] = useState("");
+  const [batch, setBatch] = useState<NucProvisionalBatch | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  async function run() {
+    setBusy(true); setError("");
+    try {
+      const px = pixel.trim() ? Number(pixel) : undefined;
+      if (px !== undefined && !(px > 0)) throw new Error("Pixel size must be a positive number (µm per pixel)");
+      const b = await api.nucSeverityProvisional(files, px); setBatch(b); toast(`Graded ${b.images} image(s)`, "ok");
+    } catch (e) { setError(e instanceof Error ? e.message : String(e)); } finally { setBusy(false); }
+  }
+  const flat = useMemo(() => (batch?.predictions || []).map((p) => ({ filename: p.filename, sha256: p.sha256, prediction: p.prediction,
+    candidate_grade: p.candidate_grade ?? "", confidence: p.confidence, evidence_status: p.evidence_status, rationale: p.grading_rationale,
+    ...Object.fromEntries(Object.entries(p.measured_features).map(([k, v]) => [k, v])), rubric_version: p.rubric_version })), [batch]);
+  return <>
+    <Banner tone="warn" title="Provisional research grading — not expert-validated">
+      Grades come from measured DAPI nuclear features (spacing, gaps, pleomorphism, irregularity, condensation, fragmentation) scored against
+      the untreated-control reference. Cell boundaries, hexagonality and junction (ZO-1/PAMR) integrity are NOT measurable from a nuclear stain. Expert-validated severity prediction stays unavailable until expert grades exist. Not a clinical diagnosis.
+    </Banner>
+    {can("operator") ? <Card title="Grade images (CONTROL / MILD / MODERATE / SEVERE)">
+      <div className="stack">
+        <div className="btn-row">
+          <label className="btn btn-ghost file-btn">Upload DAPI image(s)<input type="file" accept="image/*,.tif,.tiff" multiple onChange={(e) => { setFiles(Array.from(e.target.files || [])); setBatch(null); }} /></label>
+          <span className="muted small">{files.length ? `${files.length} selected` : "single image or a batch"}</span>
+        </div>
+        <Field label="Pixel size (µm/px, optional)" hint="Only from acquisition metadata (CZI). Enables calibrated nuclear density; never guessed.">
+          <input inputMode="decimal" value={pixel} onChange={(e) => setPixel(e.target.value)} placeholder="0.1318" />
+        </Field>
+        <div className="btn-row"><button className="btn btn-primary" disabled={busy || !files.length} onClick={run}>{busy ? "Measuring…" : `Grade ${files.length || ""} image(s)`}</button></div>
+      </div>
+      <ErrorBox error={error} />
+    </Card> : <Banner>Operator role required to run grading.</Banner>}
+    {busy && <Spinner label="Segmenting nuclei and measuring features…" />}
+    {batch && <Card title={`Provisional grades — ${batch.images} image(s)`} actions={<div className="btn-row">
+      <button className="btn btn-ghost btn-sm" onClick={() => saveBlob(new Blob([toCsv(flat)], { type: "text/csv" }), "nucleus_provisional_severity.csv")}>⇩ CSV</button>
+      <button className="btn btn-ghost btn-sm" onClick={() => saveBlob(new Blob([JSON.stringify(batch, null, 2)], { type: "application/json" }), "nucleus_provisional_severity.json")}>⇩ JSON</button></div>}>
+      <p className="muted small">{batch.notice} Rubric {batch.rubric_version}; reference n = {batch.reference_n} untreated-control images.</p>
+      <div className="pred-grid">{batch.predictions.map((p) => <div key={p.sha256 + p.filename} className="pred-card">
+        {p.overlay && <img src={p.overlay} alt={`Segmentation overlay of ${p.filename}`} />}
+        <div className="stack pred-body">
+          <div className="btn-row"><strong className="break">{p.filename}</strong></div>
+          <div className="btn-row"><Pill tone={GRADE_TONE[p.prediction]}>{p.prediction.replace("_", " ")}</Pill>
+            <Pill tone={p.evidence_status === "PROVISIONAL" ? "warn" : "neutral"}>{p.evidence_status}</Pill>
+            <span className="muted small">confidence {num(p.confidence)}{p.candidate_grade && p.prediction !== p.candidate_grade ? ` · candidate ${p.candidate_grade}` : ""}</span></div>
+          {p.class_probabilities && <div className="stack">{(Object.entries(p.class_probabilities) as [string, number][]).map(([k, v]) =>
+            <div key={k} className="prob-row"><span className="small">{k}</span><div className="prob-bar"><i style={{ width: `${Math.round(v * 100)}%` }} /></div><span className="small mono">{num(v)}</span></div>)}
+            <span className="muted small">{p.probability_note}</span></div>}
+          <p className="small">{p.grading_rationale}</p>
+          <dl className="dl compact">{Object.entries(FEATURE_LABEL).filter(([k]) => p.measured_features[k] !== undefined).map(([k, lbl]) =>
+            [<dt key={k + "t"}>{lbl}</dt>, <dd key={k + "d"}>{typeof p.measured_features[k] === "number" ? (Number.isInteger(p.measured_features[k]) ? String(p.measured_features[k]) : num(p.measured_features[k] as number)) : String(p.measured_features[k])}{p.robust_z[k] !== undefined ? <span className="muted small"> (z {num(p.robust_z[k])})</span> : null}</dd>])}</dl>
+        </div>
+      </div>)}</div>
+    </Card>}
+  </>;
+}
+
 function Inference({ o }: { o: NucOverview }) {
   const { can } = useAuth();
   const status = useAsync(() => api.nucModel(), []);
@@ -457,6 +526,7 @@ export default function NucleusPage() {
       {tab === "preprocess" && <Preprocessing />}
       {tab === "models" && <Models />}
       {tab === "infer" && <Inference o={ov.data} />}
+      {tab === "severity" && <ProvisionalSeverity />}
       {tab === "annotate" && <Annotation />}
       {tab === "report" && <Report />}
       {tab === "readiness" && <Readiness />}

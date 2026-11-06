@@ -197,5 +197,17 @@ export interface NucPrediction {
   input: string; sha256: string; predicted_class: string; probabilities: Record<string, number>; confidence: number; margin: number;
   normalised_entropy: number; uncertainty: string; warnings: string[]; model_version: string; task: string; evaluation_note?: string; recorded_condition?: string; recorded_severity?: string;
 }
+export type SeverityGrade = "CONTROL" | "MILD" | "MODERATE" | "SEVERE";
+export interface NucProvisionalPrediction {
+  task: "corneal_endothelial_severity"; filename: string; sha256: string;
+  prediction: SeverityGrade | "INSUFFICIENT_EVIDENCE"; candidate_grade: SeverityGrade | null;
+  class_probabilities: Record<SeverityGrade, number> | null; probability_note: string; confidence: number;
+  measured_features: Record<string, number | string>; robust_z: Record<string, number>; grading_rationale: string;
+  evidence_status: "PROVISIONAL" | "INSUFFICIENT_EVIDENCE"; rubric_version: string; overlay: string;
+}
+export interface NucProvisionalBatch {
+  task: "corneal_endothelial_severity"; evidence_status: "PROVISIONAL"; validated: false; notice: string;
+  classes: SeverityGrade[]; rubric_version: string; reference_n: number; images: number; predictions: NucProvisionalPrediction[];
+}
 export interface NucBatch { batch_id: string; predicted_utc: string; model_version: string; task: string; notice: string; probability_note: string; severity_notice: string; images: number; predictions: NucPrediction[] }
 export interface NucAnnotation { id: number; image_id: string; severity_label: string; confidence: string; specimen_id: string; notes: string; annotator: string; revision: number; updated_utc: string }

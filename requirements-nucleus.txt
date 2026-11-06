@@ -6,3 +6,5 @@ xgboost==3.4.1
 
 # Workstation tools: expert annotation workbook export/import (scripts/nucleus_annotation_pack.py, scripts/nucleus_import_annotations.py)
 openpyxl==3.1.5
+# Provisional severity grading: nucleus segmentation (src/cornea_ml/nucleus/severity_rules.py)
+scikit-image==0.26.0

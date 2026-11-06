@@ -413,6 +413,96 @@ class NucleusService:
             results = predictor.predict_images(blobs, names)
         return self._store(db, results, hashes, actor)
 
+    # ------------------------------------------------------------------ provisional (research-derived) severity
+    def _severity_rules(self):
+        """Load the rule-based grader by file path as an isolated module (no cornea_ml package import, so it can never
+        shadow a bundle's code). Returns (module, reference) or raises NucleusError."""
+        if getattr(self, "_sr", None) is None:
+            import importlib.util
+
+            path = self.config.project_root / "src" / "cornea_ml" / "nucleus" / "severity_rules.py"
+            ref_path = self.config.project_root / "reports" / "NUCLEUS_SEVERITY_VISUAL_REVIEW" / "features.json"
+            if not path.is_file() or not ref_path.is_file():
+                raise NucleusError("Provisional severity grading is not set up: run scripts/nucleus_provisional_grading.py")
+            spec = importlib.util.spec_from_file_location("corneascope_nucleus_severity_rules", path)
+            mod = importlib.util.module_from_spec(spec)
+            sys.modules[spec.name] = mod  # dataclasses resolve annotations through sys.modules
+            spec.loader.exec_module(mod)
+            ref_doc = json.loads(ref_path.read_text(encoding="utf-8"))
+            if ref_doc.get("rubric_version") != mod.RUBRIC_VERSION:
+                raise NucleusError("Provisional grading reference is out of date: re-run scripts/nucleus_provisional_grading.py")
+            ref = mod.Reference({k: tuple(v) for k, v in ref_doc["reference_stats"].items()}, int(ref_doc["reference_n"]))
+            self._sr = (mod, ref)
+        return self._sr
+
+    def provisional_severity(self, db: Database, files: list[tuple[str, bytes]], actor: str,
+                             pixel_size_um: float | None = None) -> dict[str, Any]:
+        """Four-class PROVISIONAL severity from measured DAPI nuclear features (docs/NUCLEUS_SEVERITY_GRADING_PROTOCOL.md).
+        Output classes are always CONTROL / MILD / MODERATE / SEVERE (or INSUFFICIENT_EVIDENCE) - never condition labels."""
+        import base64
+        import tempfile
+
+        if not files:
+            raise NucleusError("No images supplied")
+        if len(files) > self.config.max_batch_images:
+            raise NucleusError(f"At most {self.config.max_batch_images} images per batch")
+        mod, ref = self._severity_rules()
+        results = []
+        for name, data in files:
+            fname = Path(name).name
+            if len(data) > self.config.max_upload_mb * 1024 * 1024:
+                raise NucleusError(f"{fname}: file exceeds {self.config.max_upload_mb} MB")
+            if Path(name).suffix.lower() not in SUPPORTED:
+                raise NucleusError(f"{fname}: unsupported file type")
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
+                p = Path(td) / ("upload" + Path(name).suffix.lower())
+                p.write_bytes(data)
+                try:
+                    m = mod.assess(p, pixel_size_um, standard_export=True)
+                except Exception:
+                    raise NucleusError(f"{fname}: not a readable image") from None
+            seg = m.pop("_seg", None)
+            g = mod.grade(m, ref) if "spacing_index" in m else None
+            insufficient = bool(m["insufficient_reasons"]) or g is None
+            feats = {k: (round(float(v), 4) if isinstance(v, (int, float, np.floating)) else v)
+                     for k, v in m.items() if not k.startswith("_") and k != "insufficient_reasons"}
+            overlay_b64 = ""
+            if seg is not None:
+                buf = io.BytesIO()
+                mod.overlay(seg, 384).save(buf, format="JPEG", quality=80)
+                overlay_b64 = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+            rationale = []
+            if insufficient:
+                rationale.append("Insufficient evidence: " + ("; ".join(m["insufficient_reasons"]) or "measurement failed"))
+            if g:
+                rationale.append(f"{g['damage_points']} damage points against the untreated-control reference (n={ref.n}); "
+                                 + ("abnormal: " + "; ".join(g["reasons"]) if g["reasons"] else "no indicator outside the reference range"))
+            results.append({
+                "task": "corneal_endothelial_severity",
+                "filename": fname,
+                "sha256": hashlib.sha256(data).hexdigest(),
+                "prediction": mod.INSUFFICIENT if insufficient else g["provisional_grade"],
+                "candidate_grade": g["provisional_grade"] if g else None,
+                "class_probabilities": g["class_probabilities"] if g else None,
+                "probability_note": "Rule-derived grade likelihoods (smoothed point cut-offs), NOT calibrated probabilities.",
+                "confidence": 0.0 if g is None else (min(g["confidence"], 0.3) if insufficient else g["confidence"]),
+                "measured_features": feats,
+                "robust_z": g["robust_z"] if g else {},
+                "grading_rationale": " ".join(rationale),
+                "evidence_status": "INSUFFICIENT_EVIDENCE" if insufficient else "PROVISIONAL",
+                "rubric_version": mod.RUBRIC_VERSION,
+                "overlay": overlay_b64,
+            })
+        db.audit(actor, "nucleus.severity_provisional", "nucleus", f"{len(results)} images",
+                 {"grades": dict(Counter(r["prediction"] for r in results))})
+        return {"task": "corneal_endothelial_severity", "evidence_status": "PROVISIONAL",
+                "validated": False,
+                "notice": ("Research-derived PROVISIONAL grading from DAPI nuclear measurements. Not expert-validated, not a "
+                           "clinical diagnosis. Cell boundaries, hexagonality and junction integrity are not measurable from a "
+                           "nuclear stain. Expert-validated severity prediction remains unavailable until expert grades exist."),
+                "classes": list(mod.GRADES), "rubric_version": mod.RUBRIC_VERSION, "reference_n": ref.n,
+                "images": len(results), "predictions": results}
+
     def predict_dataset(self, db: Database, image_ids: list[str], actor: str) -> dict[str, Any]:
         by_id = self._by_id()
         if not image_ids or len(image_ids) > self.config.max_batch_images:

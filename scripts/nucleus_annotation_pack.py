@@ -41,10 +41,24 @@ TEMPLATE_FIELDS = [
     "sheet_no", "image_id", "original_file", "relative_path", "identical_copies", "specimen_id", "acquisition_group",
     "experimental_condition_not_severity", "magnification", "pixel_size_um", "acquisition_datetime", "mip_status",
     "leakage_group", "model_eligible", "exclusion_reason", "proposed_severity", "expert_severity", "annotator",
-    "annotation_date", "confidence", "disagreement_flag", "comments",
+    "annotation_date", "confidence", "disagreement_flag", "image_quality_expert", "reason_if_disagrees_with_candidate",
+    "comments",
 ]
 EXPERT_FIELDS = ["specimen_id", "expert_severity", "annotator", "annotation_date", "confidence", "disagreement_flag",
-                 "comments"]
+                 "image_quality_expert", "reason_if_disagrees_with_candidate", "comments"]
+PROVISIONAL = ROOT / "reports" / "NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv"
+CRITERIA = [
+    ("Scale", "CONTROL < MILD < MODERATE < SEVERE (ordered). Use INSUFFICIENT in comments if the image cannot be graded."),
+    ("Published reference (Kinoshita 2014, JCS)", "Human clinical ECD bands: normal >= 2000 cells/mm2; grade 1 1000-2000; grade 2 "
+     "500-1000; grade 3 < 500 without edema; grade 4 bullous keratopathy. Needs calibrated density; human in-vivo thresholds."),
+    ("Published reference (Li 2025, CEE-System)", "Five functional grades combining cell density with the single-cell Xin-Value; "
+     "requires cell-boundary segmentation (not available from a nuclear stain)."),
+    ("Signs visible in DAPI images", "nuclear density loss / wider spacing (cell loss and enlargement), nucleus-free gaps, nuclear size "
+     "variation, irregular nuclei, condensed (pyknotic) nuclei, nuclear fragments."),
+    ("Not visible in DAPI images", "cell borders, hexagonality, ZO-1/PAMR junction integrity, Descemet's membrane exposure."),
+    ("Automated candidate", "Rule-based provisional grade (rubric nucleus-provisional-rubric-1.0, docs/NUCLEUS_SEVERITY_GRADING_PROTOCOL.md). "
+     "It is in the sheet 'Automated candidates'. Please grade first, then compare, and record the reason for any disagreement."),
+]
 
 QUESTIONS = [
     ("Q1", "Which images (or specimens) are Control?"),
@@ -114,6 +128,8 @@ def build_rows() -> list[dict[str, str]]:
             "annotation_date": lab.get("annotation_date", ""),
             "confidence": lab.get("confidence", ""),
             "disagreement_flag": "",
+            "image_quality_expert": "",
+            "reason_if_disagrees_with_candidate": "",
             "comments": lab.get("notes", ""),
         })
     return rows
@@ -241,6 +257,33 @@ def write_xlsx(rows: list[dict[str, str]], path: Path) -> None:
     dv(SEVERITY, "expert_severity")
     dv(CONFIDENCE, "confidence")
     dv(YESNO, "disagreement_flag")
+    dv(["good", "acceptable", "poor", "not gradable"], "image_quality_expert")
+
+    crit = wb.create_sheet("Grading criteria")
+    crit.append(["item", "criterion"])
+    for item, text in CRITERIA:
+        crit.append([item, text])
+    crit.column_dimensions["A"].width = 38
+    crit.column_dimensions["B"].width = 130
+    for i in range(1, len(CRITERIA) + 2):
+        crit.cell(row=i, column=2).alignment = Alignment(wrap_text=True, vertical="top")
+    crit.cell(row=1, column=1).font = crit.cell(row=1, column=2).font = Font(bold=True)
+
+    if PROVISIONAL.is_file():
+        with PROVISIONAL.open(newline="", encoding="utf-8") as fh:
+            prov = {r["image_id"]: r for r in csv.DictReader(fh)}
+        cand = wb.create_sheet("Automated candidates")
+        cand.append(["OPEN ONLY AFTER YOU HAVE GRADED - automated, provisional, NOT ground truth"])
+        cand.cell(row=1, column=1).font = Font(bold=True, color="9A3412")
+        cand.append(["sheet_no", "image_id", "original_file", "candidate_grade", "status", "confidence", "damage_points",
+                     "nuclei_count", "rationale"])
+        for r in rows:
+            p = prov.get(r["image_id"], {})
+            cand.append([int(r["sheet_no"]), r["image_id"], r["original_file"], p.get("candidate_grade", ""),
+                         p.get("provisional_grade", ""), p.get("confidence", ""), p.get("damage_points", ""),
+                         p.get("nuclei_count", ""), p.get("grading_rationale", "")])
+        for c, w in zip("ABCDEFGHI", (8, 20, 30, 16, 24, 11, 13, 12, 120)):
+            cand.column_dimensions[c].width = w
 
     q = wb.create_sheet("Questions")
     q.append(["id", "question", "answer (please fill)"])

@@ -1,7 +1,7 @@
 import type {
   Alert, AlertDetail, Annotation, AuditEntry, Dashboard, Health, Item, ModelStatus, Notification, PredictionBatch,
   Readiness, Reading, Results, Sample, SevImage, Settings, SeverityGate, SystemInfo, Unit, User,
-  NucAnnotation, NucAugmentation, NucBatch, NucDuplicate, NucImage, NucModelStatus, NucOverview, NucPipeline, NucReadiness, NucResults,
+  NucAnnotation, NucAugmentation, NucBatch, NucProvisionalBatch, NucDuplicate, NucImage, NucModelStatus, NucOverview, NucPipeline, NucReadiness, NucResults,
 } from "./types";
 
 export class ApiError extends Error {
@@ -120,6 +120,7 @@ export const api = {
   nucReadiness: () => get<NucReadiness>("/nucleus/readiness"),
   nucPipeline: () => get<NucPipeline>("/nucleus/pipeline"),
   nucReportUrl: "/api/nucleus/report.md",
+  nucSeverityProvisional: (files: File[], pixelSizeUm?: number) => { const f = new FormData(); files.forEach((x) => f.append("files", x, x.name)); return post<NucProvisionalBatch>(`/nucleus/severity/provisional${pixelSizeUm ? `?pixel_size_um=${pixelSizeUm}` : ""}`, f); },
   nucSeverityPredict: (files: File[]) => { const f = new FormData(); files.forEach((x) => f.append("files", x, x.name)); return post<NucBatch>("/nucleus/severity/predict", f); },
   nucLabelsExportUrl: "/api/nucleus/labels/export.csv",
 
