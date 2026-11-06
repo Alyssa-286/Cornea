@@ -96,8 +96,11 @@ median nuclear area < 40 px, unreadable files. → `FINAL_SEVERITY_ALGORITHM_EXP
 
 ## 12. Mathematical formulation
 
-$$s_k=\max\!\big(1.4826\,\mathrm{median}|v-\mu_k|,\ \max(0.1|\mu_k|, m_k)\big),\quad z_k=\frac{x_k-\mu_k}{s_k},\quad
-P=\sum_k \big[\mathbb 1(z_k>2)+\mathbb 1(z_k>4)\big]$$
+$$s_k=\max\!\big(1.4826\,\mathrm{median}|v-\mu_k|,\ \max(0.1|\mu_k|, m_k)\big)$$
+
+$$z_k=\frac{x_k-\mu_k}{s_k}$$
+
+$$P=\sum_k \big[\mathbb 1(z_k>2)+\mathbb 1(z_k>4)\big]$$
 
 $m$ = 0.01 (gap), 0.02 (condensed, fragments), 0.001 otherwise. Confidence $c=\min(0.9,\,0.35+0.15\min_b|P-b|)$,
 $b\in\{1.5,4.5,7.5\}$, capped 0.45 if N < 30, 0.30 if insufficient. Likelihoods: softmax of $-(P-c_g)^2/4.5$ with
