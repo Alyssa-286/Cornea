@@ -4,6 +4,19 @@ Detailed diagnostics for every step: [`NUCLEUS_HPC_EXECUTION_GUIDE.md`](NUCLEUS_
 brackets). 🪟 = Windows workstation, PowerShell, `E:\cornea`. 🔑 = SIT login node, bash. 🎮 = inside a Slurm job.
 Never cancel other users' jobs. Never touch drivers or CUDA. Nobody submits anything automatically; you run each command.
 
+## SIT facts verified on 2026-11-06 (these override the generic commands below)
+
+| Item | Verified value / behaviour |
+|---|---|
+| Login | `ssh gpuuser12@192.168.192.11` (hostname `sitgpumaster`; key auth works from the workstation; the name does not resolve off-campus) |
+| Work directory | **No `/scratch`.** Use `WORK=/home/gpuuser12/cornea-work/cornea_nucleus` (NFS `/home`, 1.7 TB free); upload the zip to `/home/gpuuser12/cornea-work/` |
+| Node | `sit-gpu`: 2 × **NVIDIA L40 (44.6 GB)**, 96 CPUs, 504 GB RAM; partition `gpu-nodes`, no time limit |
+| NVML | `nvidia-smi` fails: *Driver/library version mismatch* (kernel 580.173.02, NVML lib 580.178.04). **CUDA compute works** (torch 2.14.1+cu130 matmul OK). `nucleus_preflight.slurm` treats this as a warning and gates on CUDA. Report the NVML mismatch to SIT admins; do not change drivers |
+| Accounting | `sacct` is disabled. Track jobs with `squeue -u $USER`, the logs in `hpc/nucleus/logs/` and `runs_hpc/stages/*.done/.failed` |
+| Dependencies | Jobs submitted with `--dependency` showed `InvalidAccount` and stalled. Submit stages **without** `--dependency`, after checking the previous stage's `.done` marker (`submit_pipeline.sh` is therefore not used here). A short-lived `InvalidAccount` reason right after submission resolved by itself |
+| Python | system `python3` 3.12.3; `nucleus_setup_env.sh` installed torch 2.14.1+cu130 from the login node (internet available there) |
+| Bundle integrity | Any file edited after unzip makes stage 01 fail (`bundle checksum FAILED`). Commit, rebuild and re-upload instead of editing on the cluster |
+
 ## Decision at 08:00: do we have expert labels?
 
 | Situation | Track | What you can show at the review |
