@@ -1,0 +1,292 @@
+{
+ "03_control": {
+  "status": 200,
+  "files": [
+   "Nuc_c_40x_1.jpg"
+  ],
+  "predictions": [
+   {
+    "task": "corneal_endothelial_severity",
+    "filename": "Nuc_c_40x_1.jpg",
+    "sha256": "9532a3f7b3f9749cda1fc379ec5a83085eebb41eb961b2687f7c9ff7edf8216f",
+    "prediction": "CONTROL",
+    "candidate_grade": "CONTROL",
+    "class_probabilities": {
+     "CONTROL": 0.8805,
+     "MILD": 0.1192,
+     "MODERATE": 0.0003,
+     "SEVERE": 0.0
+    },
+    "probability_note": "Rule-derived grade likelihoods (smoothed point cut-offs), NOT calibrated probabilities.",
+    "confidence": 0.57,
+    "measured_features": {
+     "focus_score": 1.9001,
+     "saturated_fraction": 0.0,
+     "nuclei_count": 117.0,
+     "median_nuclear_area_px": 1574.0,
+     "nuclear_eq_diameter_px": 44.7669,
+     "spacing_index": 1.663,
+     "spacing_cv": 0.2553,
+     "gap_fraction": 0.0,
+     "area_cv": 0.5068,
+     "irregular_fraction": 0.2564,
+     "condensed_fraction": 0.0,
+     "fragment_ratio": 0.188,
+     "foreground_fraction": 0.1929
+    },
+    "robust_z": {
+     "spacing_index": 1.93,
+     "spacing_cv": -0.54,
+     "gap_fraction": 0.0,
+     "area_cv": 1.16,
+     "irregular_fraction": 0.63,
+     "condensed_fraction": 0.0,
+     "fragment_ratio": 0.73
+    },
+    "grading_rationale": "0 damage points against the untreated-control reference (n=11); no indicator outside the reference range",
+    "evidence_status": "PROVISIONAL",
+    "rubric_version": "nucleus-provisional-rubric-1.0"
+   }
+  ]
+ },
+ "04_mild": {
+  "status": 200,
+  "files": [
+   "Nuc_MET7_63X_11.jpg"
+  ],
+  "predictions": [
+   {
+    "task": "corneal_endothelial_severity",
+    "filename": "Nuc_MET7_63X_11.jpg",
+    "sha256": "1bba975de08e2fd1216adb757a11b91cb9f4f45b31b08029820e4a81efcc5a55",
+    "prediction": "MILD",
+    "candidate_grade": "MILD",
+    "class_probabilities": {
+     "CONTROL": 0.3314,
+     "MILD": 0.6455,
+     "MODERATE": 0.023,
+     "SEVERE": 0.0
+    },
+    "probability_note": "Rule-derived grade likelihoods (smoothed point cut-offs), NOT calibrated probabilities.",
+    "confidence": 0.42,
+    "measured_features": {
+     "focus_score": 7.1509,
+     "saturated_fraction": 0.0005,
+     "nuclei_count": 23.0,
+     "median_nuclear_area_px": 10848.0,
+     "nuclear_eq_diameter_px": 117.5249,
+     "spacing_index": 1.3289,
+     "spacing_cv": 0.2709,
+     "gap_fraction": 0.0,
+     "area_cv": 0.5914,
+     "irregular_fraction": 0.2174,
+     "condensed_fraction": 0.0,
+     "fragment_ratio": 0.3043,
+     "foreground_fraction": 0.2542
+    },
+    "robust_z": {
+     "spacing_index": -0.46,
+     "spacing_cv": -0.16,
+     "gap_fraction": 0.0,
+     "area_cv": 2.21,
+     "irregular_fraction": 0.14,
+     "condensed_fraction": 0.0,
+     "fragment_ratio": 2.71
+    },
+    "grading_rationale": "2 damage points against the untreated-control reference (n=11); abnormal: area_cv 0.591 (z +2.2, +1); fragment_ratio 0.304 (z +2.7, +1)",
+    "evidence_status": "PROVISIONAL",
+    "rubric_version": "nucleus-provisional-rubric-1.0"
+   }
+  ]
+ },
+ "05_insufficient": {
+  "status": 200,
+  "files": [
+   "Nuc_H7_MET7_63X_1.png"
+  ],
+  "predictions": [
+   {
+    "task": "corneal_endothelial_severity",
+    "filename": "Nuc_H7_MET7_63X_1.png",
+    "sha256": "6113bb8f58d0fb98a1397c61a5ea6de791cac3f896a00900e853ad29d0b1344a",
+    "prediction": "INSUFFICIENT_EVIDENCE",
+    "candidate_grade": "MILD",
+    "class_probabilities": {
+     "CONTROL": 0.3314,
+     "MILD": 0.6455,
+     "MODERATE": 0.023,
+     "SEVERE": 0.0
+    },
+    "probability_note": "Rule-derived grade likelihoods (smoothed point cut-offs), NOT calibrated probabilities.",
+    "confidence": 0.3,
+    "measured_features": {
+     "focus_score": 18.153,
+     "saturated_fraction": 0.0022,
+     "nuclei_count": 7.0,
+     "median_nuclear_area_px": 5712.0,
+     "nuclear_eq_diameter_px": 85.2804,
+     "spacing_index": 1.305,
+     "spacing_cv": 0.0919,
+     "gap_fraction": 0.0,
+     "area_cv": 0.2418,
+     "irregular_fraction": 0.0,
+     "condensed_fraction": 0.0,
+     "fragment_ratio": 0.5714,
+     "foreground_fraction": 0.3114
+    },
+    "robust_z": {
+     "spacing_index": -0.64,
+     "spacing_cv": -4.61,
+     "gap_fraction": 0.0,
+     "area_cv": -2.13,
+     "irregular_fraction": -2.57,
+     "condensed_fraction": 0.0,
+     "fragment_ratio": 7.26
+    },
+    "grading_rationale": "Insufficient evidence: too few nuclei segmented (7 < 15) 2 damage points against the untreated-control reference (n=11); abnormal: fragment_ratio 0.571 (z +7.3, +2)",
+    "evidence_status": "INSUFFICIENT_EVIDENCE",
+    "rubric_version": "nucleus-provisional-rubric-1.0"
+   }
+  ]
+ },
+ "06_batch_three_images": {
+  "status": 200,
+  "files": [
+   "Nuc_c_40x_1.jpg",
+   "Nuc_MET7_63X_11.jpg",
+   "Nuc_H7_MET7_63X_1.png"
+  ],
+  "predictions": [
+   {
+    "task": "corneal_endothelial_severity",
+    "filename": "Nuc_c_40x_1.jpg",
+    "sha256": "9532a3f7b3f9749cda1fc379ec5a83085eebb41eb961b2687f7c9ff7edf8216f",
+    "prediction": "CONTROL",
+    "candidate_grade": "CONTROL",
+    "class_probabilities": {
+     "CONTROL": 0.8805,
+     "MILD": 0.1192,
+     "MODERATE": 0.0003,
+     "SEVERE": 0.0
+    },
+    "probability_note": "Rule-derived grade likelihoods (smoothed point cut-offs), NOT calibrated probabilities.",
+    "confidence": 0.57,
+    "measured_features": {
+     "focus_score": 1.9001,
+     "saturated_fraction": 0.0,
+     "nuclei_count": 117.0,
+     "median_nuclear_area_px": 1574.0,
+     "nuclear_eq_diameter_px": 44.7669,
+     "spacing_index": 1.663,
+     "spacing_cv": 0.2553,
+     "gap_fraction": 0.0,
+     "area_cv": 0.5068,
+     "irregular_fraction": 0.2564,
+     "condensed_fraction": 0.0,
+     "fragment_ratio": 0.188,
+     "foreground_fraction": 0.1929
+    },
+    "robust_z": {
+     "spacing_index": 1.93,
+     "spacing_cv": -0.54,
+     "gap_fraction": 0.0,
+     "area_cv": 1.16,
+     "irregular_fraction": 0.63,
+     "condensed_fraction": 0.0,
+     "fragment_ratio": 0.73
+    },
+    "grading_rationale": "0 damage points against the untreated-control reference (n=11); no indicator outside the reference range",
+    "evidence_status": "PROVISIONAL",
+    "rubric_version": "nucleus-provisional-rubric-1.0"
+   },
+   {
+    "task": "corneal_endothelial_severity",
+    "filename": "Nuc_MET7_63X_11.jpg",
+    "sha256": "1bba975de08e2fd1216adb757a11b91cb9f4f45b31b08029820e4a81efcc5a55",
+    "prediction": "MILD",
+    "candidate_grade": "MILD",
+    "class_probabilities": {
+     "CONTROL": 0.3314,
+     "MILD": 0.6455,
+     "MODERATE": 0.023,
+     "SEVERE": 0.0
+    },
+    "probability_note": "Rule-derived grade likelihoods (smoothed point cut-offs), NOT calibrated probabilities.",
+    "confidence": 0.42,
+    "measured_features": {
+     "focus_score": 7.1509,
+     "saturated_fraction": 0.0005,
+     "nuclei_count": 23.0,
+     "median_nuclear_area_px": 10848.0,
+     "nuclear_eq_diameter_px": 117.5249,
+     "spacing_index": 1.3289,
+     "spacing_cv": 0.2709,
+     "gap_fraction": 0.0,
+     "area_cv": 0.5914,
+     "irregular_fraction": 0.2174,
+     "condensed_fraction": 0.0,
+     "fragment_ratio": 0.3043,
+     "foreground_fraction": 0.2542
+    },
+    "robust_z": {
+     "spacing_index": -0.46,
+     "spacing_cv": -0.16,
+     "gap_fraction": 0.0,
+     "area_cv": 2.21,
+     "irregular_fraction": 0.14,
+     "condensed_fraction": 0.0,
+     "fragment_ratio": 2.71
+    },
+    "grading_rationale": "2 damage points against the untreated-control reference (n=11); abnormal: area_cv 0.591 (z +2.2, +1); fragment_ratio 0.304 (z +2.7, +1)",
+    "evidence_status": "PROVISIONAL",
+    "rubric_version": "nucleus-provisional-rubric-1.0"
+   },
+   {
+    "task": "corneal_endothelial_severity",
+    "filename": "Nuc_H7_MET7_63X_1.png",
+    "sha256": "6113bb8f58d0fb98a1397c61a5ea6de791cac3f896a00900e853ad29d0b1344a",
+    "prediction": "INSUFFICIENT_EVIDENCE",
+    "candidate_grade": "MILD",
+    "class_probabilities": {
+     "CONTROL": 0.3314,
+     "MILD": 0.6455,
+     "MODERATE": 0.023,
+     "SEVERE": 0.0
+    },
+    "probability_note": "Rule-derived grade likelihoods (smoothed point cut-offs), NOT calibrated probabilities.",
+    "confidence": 0.3,
+    "measured_features": {
+     "focus_score": 18.153,
+     "saturated_fraction": 0.0022,
+     "nuclei_count": 7.0,
+     "median_nuclear_area_px": 5712.0,
+     "nuclear_eq_diameter_px": 85.2804,
+     "spacing_index": 1.305,
+     "spacing_cv": 0.0919,
+     "gap_fraction": 0.0,
+     "area_cv": 0.2418,
+     "irregular_fraction": 0.0,
+     "condensed_fraction": 0.0,
+     "fragment_ratio": 0.5714,
+     "foreground_fraction": 0.3114
+    },
+    "robust_z": {
+     "spacing_index": -0.64,
+     "spacing_cv": -4.61,
+     "gap_fraction": 0.0,
+     "area_cv": -2.13,
+     "irregular_fraction": -2.57,
+     "condensed_fraction": 0.0,
+     "fragment_ratio": 7.26
+    },
+    "grading_rationale": "Insufficient evidence: too few nuclei segmented (7 < 15) 2 damage points against the untreated-control reference (n=11); abnormal: fragment_ratio 0.571 (z +7.3, +2)",
+    "evidence_status": "INSUFFICIENT_EVIDENCE",
+    "rubric_version": "nucleus-provisional-rubric-1.0"
+   }
+  ]
+ },
+ "validated_severity_predict": {
+  "status": 409,
+  "body": "{\"detail\":\"Four-class Nucleus severity prediction is unavailable: no expert-verified severity labels exist and no validated severity model has been exported.\"}"
+ }
+}

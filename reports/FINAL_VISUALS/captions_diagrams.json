@@ -1,0 +1,92 @@
+[
+ {
+  "file": "architecture/current_system_architecture.png",
+  "svg": "architecture/current_system_architecture.svg",
+  "mermaid": "architecture/current_system_architecture.mmd",
+  "title": "Current system architecture",
+  "caption": "Implemented modules (green) from image input to the browser result and Mam's workbook; amber = implemented but only partially tested; grey dashed = future expert-validated path.",
+  "type": "architecture diagram (current)",
+  "source": "scripts/final_visuals_diagrams.py"
+ },
+ {
+  "file": "architecture/future_validated_architecture.png",
+  "svg": "architecture/future_validated_architecture.svg",
+  "mermaid": "architecture/future_validated_architecture.mmd",
+  "title": "Future validated-model architecture (NOT implemented)",
+  "caption": "Conceptual target design. Every grey dashed component is future work.",
+  "type": "conceptual future design",
+  "source": "scripts/final_visuals_diagrams.py"
+ },
+ {
+  "file": "architecture/frontend_backend_communication.png",
+  "svg": "architecture/frontend_backend_communication.svg",
+  "mermaid": "architecture/frontend_backend_communication.mmd",
+  "title": "Frontend/backend communication",
+  "caption": "Browser workflow from file selection to the results panel, with the actual functions and checks.",
+  "type": "architecture diagram (current)",
+  "source": "scripts/final_visuals_diagrams.py"
+ },
+ {
+  "file": "algorithm/image_processing_pipeline.png",
+  "svg": "algorithm/image_processing_pipeline.svg",
+  "mermaid": "algorithm/image_processing_pipeline.mmd",
+  "title": "Complete image-processing pipeline",
+  "caption": "Every step with its function. Amber steps are implemented and unit-tested but their cut-offs are not expert-validated.",
+  "type": "algorithm diagram",
+  "source": "scripts/final_visuals_diagrams.py"
+ },
+ {
+  "file": "algorithm/segmentation_workflow.png",
+  "svg": "algorithm/segmentation_workflow.svg",
+  "mermaid": "algorithm/segmentation_workflow.mmd",
+  "title": "Nuclear segmentation workflow",
+  "caption": "Two-pass, scale-adaptive segmentation. Pass 1 estimates nuclear size; pass 2 smooths and splits at that size.",
+  "type": "algorithm diagram",
+  "source": "scripts/final_visuals_diagrams.py"
+ },
+ {
+  "file": "algorithm/feature_extraction_workflow.png",
+  "svg": "algorithm/feature_extraction_workflow.svg",
+  "mermaid": "algorithm/feature_extraction_workflow.mmd",
+  "title": "Feature extraction workflow",
+  "caption": "Formulas exactly as implemented. Density is reported only when the pixel size is known (H1 series).",
+  "type": "algorithm diagram",
+  "source": "scripts/final_visuals_diagrams.py"
+ },
+ {
+  "file": "algorithm/reference_and_grading_workflow.png",
+  "svg": "algorithm/reference_and_grading_workflow.svg",
+  "mermaid": "algorithm/reference_and_grading_workflow.mmd",
+  "title": "Reference statistics and provisional grading",
+  "caption": "Equations exactly as implemented in severity_rules.build_reference() and grade().",
+  "type": "algorithm diagram",
+  "source": "scripts/final_visuals_diagrams.py"
+ },
+ {
+  "file": "algorithm/severity_decision_flowchart.png",
+  "svg": "algorithm/severity_decision_flowchart.svg",
+  "mermaid": "algorithm/severity_decision_flowchart.mmd",
+  "title": "Severity decision and evidence-status flowchart",
+  "caption": "Decision path for one image. On the current dataset only CONTROL, MILD and INSUFFICIENT_EVIDENCE occur.",
+  "type": "algorithm diagram",
+  "source": "scripts/final_visuals_diagrams.py"
+ },
+ {
+  "file": "architecture/browser_workflow.png",
+  "svg": "architecture/browser_workflow.svg",
+  "mermaid": "architecture/browser_workflow.mmd",
+  "title": "Browser workflow",
+  "caption": "User-facing sequence for tab 8. The results panel was verified in a throwaway instance (see website report).",
+  "type": "architecture diagram (current)",
+  "source": "scripts/final_visuals_diagrams.py"
+ },
+ {
+  "file": "roadmap/development_roadmap.png",
+  "svg": "roadmap/development_roadmap.svg",
+  "mermaid": "roadmap/development_roadmap.mmd",
+  "title": "Development roadmap",
+  "caption": "Seven phases; only Phase 1 is implemented.",
+  "type": "conceptual future design",
+  "source": "scripts/final_visuals_diagrams.py"
+ }
+]

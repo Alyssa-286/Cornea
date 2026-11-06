@@ -68,7 +68,9 @@ def dapi_plane(path: Path) -> np.ndarray:
     return arr[..., 2] / 255.0
 
 
-def segment(plane: np.ndarray) -> Segmentation:
+def segment(plane: np.ndarray, debug: dict | None = None) -> Segmentation:
+    """Segment DAPI nuclei. If `debug` is a dict it receives the intermediate arrays (for documentation figures);
+    the result is identical with or without it."""
     from skimage.feature import peak_local_max
     from skimage.filters import threshold_otsu
     from skimage.measure import label as sk_label
@@ -125,6 +127,11 @@ def segment(plane: np.ndarray) -> Segmentation:
     markers = np.zeros_like(dist, dtype=np.int32)
     markers[tuple(peaks.T)] = np.arange(1, len(peaks) + 1)
     labels = watershed(-dist, markers, mask=mask).astype(np.int32)
+    if debug is not None:
+        debug.update(background_subtracted=flat, sqrt_flat=root, coarse_mask=coarse_mask, final_mask=mask,
+                     smoothed_distance=dist, peaks=peaks, typical_area_px=typical, diameter_px=diam,
+                     sigma=max(1.5, diam / 12), closing_radius=max(1, int(round(diam / 10))),
+                     min_peak_distance=max(int(diam * 0.6), 3))
     return Segmentation(labels, plane, fragments, [f"typical nuclear diameter {diam:.1f} px"])
 
 
