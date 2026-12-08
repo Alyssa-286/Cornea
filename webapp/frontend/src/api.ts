@@ -1,7 +1,7 @@
 import type {
   Alert, AlertDetail, Annotation, AuditEntry, Dashboard, Health, Item, ModelStatus, Notification, PredictionBatch,
   Readiness, Reading, Results, Sample, SevImage, Settings, SeverityGate, SystemInfo, Unit, User,
-  NucAnnotation, NucAugmentation, NucBatch, NucDuplicate, NucImage, NucModelStatus, NucOverview, NucReadiness, NucResults,
+  NucAnnotation, NucAugmentation, NucBatch, NucProvisionalBatch, NucAiBatch, NucAiModel, NucDuplicate, NucImage, NucModelStatus, NucOverview, NucPipeline, NucReadiness, NucResults,
 } from "./types";
 
 export class ApiError extends Error {
@@ -118,6 +118,14 @@ export const api = {
   nucAnnotate: (a: { image_id: string; severity_label: string; confidence?: string; specimen_id?: string; notes?: string }) => post<NucAnnotation>("/nucleus/annotations", a),
   nucDeleteAnnotation: (id: string) => del<{ ok: boolean }>(`/nucleus/annotations/${encodeURIComponent(id)}`),
   nucReadiness: () => get<NucReadiness>("/nucleus/readiness"),
+  nucPipeline: () => get<NucPipeline>("/nucleus/pipeline"),
+  nucReportUrl: "/api/nucleus/report.md",
+  nucSeverityProvisional: (files: File[], pixelSizeUm?: number) => { const f = new FormData(); files.forEach((x) => f.append("files", x, x.name)); return post<NucProvisionalBatch>(`/nucleus/severity/provisional${pixelSizeUm ? `?pixel_size_um=${pixelSizeUm}` : ""}`, f); },
+  nucSeverityAiModel: () => get<NucAiModel>("/nucleus/severity/ai/model"),
+  nucSeverityAiDemo: () => get<{ index: number; file: string; name: string; kind: string; expected: string }[]>("/nucleus/severity/ai/demo"),
+  nucSeverityAiDemoUrl: (i: number) => `/api/nucleus/severity/ai/demo/${i}`,
+  nucSeverityAi: (files: File[]) => { const f = new FormData(); files.forEach((x) => f.append("files", x, x.name)); return post<NucAiBatch>("/nucleus/severity/ai", f); },
+  nucSeverityPredict: (files: File[]) => { const f = new FormData(); files.forEach((x) => f.append("files", x, x.name)); return post<NucBatch>("/nucleus/severity/predict", f); },
   nucLabelsExportUrl: "/api/nucleus/labels/export.csv",
 
   settings: () => get<Settings>("/settings"),

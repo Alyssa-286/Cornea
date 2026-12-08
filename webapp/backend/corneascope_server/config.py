@@ -60,6 +60,7 @@ class AppConfig:
     export_zip_override: Path | None = None
     # Override used by tests to point the Nucleus module at a different (or missing) bundle.
     nucleus_bundle_override: Path | None = None
+    nucleus_ai_bundle_override: Path | None = None  # tests: point the four-class AI severity bundle elsewhere
 
     @property
     def database(self) -> Path:

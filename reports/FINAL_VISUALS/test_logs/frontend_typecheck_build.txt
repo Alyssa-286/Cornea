@@ -1,0 +1,19 @@
+
+> corneascope-frontend@0.1.0 typecheck
+> tsc -b
+
+
+> corneascope-frontend@0.1.0 build
+> tsc -b && vite build
+
+[36mvite v8.3.5 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 613 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.80 kB │ gzip:   0.43 kB
+dist/assets/index-C05WH0HJ.css   18.18 kB │ gzip:   4.56 kB
+dist/assets/index-CaeKbZuc.js   813.55 kB │ gzip: 234.07 kB
+
+[32m✓ built in 944ms[39m
+EXIT 0

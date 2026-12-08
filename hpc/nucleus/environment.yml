@@ -1,0 +1,14 @@
+# Optional conda alternative to the venv created by scripts/hpc/nucleus_setup_env.sh (use ONE of the two).
+#   conda env create -p ./.venv_hpc -f hpc/nucleus/environment.yml
+# Then, for GPU wheels matching the node's driver (check `nvidia-smi` on a compute node first), e.g. CUDA 12.4:
+#   ./.venv_hpc/bin/pip install --force-reinstall --no-deps --index-url https://download.pytorch.org/whl/cu124 torch==2.14.1 torchvision==0.29.1
+# The stage scripts expect the environment at ./.venv_hpc (override with CORNEA_VENV=/path/to/env).
+name: cornea-nucleus
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cpu
+      - -r ../../scripts/hpc/requirements-nucleus-hpc.txt

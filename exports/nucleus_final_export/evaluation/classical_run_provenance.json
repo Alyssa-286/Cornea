@@ -1,0 +1,106 @@
+{
+  "created_utc": "2026-11-06T03:33:29Z",
+  "command": [
+    "/home/gpuuser12/cornea-work/cornea_nucleus/.venv_hpc/bin/python",
+    "scripts/nucleus_benchmark.py",
+    "--task",
+    "condition",
+    "--full-grid",
+    "--jobs",
+    "8",
+    "--seeds",
+    "42",
+    "43",
+    "44",
+    "--folds",
+    "5",
+    "--output-root",
+    "/home/gpuuser12/cornea-work/cornea_nucleus/runs_hpc",
+    "--no-update-dataset-files"
+  ],
+  "host": "sit-gpu",
+  "platform": "Linux-6.8.0-139-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "git": {
+    "commit": "0f39affd2d9d01e3f0b706ce05149acc3df9f48e",
+    "dirty": null,
+    "source": "bundle GIT_COMMIT file"
+  },
+  "dataset": {
+    "image_manifest": "datasets/Nucleus/manifests/nucleus_image_manifest.csv",
+    "image_manifest_sha256": "fb1b0f63691220c65247cbf4b2dd3f23db01b00b7e5735e61d3c8de06f82f72d",
+    "labels": "datasets/Nucleus/annotations/nucleus_labels.csv",
+    "labels_sha256": "25d81cd1fa7cc2c974bb9b6c70df7731162f2ebdd11dea05beb895da8203ab4a"
+  },
+  "slurm": {
+    "SLURM_SUBMIT_DIR": "/home/gpuuser12/cornea-work/cornea_nucleus",
+    "SLURM_JOB_PARTITION": "gpu-nodes",
+    "SLURM_CPUS_PER_TASK": "8",
+    "SLURM_MEM_PER_NODE": "24576",
+    "SLURM_JOB_ID": "3897",
+    "SLURM_JOB_NAME": "nucleus-classical",
+    "SLURM_JOB_NODELIST": "sit-gpu"
+  },
+  "software": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "PIL": "13.0.0",
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "transformers": "4.57.1",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0"
+  },
+  "gpu": {
+    "cuda_visible_devices": "0",
+    "torch_cuda_build": "13.0",
+    "cuda_available": true,
+    "devices": [
+      {
+        "index": 0,
+        "name": "NVIDIA L40",
+        "memory_gb": 44.6
+      }
+    ],
+    "cudnn": 92400
+  },
+  "env": {
+    "CORNEA_DEVICE": "cuda",
+    "CORNEA_OFFLINE": "1",
+    "TORCH_HOME": "/home/gpuuser12/cornea-work/cornea_nucleus/hpc_cache/torch",
+    "HF_HUB_OFFLINE": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "config": {
+    "task": "condition",
+    "folds": 5,
+    "full_grid": true,
+    "jobs": 8,
+    "models": [
+      "logreg",
+      "linear_svm",
+      "rbf_svm",
+      "random_forest",
+      "extra_trees",
+      "hist_gb",
+      "xgboost"
+    ],
+    "feature_sets": [
+      "handcrafted",
+      "dinov2_small",
+      "resnet18",
+      "efficientnet_b0",
+      "mobilenet_v3_large"
+    ]
+  },
+  "task_notes": [
+    "exploratory experimental-condition pilot; NOT severity"
+  ],
+  "n_originals": 60
+}

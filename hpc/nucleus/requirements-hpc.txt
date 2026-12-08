@@ -1,0 +1,4 @@
+# Nucleus HPC environment = the pinned set in scripts/hpc/requirements-nucleus-hpc.txt (single source of truth, also used by
+# scripts/hpc/nucleus_setup_env.sh). Pins match the laptop .venv_app so exported pickles load in CorneaScope unchanged.
+#   pip install --extra-index-url <torch wheel index> -r hpc/nucleus/requirements-hpc.txt
+-r ../../scripts/hpc/requirements-nucleus-hpc.txt

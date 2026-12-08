@@ -1,0 +1,22 @@
+{
+ "data/synth_v1": {
+  "fd_real_vs_class": {
+   "Control": 89.9,
+   "Mild": 413.19,
+   "Moderate": 739.74,
+   "Severe": 1204.68
+  },
+  "discriminator_auc_real_vs_synthetic_control": 0.9228,
+  "fd_real_half_vs_half_floor": 259.34
+ },
+ "data/synth_v2": {
+  "fd_real_vs_class": {
+   "Control": 203.84,
+   "Mild": 379.5,
+   "Moderate": 759.84,
+   "Severe": 1411.65
+  },
+  "discriminator_auc_real_vs_synthetic_control": 0.9825,
+  "fd_real_half_vs_half_floor": 259.34
+ }
+}

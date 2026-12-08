@@ -1,0 +1,146 @@
+[
+ {
+  "file": "charts/dataset_by_magnification.png",
+  "svg": "charts/dataset_by_magnification.svg",
+  "title": "Unique images by magnification",
+  "caption": "81 unique originals after removing 8 byte-identical copies; 63X dominates, all untreated Controls are 40X.",
+  "type": "actual data",
+  "source": "datasets/Nucleus/manifests/nucleus_image_manifest.csv"
+ },
+ {
+  "file": "charts/dataset_by_condition.png",
+  "svg": "charts/dataset_by_condition.svg",
+  "title": "Unique images by experimental condition",
+  "caption": "Experimental condition from the documented folders. It is NOT a severity grade; H1's condition is undocumented.",
+  "type": "actual data",
+  "source": "datasets/Nucleus/manifests/nucleus_image_manifest.csv"
+ },
+ {
+  "file": "charts/dataset_eligibility.png",
+  "svg": "charts/dataset_eligibility.svg",
+  "title": "Image quality and evidence eligibility",
+  "caption": "All 81 images are 1024x1024 JPEG except 4 non-standard exports (PNG crops, a 2082x1410 export, a TIFF), which are INSUFFICIENT_EVIDENCE.",
+  "type": "actual data",
+  "source": "reports/NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv"
+ },
+ {
+  "file": "charts/grade_distribution.png",
+  "svg": "charts/grade_distribution.svg",
+  "title": "Provisional grade distribution",
+  "caption": "72 CONTROL, 5 MILD (all confidence 0.42), 0 MODERATE, 0 SEVERE, 4 INSUFFICIENT_EVIDENCE. Not model performance.",
+  "type": "actual data",
+  "source": "reports/NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv"
+ },
+ {
+  "file": "charts/grade_by_condition.png",
+  "svg": "charts/grade_by_condition.svg",
+  "title": "Provisional grade by condition",
+  "caption": "Rule-derived grades split by condition. No image receives MODERATE or SEVERE.",
+  "type": "actual data",
+  "source": "reports/NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv"
+ },
+ {
+  "file": "charts/grade_by_magnification.png",
+  "svg": "charts/grade_by_magnification.svg",
+  "title": "Provisional grade by magnification",
+  "caption": "Rule-derived grades split by magnification. No image receives MODERATE or SEVERE.",
+  "type": "actual data",
+  "source": "reports/NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv"
+ },
+ {
+  "file": "charts/confidence_distribution.png",
+  "svg": "charts/confidence_distribution.svg",
+  "title": "Confidence distribution",
+  "caption": "Confidence = 0.35 + 0.15 x distance to the nearest grade boundary, capped (0.45 if < 30 nuclei, 0.30 if insufficient).",
+  "type": "actual data",
+  "source": "reports/NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv"
+ },
+ {
+  "file": "charts/feature_distributions.png",
+  "svg": "charts/feature_distributions.svg",
+  "title": "Feature distributions vs reference",
+  "caption": "Each dot is one gradable image. Bands show the reference median \u00b1 2 robust SD; dashed/dotted lines are the 1- and 2-point thresholds.",
+  "type": "actual data",
+  "source": "reports/NUCLEUS_SEVERITY_VISUAL_REVIEW/features.json"
+ },
+ {
+  "file": "charts/reference_vs_sample_zscores.png",
+  "svg": "charts/reference_vs_sample_zscores.svg",
+  "title": "Reference vs sample: robust z per indicator",
+  "caption": "Heatmap of robust z for all 77 gradable images; only cells with z > 2 contribute points.",
+  "type": "actual data",
+  "source": "reports/NUCLEUS_SEVERITY_VISUAL_REVIEW/features.json"
+ },
+ {
+  "file": "charts/h1_calibrated_density.png",
+  "svg": "charts/h1_calibrated_density.svg",
+  "title": "Calibrated nuclear density (H1 only)",
+  "caption": "Only the H1 series has physical pixel size (CZI metadata). Small fields overestimate density.",
+  "type": "actual data",
+  "source": "reports/NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv"
+ },
+ {
+  "file": "charts/appendix_condition_pilot_comparison.png",
+  "svg": "charts/appendix_condition_pilot_comparison.svg",
+  "title": "Condition-pilot model comparison (appendix)",
+  "caption": "Best configuration per candidate plus all fine-tuned CNNs and baselines. These are experimental-condition results and say nothing about severity.",
+  "type": "actual data (condition pilot)",
+  "source": "exports\\nucleus_final_export\\evaluation\\model_comparison_all.csv"
+ },
+ {
+  "file": "segmentation/steps_Nuc_c_40x_1.png",
+  "svg": "",
+  "title": "Segmentation steps: Nuc_c_40x_1.jpg",
+  "caption": "Real image Nucleus/Control/40x/Nuc_c_40x_1.jpg processed by severity_rules.segment(); every panel is an actual intermediate array.",
+  "type": "actual data",
+  "source": "src/cornea_ml/nucleus/severity_rules.py"
+ },
+ {
+  "file": "segmentation/steps_Nuc_MET7_63X_11.png",
+  "svg": "",
+  "title": "Segmentation steps: Nuc_MET7_63X_11.jpg",
+  "caption": "Real image Nucleus/MET/5 mM met 7 days/63x/Nuc_MET7_63X_11.jpg processed by severity_rules.segment(); every panel is an actual intermediate array.",
+  "type": "actual data",
+  "source": "src/cornea_ml/nucleus/severity_rules.py"
+ },
+ {
+  "file": "segmentation/steps_Nuc_H1_63X_1.png",
+  "svg": "",
+  "title": "Segmentation steps: Nuc_H1_63X_1.jpg",
+  "caption": "Real image Nucleus/deekshaakka/Nuc_H1_63X_1.jpg processed by severity_rules.segment(); every panel is an actual intermediate array.",
+  "type": "actual data",
+  "source": "src/cornea_ml/nucleus/severity_rules.py"
+ },
+ {
+  "file": "segmentation/segmentation_quality_examples.png",
+  "svg": "",
+  "title": "Segmentation successes and failure modes",
+  "caption": "Real images: over-splitting of coarse-chromatin nuclei, merged nuclei in dense blurry fields, low-magnification edge gaps, missed dim nuclei, and two successful fields.",
+  "type": "actual data",
+  "source": "src/cornea_ml/nucleus/severity_rules.py"
+ },
+ {
+  "file": "grading/example_control_Nuc_c_40x_1.png",
+  "svg": "",
+  "title": "Actual CONTROL example: Nuc_c_40x_1.jpg",
+  "caption": "Real image graded by the provisional rule; values from NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv and features.json.",
+  "type": "actual data",
+  "source": "reports/NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv"
+ },
+ {
+  "file": "grading/example_mild_Nuc_MET7_63X_11.png",
+  "svg": "",
+  "title": "Actual MILD example: Nuc_MET7_63X_11.jpg",
+  "caption": "Real image graded by the provisional rule; values from NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv and features.json.",
+  "type": "actual data",
+  "source": "reports/NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv"
+ },
+ {
+  "file": "grading/example_insufficient_evidence_Nuc_H7_MET7_63X_1.png",
+  "svg": "",
+  "title": "Actual INSUFFICIENT_EVIDENCE example: Nuc_H7_MET7_63X_1.png",
+  "caption": "Real image graded by the provisional rule; values from NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv and features.json.",
+  "type": "actual data",
+  "source": "reports/NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv"
+ }
+]

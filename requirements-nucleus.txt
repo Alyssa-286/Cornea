@@ -3,3 +3,8 @@
 # torchvision must match the pinned torch==2.14.1 (CPU build). Used for the frozen ResNet18 / EfficientNet-B0 / MobileNetV3 baselines.
 torchvision==0.29.1
 xgboost==3.4.1
+
+# Workstation tools: expert annotation workbook export/import (scripts/nucleus_annotation_pack.py, scripts/nucleus_import_annotations.py)
+openpyxl==3.1.5
+# Provisional severity grading: nucleus segmentation (src/cornea_ml/nucleus/severity_rules.py)
+scikit-image==0.26.0

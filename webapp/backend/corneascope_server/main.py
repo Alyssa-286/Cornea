@@ -587,8 +587,64 @@ def create_app(config: AppConfig | None = None) -> FastAPI:
         return await asyncio.to_thread(_nuc, nuc.predict_dataset, svc.db, ids, user["username"])
 
     @app.post("/api/nucleus/severity/predict")
-    def nucleus_severity_predict(user: dict = Depends(operator)):
-        raise HTTPException(409, "Four-class Nucleus severity prediction is unavailable: no expert-verified severity labels exist.")
+    async def nucleus_severity_predict(files: list[UploadFile] | None = File(None), user: dict = Depends(operator)):
+        # Served ONLY by a bundle whose manifest declares task_id == "severity" with the ordered four classes.
+        if not nuc.status()["severity_available"]:
+            raise HTTPException(409, "Four-class Nucleus severity prediction is unavailable: no expert-verified severity labels exist "
+                                     "and no validated severity model has been exported.")
+        if not files:
+            raise HTTPException(422, "Upload at least one image")
+        limit = config.max_upload_mb * 1024 * 1024
+        payload = [((f.filename or "upload"), await f.read(limit + 1)) for f in files[: config.max_batch_images + 1]]
+        return await asyncio.to_thread(_nuc, nuc.predict_uploads, svc.db, payload, user["username"])
+
+    @app.post("/api/nucleus/severity/provisional")
+    async def nucleus_severity_provisional(files: list[UploadFile] | None = File(None), pixel_size_um: float | None = None,
+                                           user: dict = Depends(operator)):
+        # Research-derived PROVISIONAL four-class grading from measured nuclear features; always CONTROL/MILD/MODERATE/
+        # SEVERE or INSUFFICIENT_EVIDENCE, never condition labels. Validated severity stays on /api/nucleus/severity/predict.
+        if not files:
+            raise HTTPException(422, "Upload at least one image")
+        if pixel_size_um is not None and not (0.01 <= pixel_size_um <= 10):
+            raise HTTPException(422, "pixel_size_um must be between 0.01 and 10")
+        limit = config.max_upload_mb * 1024 * 1024
+        payload = [((f.filename or "upload"), await f.read(limit + 1)) for f in files[: config.max_batch_images + 1]]
+        return await asyncio.to_thread(_nuc, nuc.provisional_severity, svc.db, payload, user["username"], pixel_size_um)
+
+    @app.get("/api/nucleus/severity/ai/model")
+    def nucleus_severity_ai_model(user: dict = Depends(viewer)):
+        return nuc.ai_status()
+
+    @app.get("/api/nucleus/severity/ai/demo")
+    def nucleus_severity_ai_demo(user: dict = Depends(viewer)):
+        return nuc.ai_demo()
+
+    @app.get("/api/nucleus/severity/ai/demo/{index}")
+    def nucleus_severity_ai_demo_file(index: int, user: dict = Depends(viewer)):
+        try:
+            return FileResponse(nuc.ai_demo_file(index), media_type="image/jpeg")
+        except NucleusError as exc:
+            raise HTTPException(404, str(exc)) from None
+
+    @app.post("/api/nucleus/severity/ai")
+    async def nucleus_severity_ai(files: list[UploadFile] | None = File(None), user: dict = Depends(operator)):
+        # Four-class AI severity model trained on the synthetic damage benchmark (exports/nucleus_severity_ai).
+        if not nuc.ai_status()["available"]:
+            raise HTTPException(409, "AI severity model is not installed (exports/nucleus_severity_ai)")
+        if not files:
+            raise HTTPException(422, "Upload at least one image")
+        limit = config.max_upload_mb * 1024 * 1024
+        payload = [((f.filename or "upload"), await f.read(limit + 1)) for f in files[: config.max_batch_images + 1]]
+        return await asyncio.to_thread(_nuc, nuc.ai_severity, svc.db, payload, user["username"])
+
+    @app.get("/api/nucleus/pipeline")
+    def nucleus_pipeline(user: dict = Depends(viewer)):
+        return nuc.pipeline_status(svc.db)
+
+    @app.get("/api/nucleus/report.md")
+    def nucleus_report_md(user: dict = Depends(viewer)):
+        return Response(nuc.analysis_report(svc.db), media_type="text/markdown",
+                        headers={"Content-Disposition": 'attachment; filename="nucleus_analysis_report.md"'})
 
     @app.get("/api/nucleus/history")
     def nucleus_history(limit: int = Query(100, gt=0, le=1000), user: dict = Depends(viewer)):

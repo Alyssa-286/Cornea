@@ -1,37 +1,26 @@
-# Nucleus model bundle - nucleus-condition-pilot-1.0.0
+# Nucleus model bundle - nucleus-condition-pilot-2.0.0-hpc
 
 > Exploratory experimental-condition pilot (Control / Hypo / Hypo+Met / Met, 7-day series). It predicts resemblance to an experimental condition group. It is NOT a damage-severity grade, not validated across independent corneas, and not a clinical assessment.
 
-**What it predicts:** the experimental condition group (`Control / Hypo / Hypo+Met / Met`) that a Nucleus (DAPI) image most resembles.
-**What it does not predict:** Control / Mild / Moderate / Severe damage severity. No expert severity labels exist yet.
-
-## Use
+Task: experimental-condition pilot (Control / Hypo / Hypo+Met / Met) - NOT severity. Selected: **dinov2_small+handcrafted/logreg** (classical). highest mean outer-fold macro-F1 (0.683); 2 candidate(s) within 0.01 resolved by pre-declared complexity (simpler preferred).
 
 ```bash
 pip install -r requirements.txt
 python predict.py --input sample_inputs --output predictions.csv
 ```
 
-`predict.py` adds `code/` to the import path and loads `model/selected_pipeline.pkl` after checking its SHA-256
-(and the encoder weights' SHA-256) against `model_manifest.json`. It refuses any manifest that is not a Nucleus bundle.
-
-## Model
-
-- Features: `dinov2_small+handcrafted` (CLS + mean patch token (768-d))
-- Estimator: `logreg` with `{"C": 0.1}`, fitted on 60 originals + 8 augmented views each
-- Selection: highest mean outer-fold macro-F1 (0.683); 2 candidate(s) within 0.01 resolved by pre-declared complexity order (simpler model/feature set preferred)
-
-## Validation (3 x 5-fold stratified group CV, augmentation only inside training folds)
-
-| | value |
+| cross-validation (3 x 5 stratified group folds) | value |
 |---|---|
 | mean outer-fold macro-F1 | 0.676 +- 0.216 |
 | mean outer-fold balanced accuracy | 0.703 |
-| pooled OOF macro-F1 (mean of 3 repeats) | 0.686 |
-| majority baseline macro-F1 | 0.159 |
-| magnification-only baseline macro-F1 | 0.221 |
-| independent test set | none (no specimen IDs; each condition imaged in its own session) |
+| QWK (pooled, repeat 1) | - |
+| ordinal MAE (pooled, repeat 1) | - |
 
-See `evaluation/` for every candidate, fold scores, OOF predictions and the confusion matrix, and `MODEL_CARD.md`
-for limitations. `sample_inputs/expected_predictions.csv` holds reference outputs: the training images are a
-functional check only; the H1 images are a technical inference test with no ground truth.
+| class | precision | recall | F1 | n |
+|---|---|---|---|---|
+| Control | 0.769 | 0.909 | 0.833 | 11 |
+| Hypo | 0.250 | 0.143 | 0.182 | 7 |
+| Hypo+Met | 0.583 | 0.500 | 0.538 | 14 |
+| Met | 0.806 | 0.893 | 0.847 | 28 |
+
+Training data: 60 originals, {'Control': 11, 'Hypo': 7, 'Hypo+Met': 14, 'Met': 28}; groups per class {'Control': 10, 'Hypo': 6, 'Hypo+Met': 13, 'Met': 27}. Grouping: exploratory experimental-condition pilot; NOT severity. Evaluation files: `evaluation/`. Checksums: `SHA256SUMS.txt`.

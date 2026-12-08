@@ -9,9 +9,11 @@ datasets/Nucleus/
   Hypo/ Hypo+Met/ MET/    7-day series (originals)
   annotations/            nucleus_labels.csv (expert severity template), annotation_instructions.md
   manifests/              nucleus_image_manifest.csv, nucleus_duplicate_audit.csv, nucleus_augmentation_manifest.csv,
-                          nucleus_split_manifest.csv, nucleus_control_materialisation.csv
+                          nucleus_split_manifest.csv, nucleus_control_materialisation.csv,
+                          nucleus_group_manifest.csv (one row per leakage group), nucleus_label_manifest.csv (label status),
+                          nucleus_fold_augmentation_index.csv (saved views per CV training fold)
   splits/                 train.csv, validation.csv, test.csv (empty by design - see splits/README.md)
-  augmented/              condition_pilot_train/, unlabeled_preview/ (final_train/ appears once severity labels exist)
+  augmented/              condition_pilot_train/, unlabeled_preview/, final_train/<class>/ (empty until severity labels exist)
   reports/                audit, augmentation, model comparison, model card, metrics, contact sheets
 ```
 
@@ -20,6 +22,7 @@ Reproduce (project root, `.venv_app`):
 ```
 python scripts/nucleus_audit.py
 python scripts/nucleus_augment.py
+python scripts/nucleus_manifests.py
 python scripts/nucleus_benchmark.py --task condition
 python scripts/nucleus_benchmark.py --task severity      # writes the blocker until labels exist
 python scripts/nucleus_export.py

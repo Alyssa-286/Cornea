@@ -1,38 +1,29 @@
 {
   "module": "nucleus",
   "marker": "Nucleus",
-  "model_version": "nucleus-condition-pilot-1.0.0",
-  "task": "experimental-condition pilot (Control / Hypo / Hypo+Met / Met, 7-day series) - NOT severity",
+  "model_version": "nucleus-condition-pilot-2.0.0-hpc",
+  "task_id": "condition",
+  "task": "experimental-condition pilot (Control / Hypo / Hypo+Met / Met) - NOT severity",
+  "notice": "Exploratory experimental-condition pilot (Control / Hypo / Hypo+Met / Met, 7-day series). It predicts resemblance to an experimental condition group. It is NOT a damage-severity grade, not validated across independent corneas, and not a clinical assessment.",
   "not_for": [
-    "Control/Mild/Moderate/Severe damage-severity grading",
     "clinical, transplantation or storage decisions",
     "PAMR / ZO-1 or other marker images"
   ],
-  "notice": "Exploratory experimental-condition pilot (Control / Hypo / Hypo+Met / Met, 7-day series). It predicts resemblance to an experimental condition group. It is NOT a damage-severity grade, not validated across independent corneas, and not a clinical assessment.",
   "classes": [
     "Control",
     "Hypo",
     "Hypo+Met",
     "Met"
   ],
+  "ordinal": false,
+  "model_kind": "sklearn_pipeline",
   "feature_set": "dinov2_small+handcrafted",
   "estimator": "logreg",
   "params": {
     "C": 0.1
   },
-  "augmentation_policy": "standard8",
-  "augmentation_views": [
-    "rotate 90 deg",
-    "rotate 180 deg",
-    "rotate 270 deg",
-    "horizontal flip",
-    "vertical flip",
-    "horizontal flip, rotate 90 deg",
-    "rotate +10 deg (reflect), brightness +-8%, contrast +-8%",
-    "translate <= 3%, zoom x1.08, gaussian noise sigma 0.008"
-  ],
   "model_file": "model/selected_pipeline.pkl",
-  "model_sha256": "3dae47baffea0a48776703c8e23b06c227d51adc0497cb275737a1e3757fb0da",
+  "model_sha256": "69d4c8fe1ad3e32ccb83beb9c70eb8eabfafadd0dfa05f121bf1ef5ddb588697",
   "encoder": {
     "name": "dinov2_small",
     "weights_file": "checkpoint/dinov2-small-ed25f3a31f01632728cabb09d1542f84ab7b0056/model.safetensors",
@@ -207,28 +198,55 @@
     "Hypo+Met": 14,
     "Met": 28
   },
+  "groups_per_class": {
+    "Control": 10,
+    "Hypo": 6,
+    "Hypo+Met": 13,
+    "Met": 27
+  },
+  "validation_grouping": [
+    "exploratory experimental-condition pilot; NOT severity"
+  ],
+  "selection_rule": "highest mean outer-fold macro-F1 (0.683); 2 candidate(s) within 0.01 resolved by pre-declared complexity (simpler preferred)",
+  "augmentation": [
+    "rotate 90 deg",
+    "rotate 180 deg",
+    "rotate 270 deg",
+    "horizontal flip",
+    "vertical flip",
+    "horizontal flip, rotate 90 deg",
+    "rotate +10 deg (reflect), brightness +-8%, contrast +-8%",
+    "translate <= 3%, zoom x1.08, gaussian noise sigma 0.008"
+  ],
   "random_seeds": {
     "cv_repeats": [
       42,
       43,
       44
     ],
-    "augmentation": 42,
-    "estimators": 42
+    "augmentation": 42
   },
   "dataset_manifest": {
-    "path": "datasets/Nucleus/manifests/nucleus_image_manifest.csv",
-    "sha256": "5ccb3ec212fc3018b21e2a040f876131ad41163431ef5125ba900a34d204247e"
+    "image_manifest": "datasets/Nucleus/manifests/nucleus_image_manifest.csv",
+    "image_manifest_sha256": "fb1b0f63691220c65247cbf4b2dd3f23db01b00b7e5735e61d3c8de06f82f72d",
+    "labels": "datasets/Nucleus/annotations/nucleus_labels.csv",
+    "labels_sha256": "25d81cd1fa7cc2c974bb9b6c70df7731162f2ebdd11dea05beb895da8203ab4a"
   },
-  "source_run": "runs/nucleus_condition_20261105T110625Z",
-  "created_utc": "2026-11-05T11:22:24+00:00",
+  "git": {
+    "commit": "c2c2b197e63b22c43b6607da963ef4e57d69807b",
+    "dirty": null,
+    "source": "bundle GIT_COMMIT file"
+  },
+  "created_utc": "2026-11-06T03:45:33+00:00",
   "versions_at_export": {
-    "python": "3.12.13",
     "numpy": "2.5.4",
-    "scikit-learn": "1.9.1",
     "scipy": "1.18.1",
-    "torch": "2.14.1+cpu",
+    "sklearn": "1.9.1",
+    "PIL": "13.0.0",
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
     "transformers": "4.57.1",
-    "Pillow": "13.0.0"
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0"
   }
 }

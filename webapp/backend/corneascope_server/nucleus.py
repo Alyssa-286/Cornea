@@ -4,8 +4,10 @@ Isolation rules
   * Loads ONLY the exported Nucleus bundle (exports/nucleus_final_export). Its code is imported as the
     separate package ``cornea_nucleus`` so it can never shadow the PAMR bundle's ``cornea_ml``.
   * Never calls, or falls back to, the PAMR h7/hm7/m7 model.
-  * The bundle predicts experimental condition (Control / Hypo / Hypo+Met / Met). Four-class severity
-    stays gated (HTTP 409) until a validated severity bundle exists.
+  * The bundle declares its task in model_manifest.json. A condition-pilot bundle predicts experimental
+    condition (Control / Hypo / Hypo+Met / Met) and four-class severity stays gated (HTTP 409). Severity is
+    served only by a bundle whose manifest says task_id == "severity" with the ordered classes
+    Control < Mild < Moderate < Severe (produced by the HPC pipeline from expert labels).
   * Never writes to datasets/; annotation exports go to webapp/data/exports/.
 """
 
@@ -253,6 +255,28 @@ class NucleusService:
         "augmentation_before_after_h1_preview.jpg": ("sheets", "augmentation_before_after_h1_preview.jpg"),
         "augmentation_catalogue.jpg": ("sheets", "augmentation_catalogue.jpg"),
         "nucleus_severity_training_blocker.json": ("nreports", "nucleus_severity_training_blocker.json"),
+        "nucleus_group_manifest.csv": ("manifests", "nucleus_group_manifest.csv"),
+        "nucleus_label_manifest.csv": ("manifests", "nucleus_label_manifest.csv"),
+        "nucleus_fold_augmentation_index.csv": ("manifests", "nucleus_fold_augmentation_index.csv"),
+        "NUCLEUS_ADARSH_HANDOFF_AUDIT.md": ("reports_root", "NUCLEUS_ADARSH_HANDOFF_AUDIT.md"),
+        "NUCLEUS_HPC_EXECUTION_GUIDE.md": ("hpc", "NUCLEUS_HPC_EXECUTION_GUIDE.md"),
+        "NUCLEUS_HPC_TOMORROW_RUNBOOK.md": ("hpc", "NUCLEUS_HPC_TOMORROW_RUNBOOK.md"),
+        # expert annotation pack (reference standard) and acquisition metadata
+        "nucleus_expert_annotation_sheet.xlsx": ("annotations", "nucleus_expert_annotation_sheet.xlsx"),
+        "nucleus_annotation_template.csv": ("annotations", "nucleus_annotation_template.csv"),
+        "nucleus_annotation_guidelines.md": ("annotations", "nucleus_annotation_guidelines.md"),
+        "nucleus_czi_metadata.csv": ("manifests", "nucleus_czi_metadata.csv"),
+        # research documents
+        "NUCLEUS_TAKEOVER_STATUS.md": ("reports_root", "NUCLEUS_TAKEOVER_STATUS.md"),
+        "NUCLEUS_DATASET_AUDIT.md": ("reports_root", "NUCLEUS_DATASET_AUDIT.md"),
+        "NUCLEUS_ALGORITHM_SELECTION_RATIONALE.md": ("reports_root", "NUCLEUS_ALGORITHM_SELECTION_RATIONALE.md"),
+        "NUCLEUS_EXPERIMENT_PROTOCOL.md": ("reports_root", "NUCLEUS_EXPERIMENT_PROTOCOL.md"),
+        "NUCLEUS_MODEL_SELECTION_DEFENSE.md": ("reports_root", "NUCLEUS_MODEL_SELECTION_DEFENSE.md"),
+        "NUCLEUS_LITERATURE_REVIEW.md": ("reports_root", "NUCLEUS_LITERATURE_REVIEW.md"),
+        "nucleus_literature_references.csv": ("reports_root", "nucleus_literature_references.csv"),
+        "NUCLEUS_HPC_READINESS_REPORT.md": ("reports_root", "NUCLEUS_HPC_READINESS_REPORT.md"),
+        "NUCLEUS_MINI_PROJECT_REVIEW.md": ("reports_root", "NUCLEUS_MINI_PROJECT_REVIEW.md"),
+        "NUCLEUS_MINI_PROJECT_REVIEW.pptx": ("reports_root", "NUCLEUS_MINI_PROJECT_REVIEW.pptx"),
     }
 
     def _report_path(self, name: str) -> Path:
@@ -261,7 +285,8 @@ class NucleusService:
         kind, fname = self.REPORT_FILES[name]
         base = {"report": self.config.project_root / "reports", "nreports": self.nroot / "reports", "manifests": self.nroot / "manifests",
                 "annotations": self.nroot / "annotations", "eval": self.bundle_dir / "evaluation",
-                "sheets": self.nroot / "reports" / "contact_sheets"}[kind]
+                "sheets": self.nroot / "reports" / "contact_sheets", "reports_root": self.config.project_root / "reports",
+                "hpc": self.config.project_root / "hpc" / "nucleus"}[kind]
         path = base / fname
         if not path.is_file():
             raise FileNotFoundError(name)
@@ -291,8 +316,18 @@ class NucleusService:
                 code = str(self.bundle_dir / "code")
                 if not (self.bundle_dir / "model_manifest.json").is_file():
                     raise NucleusUnavailable("Nucleus model bundle not found at exports/nucleus_final_export")
-                if code not in sys.path:
-                    sys.path.insert(0, code)
+                # A different bundle's 'cornea_nucleus' may already be imported (bundle swapped after an HPC export):
+                # drop it so this bundle runs its own shipped code, never another bundle's.
+                loaded = sys.modules.get("cornea_nucleus")
+                if loaded is not None and not str(Path(getattr(loaded, "__file__", "") or "").resolve()).startswith(str(Path(code).resolve())):
+                    for name in [m for m in sys.modules if m == "cornea_nucleus" or m.startswith("cornea_nucleus.")]:
+                        del sys.modules[name]
+                for p in list(sys.path):
+                    if p != code and (Path(p) / "cornea_nucleus").is_dir():
+                        sys.path.remove(p)
+                if code in sys.path:
+                    sys.path.remove(code)
+                sys.path.insert(0, code)
                 from cornea_nucleus.nucleus.predictor import NucleusPredictor  # bundle-local package, never PAMR's cornea_ml
                 self._predictor = NucleusPredictor(self.bundle_dir)
             except Exception as exc:
@@ -322,9 +357,25 @@ class NucleusService:
                 "class_counts": manifest.get("class_counts"), "created_utc": manifest.get("created_utc"),
                 "cv_macro_f1_mean": cv.get("outer_macro_f1_mean"), "cv_macro_f1_sd": cv.get("outer_macro_f1_sd"),
                 "cv_balanced_accuracy": cv.get("outer_balanced_accuracy_mean"),
-                "severity_available": False,
-                "severity_notice": "Four-class severity prediction is unavailable: no expert-verified Nucleus severity labels exist.",
+                "task_id": manifest.get("task_id") or ("condition" if manifest else None),
+                "model_kind": manifest.get("model_kind", "sklearn_pipeline") if manifest else None,
+                "severity_available": self.severity_bundle(manifest) and self.state != "error",
+                "severity_notice": ("Four-class severity model loaded from an expert-labelled, cross-validated bundle."
+                                    if self.severity_bundle(manifest) else
+                                    "Four-class severity prediction is unavailable: no expert-verified Nucleus severity labels exist."),
                 "probability_note": "Model probability estimates (not calibrated). Confidence is not clinical certainty."}
+
+    @staticmethod
+    def severity_bundle(manifest: dict[str, Any] | None) -> bool:
+        return bool(manifest) and manifest.get("task_id") == "severity" and tuple(manifest.get("classes") or ()) == SEVERITY_CLASSES
+
+    def verified_severity_labels(self) -> dict[str, str]:
+        out = {}
+        for r in _read_csv(self.nroot / "annotations" / "nucleus_labels.csv"):
+            lab = (r.get("severity_label") or "").strip()
+            if lab in SEVERITY_CLASSES and (r.get("annotator") or "").strip() and (r.get("annotation_date") or "").strip():
+                out[r["image_id"]] = lab
+        return out
 
     def _store(self, db: Database, results: list[dict[str, Any]], hashes: list[str], actor: str) -> dict[str, Any]:
         batch, stamp = "nuc-" + secrets.token_hex(5), utcnow()
@@ -362,6 +413,199 @@ class NucleusService:
             results = predictor.predict_images(blobs, names)
         return self._store(db, results, hashes, actor)
 
+    # ------------------------------------------------------------------ provisional (research-derived) severity
+    def _severity_rules(self):
+        """Load the rule-based grader by file path as an isolated module (no cornea_ml package import, so it can never
+        shadow a bundle's code). Returns (module, reference) or raises NucleusError."""
+        if getattr(self, "_sr", None) is None:
+            import importlib.util
+
+            path = self.config.project_root / "src" / "cornea_ml" / "nucleus" / "severity_rules.py"
+            ref_path = self.config.project_root / "reports" / "NUCLEUS_SEVERITY_VISUAL_REVIEW" / "features.json"
+            if not path.is_file() or not ref_path.is_file():
+                raise NucleusError("Provisional severity grading is not set up: run scripts/nucleus_provisional_grading.py")
+            spec = importlib.util.spec_from_file_location("corneascope_nucleus_severity_rules", path)
+            mod = importlib.util.module_from_spec(spec)
+            sys.modules[spec.name] = mod  # dataclasses resolve annotations through sys.modules
+            spec.loader.exec_module(mod)
+            ref_doc = json.loads(ref_path.read_text(encoding="utf-8"))
+            if ref_doc.get("rubric_version") != mod.RUBRIC_VERSION:
+                raise NucleusError("Provisional grading reference is out of date: re-run scripts/nucleus_provisional_grading.py")
+            ref = mod.Reference({k: tuple(v) for k, v in ref_doc["reference_stats"].items()}, int(ref_doc["reference_n"]))
+            self._sr = (mod, ref)
+        return self._sr
+
+    def provisional_severity(self, db: Database, files: list[tuple[str, bytes]], actor: str,
+                             pixel_size_um: float | None = None) -> dict[str, Any]:
+        """Four-class PROVISIONAL severity from measured DAPI nuclear features (docs/NUCLEUS_SEVERITY_GRADING_PROTOCOL.md).
+        Output classes are always CONTROL / MILD / MODERATE / SEVERE (or INSUFFICIENT_EVIDENCE) - never condition labels."""
+        import base64
+        import tempfile
+
+        if not files:
+            raise NucleusError("No images supplied")
+        if len(files) > self.config.max_batch_images:
+            raise NucleusError(f"At most {self.config.max_batch_images} images per batch")
+        mod, ref = self._severity_rules()
+        results = []
+        for name, data in files:
+            fname = Path(name).name
+            if len(data) > self.config.max_upload_mb * 1024 * 1024:
+                raise NucleusError(f"{fname}: file exceeds {self.config.max_upload_mb} MB")
+            if Path(name).suffix.lower() not in SUPPORTED:
+                raise NucleusError(f"{fname}: unsupported file type")
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
+                p = Path(td) / ("upload" + Path(name).suffix.lower())
+                p.write_bytes(data)
+                try:
+                    m = mod.assess(p, pixel_size_um, standard_export=True)
+                except Exception:
+                    raise NucleusError(f"{fname}: not a readable image") from None
+            seg = m.pop("_seg", None)
+            g = mod.grade(m, ref) if "spacing_index" in m else None
+            insufficient = bool(m["insufficient_reasons"]) or g is None
+            feats = {k: (round(float(v), 4) if isinstance(v, (int, float, np.floating)) else v)
+                     for k, v in m.items() if not k.startswith("_") and k != "insufficient_reasons"}
+            overlay_b64 = ""
+            if seg is not None:
+                buf = io.BytesIO()
+                mod.overlay(seg, 384).save(buf, format="JPEG", quality=80)
+                overlay_b64 = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+            rationale = []
+            if insufficient:
+                rationale.append("Insufficient evidence: " + ("; ".join(m["insufficient_reasons"]) or "measurement failed"))
+            if g:
+                rationale.append(f"{g['damage_points']} damage points against the untreated-control reference (n={ref.n}); "
+                                 + ("abnormal: " + "; ".join(g["reasons"]) if g["reasons"] else "no indicator outside the reference range"))
+            results.append({
+                "task": "corneal_endothelial_severity",
+                "filename": fname,
+                "sha256": hashlib.sha256(data).hexdigest(),
+                "prediction": mod.INSUFFICIENT if insufficient else g["provisional_grade"],
+                "candidate_grade": g["provisional_grade"] if g else None,
+                "class_probabilities": g["class_probabilities"] if g else None,
+                "probability_note": "Rule-derived grade likelihoods (smoothed point cut-offs), NOT calibrated probabilities.",
+                "confidence": 0.0 if g is None else (min(g["confidence"], 0.3) if insufficient else g["confidence"]),
+                "measured_features": feats,
+                "robust_z": g["robust_z"] if g else {},
+                "grading_rationale": " ".join(rationale),
+                "evidence_status": "INSUFFICIENT_EVIDENCE" if insufficient else "PROVISIONAL",
+                "rubric_version": mod.RUBRIC_VERSION,
+                "overlay": overlay_b64,
+            })
+        db.audit(actor, "nucleus.severity_provisional", "nucleus", f"{len(results)} images",
+                 {"grades": dict(Counter(r["prediction"] for r in results))})
+        return {"task": "corneal_endothelial_severity", "evidence_status": "PROVISIONAL",
+                "validated": False,
+                "notice": ("Research-derived PROVISIONAL grading from DAPI nuclear measurements. Not expert-validated, not a "
+                           "clinical diagnosis. Cell boundaries, hexagonality and junction integrity are not measurable from a "
+                           "nuclear stain. Expert-validated severity prediction remains unavailable until expert grades exist."),
+                "classes": list(mod.GRADES), "rubric_version": mod.RUBRIC_VERSION, "reference_n": ref.n,
+                "images": len(results), "predictions": results}
+
+    # ------------------------------------------------------------------ four-class AI severity (synthetic benchmark)
+    @property
+    def ai_bundle_dir(self) -> Path:
+        return getattr(self.config, "nucleus_ai_bundle_override", None) or \
+            (self.config.project_root / "exports" / "nucleus_severity_ai")
+
+    def ai_status(self) -> dict[str, Any]:
+        m = _read_json(self.ai_bundle_dir / "model_manifest.json")
+        if not m:
+            return {"available": False, "loaded": False,
+                    "notice": "AI severity bundle not found at exports/nucleus_severity_ai"}
+        keep = ("model_version", "task_id", "classes", "model_kind", "backbone", "feature_set", "input_size", "tta",
+                "training_images", "training_parents", "synthesis", "levels", "cv_protocol", "cv_results",
+                "real_image_check", "evidence_status", "notice", "exported", "selection")
+        comparison = (self.ai_bundle_dir / "comparison.md")
+        return {"available": True, "loaded": getattr(self, "_ai", None) is not None,
+                "manifest": {k: m[k] for k in keep if k in m},
+                "comparison_md": comparison.read_text(encoding="utf-8") if comparison.is_file() else ""}
+
+    def ai_demo(self) -> list[dict[str, Any]]:
+        """Held-out demo images (datasets/Nucleus/synthetic_demo/demo_manifest.csv): parents never seen by the model."""
+        rows = _read_csv(self.nroot / "synthetic_demo" / "demo_manifest.csv")
+        return [{"index": i, "file": r["file"], "name": Path(r["file"]).name, "kind": r["kind"],
+                 "expected": r["expected"].split(" ")[0]} for i, r in enumerate(rows)]
+
+    def ai_demo_file(self, index: int) -> Path:
+        rows = _read_csv(self.nroot / "synthetic_demo" / "demo_manifest.csv")
+        if not 0 <= index < len(rows):
+            raise NucleusError("Unknown demo image")
+        base = (self.nroot / "synthetic_demo").resolve()
+        p = (base / rows[index]["file"]).resolve()
+        if base not in p.parents or not p.is_file():
+            raise NucleusError("Unknown demo image")
+        return p
+
+    def _severity_ai(self):
+        if getattr(self, "_ai", None) is None:
+            with self._lock:
+                if getattr(self, "_ai", None) is None:
+                    import importlib.util
+
+                    if not (self.ai_bundle_dir / "model_manifest.json").is_file():
+                        raise NucleusUnavailable("AI severity bundle not found at exports/nucleus_severity_ai")
+                    rules, _ = self._severity_rules()
+                    path = self.config.project_root / "src" / "cornea_ml" / "nucleus" / "severity_ai.py"
+                    spec = importlib.util.spec_from_file_location("corneascope_nucleus_severity_ai", path)
+                    mod = importlib.util.module_from_spec(spec)
+                    sys.modules[spec.name] = mod
+                    spec.loader.exec_module(mod)
+                    self._ai = mod.SeverityAI(self.ai_bundle_dir, rules)
+        return self._ai
+
+    def ai_severity(self, db: Database, files: list[tuple[str, bytes]], actor: str) -> dict[str, Any]:
+        """Four-class severity (Control / Mild / Moderate / Severe) from the exported AI model."""
+        import base64
+
+        if not files:
+            raise NucleusError("No images supplied")
+        if len(files) > self.config.max_batch_images:
+            raise NucleusError(f"At most {self.config.max_batch_images} images per batch")
+        model = self._severity_ai()
+        rules, _ = self._severity_rules()
+        man = model.manifest
+        results, stamp, batch = [], utcnow(), "sev-" + secrets.token_hex(5)
+        for name, data in files:
+            fname = Path(name).name
+            if len(data) > self.config.max_upload_mb * 1024 * 1024:
+                raise NucleusError(f"{fname}: file exceeds {self.config.max_upload_mb} MB")
+            if Path(name).suffix.lower() not in SUPPORTED:
+                raise NucleusError(f"{fname}: unsupported file type")
+            try:
+                with Image.open(io.BytesIO(data)) as im:
+                    img = im.convert("RGB")
+            except Exception:
+                raise NucleusError(f"{fname}: not a readable image") from None
+            with self._plock:
+                r = model.predict(img)
+            seg = r.pop("_seg", None)
+            overlay_b64 = ""
+            if seg is not None:
+                buf = io.BytesIO()
+                rules.overlay(seg, 384).save(buf, format="JPEG", quality=80)
+                overlay_b64 = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+            warnings = []
+            if r["measured_features"].get("nuclei_count", 0) < rules.MIN_NUCLEI:
+                warnings.append("few nuclei segmented: measurements are noisy")
+            if r["margin"] < 0.2:
+                warnings.append("low margin between the two most likely grades")
+            h = hashlib.sha256(data).hexdigest()
+            results.append({"filename": fname, "sha256": h, **r, "warnings": warnings, "overlay": overlay_b64,
+                            "model_version": man["model_version"]})
+            db.execute("INSERT INTO nucleus_predictions(batch_id, input_name, sha256, predicted_class, probabilities, confidence,"
+                       " uncertainty, warnings, model_version, task, actor, created_utc) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                       (batch, fname, h, r["predicted_class"], json.dumps(r["probabilities"]), r["confidence"],
+                        f"margin {r['margin']}", "; ".join(warnings), man["model_version"], "severity_ai", actor, stamp))
+        db.audit(actor, "nucleus.severity_ai", "nucleus_prediction_batch", batch,
+                 {"grades": dict(Counter(r["predicted_class"] for r in results))})
+        return {"batch_id": batch, "predicted_utc": stamp, "task": "corneal_endothelial_severity",
+                "model_version": man["model_version"], "evidence_status": man.get("evidence_status"),
+                "notice": man.get("notice"), "classes": list(SEVERITY_CLASSES),
+                "probability_note": "Model probabilities (multinomial logistic regression, not calibrated on real tissue).",
+                "images": len(results), "predictions": results}
+
     def predict_dataset(self, db: Database, image_ids: list[str], actor: str) -> dict[str, Any]:
         by_id = self._by_id()
         if not image_ids or len(image_ids) > self.config.max_batch_images:
@@ -374,11 +618,15 @@ class NucleusService:
         predictor = self.require()
         with self._plock:
             results = predictor.predict_images(paths, [by_id[i]["filename"] for i in image_ids])
+        severity = self.severity_bundle(_read_json(self.bundle_dir / "model_manifest.json"))
+        labels = self.verified_severity_labels() if severity else {}
         for r, i in zip(results, image_ids):
             row = by_id[i]
             r["image_id"] = i
             r["recorded_condition"] = row["condition"]
-            r["used_in_training"] = row["model_eligible"] == "True"
+            if severity:
+                r["recorded_severity"] = labels.get(i, "")
+            r["used_in_training"] = (i in labels) if severity else row["model_eligible"] == "True"
             r["evaluation_note"] = ("training image: functional check only, NOT an accuracy estimate (see cross-validation)"
                                     if r["used_in_training"] else "not used in training: technical inference only (no ground truth)")
         return self._store(db, results, [by_id[i]["sha256"] for i in image_ids], actor)
@@ -432,6 +680,78 @@ class NucleusService:
                 "ready_for_training": all(c["passed"] for c in checks),
                 "next_step": "Export the label CSV, copy it to datasets/Nucleus/annotations/nucleus_labels.csv after expert review, then run "
                              "scripts/nucleus_augment.py and scripts/nucleus_benchmark.py --task severity."}
+
+    def pipeline_status(self, db: Database) -> dict[str, Any]:
+        """End-to-end readiness: labels -> HPC package -> HPC outputs -> exported severity model -> app."""
+        root = self.config.project_root
+        labels = self.verified_severity_labels()
+        label_rows = _read_csv(self.nroot / "annotations" / "nucleus_labels.csv")
+        blocker = _read_json(self.nroot / "reports" / "nucleus_severity_training_blocker.json") or {}
+        manifest = _read_json(self.bundle_dir / "model_manifest.json") or {}
+        hpc_dir = root / "hpc" / "nucleus"
+        stages_dir = root / "runs_hpc" / "stages"
+        stages: dict[str, str] = {}
+        if stages_dir.is_dir():
+            for f in sorted(stages_dir.iterdir()):
+                if f.suffix in (".done", ".failed", ".blocked", ".running"):
+                    stages[f.stem] = f.suffix[1:]
+        selection = _read_json(root / "runs_hpc" / "comparison" / "selection.json")
+        by_class = dict(Counter(labels.values()))
+        labels_ready = not blocker.get("problems") and len(by_class) == 4
+        steps = [
+            {"step": "Dataset audit, duplicate grouping and manifests", "state": "done" if self.manifest() else "pending"},
+            {"step": "Training-only augmentation and previews",
+             "state": "done" if (self.nroot / "manifests" / "nucleus_augmentation_manifest.csv").is_file() else "pending"},
+            {"step": "Expert severity labels (>= 2 independent groups per class)", "state": "done" if labels_ready else "blocked",
+             "detail": f"{len(labels)} verified of {len(label_rows)} unique images; by class {by_class or 'none'}"},
+            {"step": "HPC package and execution guide",
+             "state": "done" if (hpc_dir / "NUCLEUS_HPC_EXECUTION_GUIDE.md").is_file() else "pending"},
+            {"step": "HPC run outputs returned (runs_hpc/)", "state": "done" if selection else ("partial" if stages else "pending"),
+             "detail": ", ".join(f"{k}: {v}" for k, v in stages.items()) or "no runs_hpc/ folder yet"},
+            {"step": "Validated four-class severity model exported and loaded",
+             "state": ("done" if self.severity_bundle(manifest) and self.state == "ready"
+                       else "ready_to_load" if self.severity_bundle(manifest) else "pending"),
+             "detail": f"current bundle task: {manifest.get('task_id') or ('condition' if manifest else 'none')}"},
+        ]
+        return {"steps": steps, "verified_labels": len(labels), "verified_by_class": by_class, "unique_images": len(label_rows),
+                "blocker_problems": blocker.get("problems", []), "hpc_stages": stages,
+                "hpc_selection": (selection or {}).get("selected"),
+                "bundle_task": manifest.get("task_id") or ("condition" if manifest else None),
+                "app_annotations": self.readiness(db)}
+
+    def analysis_report(self, db: Database) -> str:
+        """Markdown snapshot of the current Nucleus state (dataset, labels, model, validation, readiness)."""
+        o = self.overview(db)
+        st, pipe = o["model"], self.pipeline_status(db)
+        s = o["summary"]
+        res = self.results()
+        lines = ["# CorneaScope Nucleus analysis report", "", f"Generated {utcnow()} UTC.", "",
+                 "## Dataset", "", "| quantity | value |", "|---|---|"]
+        for k in ("primary_files", "unique_primary_images_by_sha256", "exact_duplicate_pairs", "model_eligible_condition_pilot",
+                  "model_eligible_leakage_groups"):
+            if k in s:
+                lines.append(f"| {k.replace('_', ' ')} | {s[k]} |")
+        lines += ["", "## Severity labels", "",
+                  f"Verified expert labels: **{pipe['verified_labels']}** of {pipe['unique_images']} unique images; "
+                  f"by class {pipe['verified_by_class'] or 'none'}."]
+        lines += [f"- {p}" for p in pipe["blocker_problems"]]
+        lines += ["", "## Model", "", f"- Bundle task: **{st.get('task') or 'none'}** (`{st.get('model_version')}`)",
+                  f"- Severity prediction available: **{'yes' if st['severity_available'] else 'no'}** - {st['severity_notice']}",
+                  f"- Notice: {st.get('notice') or '-'}"]
+        if st.get("cv_macro_f1_mean") is not None:
+            lines.append(f"- Cross-validated macro-F1 {st['cv_macro_f1_mean']:.3f} +- {st.get('cv_macro_f1_sd') or 0:.3f}; "
+                         f"balanced accuracy {st.get('cv_balanced_accuracy') or 0:.3f}")
+        if res.get("available"):
+            pooled = res["metrics"].get("cross_validation", {}).get("pooled_oof_first_repeat", {})
+            if pooled.get("per_class"):
+                lines += ["", "| class | precision | recall | F1 | n |", "|---|---|---|---|---|"]
+                lines += [f"| {c} | {v['precision']:.3f} | {v['recall']:.3f} | {v['f1']:.3f} | {v['support']} |"
+                          for c, v in pooled["per_class"].items()]
+        lines += ["", "## Pipeline readiness", "", "| step | state | detail |", "|---|---|---|"]
+        lines += [f"| {x['step']} | {x['state']} | {x.get('detail', '')} |" for x in pipe["steps"]]
+        lines += ["", "Predictions are stored in the CorneaScope database (`nucleus_predictions`).",
+                  "This report is a research summary, not a clinical assessment.", ""]
+        return "\n".join(lines)
 
     def export_labels(self, db: Database, actor: str) -> tuple[str, str]:
         anns = {a["image_id"]: a for a in self.annotations(db)}

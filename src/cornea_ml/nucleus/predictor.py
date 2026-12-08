@@ -64,9 +64,16 @@ class NucleusPredictor:
         model_path = self.bundle / self.manifest["model_file"]
         if sha256_file(model_path) != self.manifest["model_sha256"]:
             raise BundleError("Model file SHA-256 does not match the manifest")
-        with model_path.open("rb") as fh:
-            self.pipeline = _RemapUnpickler(fh).load()
         self.classes: list[str] = list(self.manifest["classes"])
+        self.kind: str = self.manifest.get("model_kind", "sklearn_pipeline")
+        if self.manifest.get("task_id") == "severity" and tuple(self.classes) != ("Control", "Mild", "Moderate", "Severe"):
+            raise BundleError("Severity bundle must use the ordered classes Control < Mild < Moderate < Severe")
+        if self.kind == "torch_finetune":
+            self._net, self._ft_cfg = self._load_torch(model_path)
+            self.pipeline = None
+        else:
+            with model_path.open("rb") as fh:
+                self.pipeline = _RemapUnpickler(fh).load()
         self.feature_set: str = self.manifest["feature_set"]
         self._encoder = None
         enc = self.manifest.get("encoder")
@@ -75,6 +82,28 @@ class NucleusPredictor:
             if sha256_file(weights) != enc["weights_sha256"]:
                 raise BundleError("Encoder weights SHA-256 does not match the manifest")
         self._feature_names = self.manifest.get("handcrafted_feature_names") or []
+
+    def _load_torch(self, model_path: Path):
+        import torch
+        from .finetune import NucleusNet
+        ck = torch.load(model_path, map_location="cpu", weights_only=False)
+        cfg = ck["config"]
+        if list(ck["classes"]) != self.classes:
+            raise BundleError("Class order in the checkpoint does not match the manifest")
+        net, _ = NucleusNet.create(cfg["arch"], cfg["head"], len(self.classes), pretrained=False)
+        net.load_state_dict(ck["state_dict"])
+        net.eval()
+        return net, cfg
+
+    def _torch_proba(self, planes: list[np.ndarray]) -> np.ndarray:
+        import torch
+        from .finetune import logits_to_proba, plane_to_tensor_batch
+        out = []
+        with torch.inference_mode():
+            for s in range(0, len(planes), 16):
+                x = plane_to_tensor_batch(planes[s:s + 16], int(self._ft_cfg["image_size"]))
+                out.append(self._net(x).float().numpy())
+        return logits_to_proba(self._ft_cfg["head"], np.concatenate(out))
 
     # ------------------------------------------------------------------ features
     def _get_encoder(self):
@@ -123,9 +152,11 @@ class NucleusPredictor:
             planes.append(resize_plane(pad_to_square(raw), CANONICAL_SIZE))
             metas.append({"input": name, "width": info.width, "height": info.height, "format": info.format, "mode": info.mode,
                           "warnings": warnings})
-        x = self.features(planes)
-        proba = self.pipeline.predict_proba(x)
-        est_classes = list(getattr(self.pipeline, "classes_", self.classes))
+        if self.kind == "torch_finetune":
+            proba, est_classes = self._torch_proba(planes), self.classes
+        else:
+            proba = self.pipeline.predict_proba(self.features(planes))
+            est_classes = list(getattr(self.pipeline, "classes_", self.classes))
         aligned = np.zeros((len(proba), len(self.classes)))
         for j, c in enumerate(est_classes):
             aligned[:, self.classes.index(c)] = proba[:, j]

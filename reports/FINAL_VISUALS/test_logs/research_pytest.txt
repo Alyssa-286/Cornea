@@ -1,0 +1,12 @@
+........................................................................ [ 80%]
+.................                                                        [100%]
+============================== warnings summary ===============================
+tests/test_nucleus_severity_rules.py::test_segmentation_counts_discs
+tests/test_nucleus_severity_rules.py::test_calibrated_density_only_with_pixel_size
+tests/test_nucleus_severity_rules.py::test_cell_loss_raises_grade
+  E:\cornea\src\cornea_ml\nucleus\severity_rules.py:152: FutureWarning: `RegionProperties.mean_intensity` is deprecated starting in version 0.26 and will be removed in version 2.0. Use `RegionProperties.intensity_mean` instead. 
+    inten = np.array([p.mean_intensity for p in props], dtype=float)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+89 passed, 3 warnings in 79.20s (0:01:19)
+EXIT 0

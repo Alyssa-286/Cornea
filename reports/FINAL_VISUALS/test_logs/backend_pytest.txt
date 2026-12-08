@@ -1,0 +1,14 @@
+........................................................................ [ 80%]
+..................                                                       [100%]
+============================== warnings summary ===============================
+tests/test_demo_audit_api.py::test_login_required_and_roles
+  E:\cornea\.venv_app\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_nucleus_provisional_severity.py::test_provisional_schema_and_vocabulary
+  E:\cornea\src\cornea_ml\nucleus\severity_rules.py:152: FutureWarning: `RegionProperties.mean_intensity` is deprecated starting in version 0.26 and will be removed in version 2.0. Use `RegionProperties.intensity_mean` instead. 
+    inten = np.array([p.mean_intensity for p in props], dtype=float)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+90 passed, 2 warnings in 181.49s (0:03:01)
+EXIT 0
