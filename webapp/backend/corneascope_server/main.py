@@ -611,6 +611,32 @@ def create_app(config: AppConfig | None = None) -> FastAPI:
         payload = [((f.filename or "upload"), await f.read(limit + 1)) for f in files[: config.max_batch_images + 1]]
         return await asyncio.to_thread(_nuc, nuc.provisional_severity, svc.db, payload, user["username"], pixel_size_um)
 
+    @app.get("/api/nucleus/severity/ai/model")
+    def nucleus_severity_ai_model(user: dict = Depends(viewer)):
+        return nuc.ai_status()
+
+    @app.get("/api/nucleus/severity/ai/demo")
+    def nucleus_severity_ai_demo(user: dict = Depends(viewer)):
+        return nuc.ai_demo()
+
+    @app.get("/api/nucleus/severity/ai/demo/{index}")
+    def nucleus_severity_ai_demo_file(index: int, user: dict = Depends(viewer)):
+        try:
+            return FileResponse(nuc.ai_demo_file(index), media_type="image/jpeg")
+        except NucleusError as exc:
+            raise HTTPException(404, str(exc)) from None
+
+    @app.post("/api/nucleus/severity/ai")
+    async def nucleus_severity_ai(files: list[UploadFile] | None = File(None), user: dict = Depends(operator)):
+        # Four-class AI severity model trained on the synthetic damage benchmark (exports/nucleus_severity_ai).
+        if not nuc.ai_status()["available"]:
+            raise HTTPException(409, "AI severity model is not installed (exports/nucleus_severity_ai)")
+        if not files:
+            raise HTTPException(422, "Upload at least one image")
+        limit = config.max_upload_mb * 1024 * 1024
+        payload = [((f.filename or "upload"), await f.read(limit + 1)) for f in files[: config.max_batch_images + 1]]
+        return await asyncio.to_thread(_nuc, nuc.ai_severity, svc.db, payload, user["username"])
+
     @app.get("/api/nucleus/pipeline")
     def nucleus_pipeline(user: dict = Depends(viewer)):
         return nuc.pipeline_status(svc.db)

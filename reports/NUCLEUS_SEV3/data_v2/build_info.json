@@ -1,0 +1,153 @@
+{
+ "synth_version": "nucleus-damage-synth-1.0",
+ "parents": 77,
+ "k_per_class": 4,
+ "images": 1232,
+ "seed": 20261208,
+ "levels": {
+  "Control": {
+   "loss": [
+    0.0,
+    0.0
+   ],
+   "cluster": [
+    0.0,
+    0.0
+   ],
+   "enlarge": [
+    1.0,
+    1.0
+   ],
+   "pleo": [
+    0.0,
+    0.0
+   ],
+   "pyk": [
+    0.0,
+    0.0
+   ],
+   "frag": [
+    0.0,
+    0.0
+   ],
+   "irregular": [
+    0.0,
+    0.0
+   ],
+   "fade": [
+    0.0,
+    0.0
+   ]
+  },
+  "Mild": {
+   "loss": [
+    0.08,
+    0.16
+   ],
+   "cluster": [
+    0.3,
+    0.6
+   ],
+   "enlarge": [
+    1.05,
+    1.15
+   ],
+   "pleo": [
+    0.06,
+    0.12
+   ],
+   "pyk": [
+    0.03,
+    0.07
+   ],
+   "frag": [
+    0.02,
+    0.05
+   ],
+   "irregular": [
+    0.04,
+    0.1
+   ],
+   "fade": [
+    0.0,
+    0.03
+   ]
+  },
+  "Moderate": {
+   "loss": [
+    0.25,
+    0.38
+   ],
+   "cluster": [
+    0.4,
+    0.7
+   ],
+   "enlarge": [
+    1.15,
+    1.3
+   ],
+   "pleo": [
+    0.12,
+    0.22
+   ],
+   "pyk": [
+    0.09,
+    0.15
+   ],
+   "frag": [
+    0.06,
+    0.11
+   ],
+   "irregular": [
+    0.1,
+    0.2
+   ],
+   "fade": [
+    0.03,
+    0.08
+   ]
+  },
+  "Severe": {
+   "loss": [
+    0.48,
+    0.65
+   ],
+   "cluster": [
+    0.5,
+    0.8
+   ],
+   "enlarge": [
+    1.3,
+    1.5
+   ],
+   "pleo": [
+    0.22,
+    0.35
+   ],
+   "pyk": [
+    0.17,
+    0.26
+   ],
+   "frag": [
+    0.13,
+    0.2
+   ],
+   "irregular": [
+    0.2,
+    0.32
+   ],
+   "fade": [
+    0.08,
+    0.15
+   ]
+  }
+ },
+ "seconds": 97.4,
+ "harmonisation": {
+  "method": "SDEdit with DDPM trained on real images",
+  "strength": 0.25,
+  "ddim_steps": 50,
+  "resolution": 512,
+  "model": "models/ddpm_real/ema"
+ }
+}

@@ -211,3 +211,22 @@ export interface NucProvisionalBatch {
 }
 export interface NucBatch { batch_id: string; predicted_utc: string; model_version: string; task: string; notice: string; probability_note: string; severity_notice: string; images: number; predictions: NucPrediction[] }
 export interface NucAnnotation { id: number; image_id: string; severity_label: string; confidence: string; specimen_id: string; notes: string; annotator: string; revision: number; updated_utc: string }
+
+export type SevClass = "Control" | "Mild" | "Moderate" | "Severe";
+export interface NucAiPrediction {
+  filename: string; sha256: string; predicted_class: SevClass; probabilities: Record<SevClass, number>; confidence: number;
+  margin: number; expected_grade: number; measured_features: Record<string, number>; warnings: string[]; overlay: string; model_version: string;
+}
+export interface NucAiBatch {
+  batch_id: string; predicted_utc: string; task: string; model_version: string; evidence_status: string; notice: string;
+  classes: SevClass[]; probability_note: string; images: number; predictions: NucAiPrediction[];
+}
+export interface NucAiCv { fold_mean: Record<string, [number, number]>; pooled: { accuracy: number; macro_f1: number; balanced_accuracy: number; qwk: number; mae_grades: number; per_class_f1: Record<string, number> };
+  macro_f1_ci95: [number, number]; qwk_ci95: [number, number]; confusion?: number[][] }
+export interface NucAiModel {
+  available: boolean; loaded: boolean; notice?: string; comparison_md?: string;
+  manifest?: { model_version: string; model_kind: string; backbone: string; feature_set: string; input_size: number; tta: string; training_images: number;
+    training_parents: number; cv_protocol: string; cv_results: NucAiCv; evidence_status: string; notice: string; exported: string;
+    real_image_check: { real_pred_counts: number[]; real_control_rate: number; meaning: string };
+    synthesis: Record<string, unknown>; levels: Record<string, Record<string, [number, number]>>; selection?: string };
+}

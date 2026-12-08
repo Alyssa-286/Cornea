@@ -27,6 +27,23 @@ legacy/server_api_draft/  earlier unfinished API draft, kept for reference only
 
 Manifest `relative_path` values for extracted workspace images are relative to `datasets/`. Historical reports and run logs keep the paths that were recorded at the time.
 
+## Nucleus four-class severity AI (Control / Mild / Moderate / Severe) — study `sev3`
+
+The real Nucleus images contain no Mild / Moderate / Severe examples and no expert grades, so a **synthetic damage
+benchmark** was built: every real, gradable DAPI micrograph (77) is re-rendered at all four grades by a
+literature-based damage model (`src/cornea_ml/nucleus/synth.py`). The model covers clustered cell loss,
+compensatory enlargement, pleomorphism, pyknosis, karyorrhexis, irregular nuclei and fading. Controls go through the
+same pipeline with zero damage. Optionally, a DDPM trained on the real micrographs harmonises the images (SDEdit).
+19+ models were compared on SIT HPC with folds grouped by real micrograph: rule-based, morphometrics, frozen DINOv2
+S/B/L, and fine-tuned ConvNeXt / EfficientNet / ViT with CE or CORN ordinal heads. The selected model is
+exported to `exports/nucleus_severity_ai/` and served by CorneaScope (**Nucleus Analysis → 8 · Severity AI
+(4-class)**, `POST /api/nucleus/severity/ai`).
+
+* Report: [`reports/NUCLEUS_SEV3/NUCLEUS_FOUR_CLASS_SEVERITY_REPORT.md`](reports/NUCLEUS_SEV3/NUCLEUS_FOUR_CLASS_SEVERITY_REPORT.md)
+* Demo guide: [`docs/NUCLEUS_SEV3_DEMO_GUIDE.md`](docs/NUCLEUS_SEV3_DEMO_GUIDE.md); held-out demo images: `datasets/Nucleus/synthetic_demo/`
+* Evidence status: **synthetic benchmark**. Scores measure recovery of synthetic damage grades on unseen
+  micrographs, not agreement with expert grading of real damaged tissue.
+
 ## Nucleus module (independent of PAMR)
 
 `src/cornea_ml/nucleus/` + `scripts/nucleus_*.py` audit, augment, benchmark and export the Nucleus (DAPI) images; CorneaScope shows the

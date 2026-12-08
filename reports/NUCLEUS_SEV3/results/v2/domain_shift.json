@@ -1,0 +1,94 @@
+{
+ "train 40X -> test 63X": {
+  "morph": {
+   "n_train": 512,
+   "n_test": 672,
+   "macro_f1": 0.7507,
+   "accuracy": 0.753,
+   "qwk": 0.889
+  },
+  "dinov2_s": {
+   "n_train": 512,
+   "n_test": 672,
+   "macro_f1": 0.8783,
+   "accuracy": 0.8765,
+   "qwk": 0.9451
+  },
+  "dinov2_l+morph": {
+   "n_train": 512,
+   "n_test": 672,
+   "macro_f1": 0.8599,
+   "accuracy": 0.8601,
+   "qwk": 0.9412
+  }
+ },
+ "train 63X -> test 40X": {
+  "morph": {
+   "n_train": 672,
+   "n_test": 512,
+   "macro_f1": 0.7874,
+   "accuracy": 0.7891,
+   "qwk": 0.8821
+  },
+  "dinov2_s": {
+   "n_train": 672,
+   "n_test": 512,
+   "macro_f1": 0.8712,
+   "accuracy": 0.873,
+   "qwk": 0.9428
+  },
+  "dinov2_l+morph": {
+   "n_train": 672,
+   "n_test": 512,
+   "macro_f1": 0.8338,
+   "accuracy": 0.834,
+   "qwk": 0.9149
+  }
+ },
+ "train untreated -> test treated": {
+  "morph": {
+   "n_train": 448,
+   "n_test": 784,
+   "macro_f1": 0.7647,
+   "accuracy": 0.7666,
+   "qwk": 0.8774
+  },
+  "dinov2_s": {
+   "n_train": 448,
+   "n_test": 784,
+   "macro_f1": 0.8788,
+   "accuracy": 0.8814,
+   "qwk": 0.9498
+  },
+  "dinov2_l+morph": {
+   "n_train": 448,
+   "n_test": 784,
+   "macro_f1": 0.9055,
+   "accuracy": 0.9056,
+   "qwk": 0.9621
+  }
+ },
+ "train treated -> test untreated": {
+  "morph": {
+   "n_train": 784,
+   "n_test": 448,
+   "macro_f1": 0.7589,
+   "accuracy": 0.7612,
+   "qwk": 0.8577
+  },
+  "dinov2_s": {
+   "n_train": 784,
+   "n_test": 448,
+   "macro_f1": 0.8337,
+   "accuracy": 0.8348,
+   "qwk": 0.8908
+  },
+  "dinov2_l+morph": {
+   "n_train": 784,
+   "n_test": 448,
+   "macro_f1": 0.7734,
+   "accuracy": 0.7768,
+   "qwk": 0.8392
+  }
+ }
+}

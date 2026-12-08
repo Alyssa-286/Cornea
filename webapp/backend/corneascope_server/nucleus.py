@@ -503,6 +503,109 @@ class NucleusService:
                 "classes": list(mod.GRADES), "rubric_version": mod.RUBRIC_VERSION, "reference_n": ref.n,
                 "images": len(results), "predictions": results}
 
+    # ------------------------------------------------------------------ four-class AI severity (synthetic benchmark)
+    @property
+    def ai_bundle_dir(self) -> Path:
+        return getattr(self.config, "nucleus_ai_bundle_override", None) or \
+            (self.config.project_root / "exports" / "nucleus_severity_ai")
+
+    def ai_status(self) -> dict[str, Any]:
+        m = _read_json(self.ai_bundle_dir / "model_manifest.json")
+        if not m:
+            return {"available": False, "loaded": False,
+                    "notice": "AI severity bundle not found at exports/nucleus_severity_ai"}
+        keep = ("model_version", "task_id", "classes", "model_kind", "backbone", "feature_set", "input_size", "tta",
+                "training_images", "training_parents", "synthesis", "levels", "cv_protocol", "cv_results",
+                "real_image_check", "evidence_status", "notice", "exported", "selection")
+        comparison = (self.ai_bundle_dir / "comparison.md")
+        return {"available": True, "loaded": getattr(self, "_ai", None) is not None,
+                "manifest": {k: m[k] for k in keep if k in m},
+                "comparison_md": comparison.read_text(encoding="utf-8") if comparison.is_file() else ""}
+
+    def ai_demo(self) -> list[dict[str, Any]]:
+        """Held-out demo images (datasets/Nucleus/synthetic_demo/demo_manifest.csv): parents never seen by the model."""
+        rows = _read_csv(self.nroot / "synthetic_demo" / "demo_manifest.csv")
+        return [{"index": i, "file": r["file"], "name": Path(r["file"]).name, "kind": r["kind"],
+                 "expected": r["expected"].split(" ")[0]} for i, r in enumerate(rows)]
+
+    def ai_demo_file(self, index: int) -> Path:
+        rows = _read_csv(self.nroot / "synthetic_demo" / "demo_manifest.csv")
+        if not 0 <= index < len(rows):
+            raise NucleusError("Unknown demo image")
+        base = (self.nroot / "synthetic_demo").resolve()
+        p = (base / rows[index]["file"]).resolve()
+        if base not in p.parents or not p.is_file():
+            raise NucleusError("Unknown demo image")
+        return p
+
+    def _severity_ai(self):
+        if getattr(self, "_ai", None) is None:
+            with self._lock:
+                if getattr(self, "_ai", None) is None:
+                    import importlib.util
+
+                    if not (self.ai_bundle_dir / "model_manifest.json").is_file():
+                        raise NucleusUnavailable("AI severity bundle not found at exports/nucleus_severity_ai")
+                    rules, _ = self._severity_rules()
+                    path = self.config.project_root / "src" / "cornea_ml" / "nucleus" / "severity_ai.py"
+                    spec = importlib.util.spec_from_file_location("corneascope_nucleus_severity_ai", path)
+                    mod = importlib.util.module_from_spec(spec)
+                    sys.modules[spec.name] = mod
+                    spec.loader.exec_module(mod)
+                    self._ai = mod.SeverityAI(self.ai_bundle_dir, rules)
+        return self._ai
+
+    def ai_severity(self, db: Database, files: list[tuple[str, bytes]], actor: str) -> dict[str, Any]:
+        """Four-class severity (Control / Mild / Moderate / Severe) from the exported AI model."""
+        import base64
+
+        if not files:
+            raise NucleusError("No images supplied")
+        if len(files) > self.config.max_batch_images:
+            raise NucleusError(f"At most {self.config.max_batch_images} images per batch")
+        model = self._severity_ai()
+        rules, _ = self._severity_rules()
+        man = model.manifest
+        results, stamp, batch = [], utcnow(), "sev-" + secrets.token_hex(5)
+        for name, data in files:
+            fname = Path(name).name
+            if len(data) > self.config.max_upload_mb * 1024 * 1024:
+                raise NucleusError(f"{fname}: file exceeds {self.config.max_upload_mb} MB")
+            if Path(name).suffix.lower() not in SUPPORTED:
+                raise NucleusError(f"{fname}: unsupported file type")
+            try:
+                with Image.open(io.BytesIO(data)) as im:
+                    img = im.convert("RGB")
+            except Exception:
+                raise NucleusError(f"{fname}: not a readable image") from None
+            with self._plock:
+                r = model.predict(img)
+            seg = r.pop("_seg", None)
+            overlay_b64 = ""
+            if seg is not None:
+                buf = io.BytesIO()
+                rules.overlay(seg, 384).save(buf, format="JPEG", quality=80)
+                overlay_b64 = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+            warnings = []
+            if r["measured_features"].get("nuclei_count", 0) < rules.MIN_NUCLEI:
+                warnings.append("few nuclei segmented: measurements are noisy")
+            if r["margin"] < 0.2:
+                warnings.append("low margin between the two most likely grades")
+            h = hashlib.sha256(data).hexdigest()
+            results.append({"filename": fname, "sha256": h, **r, "warnings": warnings, "overlay": overlay_b64,
+                            "model_version": man["model_version"]})
+            db.execute("INSERT INTO nucleus_predictions(batch_id, input_name, sha256, predicted_class, probabilities, confidence,"
+                       " uncertainty, warnings, model_version, task, actor, created_utc) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                       (batch, fname, h, r["predicted_class"], json.dumps(r["probabilities"]), r["confidence"],
+                        f"margin {r['margin']}", "; ".join(warnings), man["model_version"], "severity_ai", actor, stamp))
+        db.audit(actor, "nucleus.severity_ai", "nucleus_prediction_batch", batch,
+                 {"grades": dict(Counter(r["predicted_class"] for r in results))})
+        return {"batch_id": batch, "predicted_utc": stamp, "task": "corneal_endothelial_severity",
+                "model_version": man["model_version"], "evidence_status": man.get("evidence_status"),
+                "notice": man.get("notice"), "classes": list(SEVERITY_CLASSES),
+                "probability_note": "Model probabilities (multinomial logistic regression, not calibrated on real tissue).",
+                "images": len(results), "predictions": results}
+
     def predict_dataset(self, db: Database, image_ids: list[str], actor: str) -> dict[str, Any]:
         by_id = self._by_id()
         if not image_ids or len(image_ids) > self.config.max_batch_images:

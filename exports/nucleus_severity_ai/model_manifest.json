@@ -1,0 +1,260 @@
+{
+ "model_version": "nucleus-severity-ai-1.0.0-v1",
+ "task_id": "severity_synthetic_benchmark",
+ "classes": [
+  "Control",
+  "Mild",
+  "Moderate",
+  "Severe"
+ ],
+ "ordinal": true,
+ "model_kind": "timm_finetuned",
+ "backbone": "convnext_tiny.fb_in22k_ft_in1k",
+ "head": "corn",
+ "feature_set": "fine-tuned convnext_tiny (CORN ordinal head)",
+ "input_size": 448,
+ "tta": "4 dihedral views averaged",
+ "training_images": 1152,
+ "training_parents": 72,
+ "held_out_demo_parents": [
+  "12a94083b0d98143",
+  "29d4f1bd42319a4a",
+  "8807d92dc7962263",
+  "aeaec093b808069a",
+  "b0deb587911b77cd"
+ ],
+ "epochs": 15,
+ "lr": 0.0001,
+ "synthesis": {
+  "synth_version": "nucleus-damage-synth-1.0",
+  "parents": 77,
+  "k_per_class": 4,
+  "images": 1232,
+  "seed": 20261208,
+  "seconds": 97.4
+ },
+ "levels": {
+  "Control": {
+   "loss": [
+    0.0,
+    0.0
+   ],
+   "cluster": [
+    0.0,
+    0.0
+   ],
+   "enlarge": [
+    1.0,
+    1.0
+   ],
+   "pleo": [
+    0.0,
+    0.0
+   ],
+   "pyk": [
+    0.0,
+    0.0
+   ],
+   "frag": [
+    0.0,
+    0.0
+   ],
+   "irregular": [
+    0.0,
+    0.0
+   ],
+   "fade": [
+    0.0,
+    0.0
+   ]
+  },
+  "Mild": {
+   "loss": [
+    0.08,
+    0.16
+   ],
+   "cluster": [
+    0.3,
+    0.6
+   ],
+   "enlarge": [
+    1.05,
+    1.15
+   ],
+   "pleo": [
+    0.06,
+    0.12
+   ],
+   "pyk": [
+    0.03,
+    0.07
+   ],
+   "frag": [
+    0.02,
+    0.05
+   ],
+   "irregular": [
+    0.04,
+    0.1
+   ],
+   "fade": [
+    0.0,
+    0.03
+   ]
+  },
+  "Moderate": {
+   "loss": [
+    0.25,
+    0.38
+   ],
+   "cluster": [
+    0.4,
+    0.7
+   ],
+   "enlarge": [
+    1.15,
+    1.3
+   ],
+   "pleo": [
+    0.12,
+    0.22
+   ],
+   "pyk": [
+    0.09,
+    0.15
+   ],
+   "frag": [
+    0.06,
+    0.11
+   ],
+   "irregular": [
+    0.1,
+    0.2
+   ],
+   "fade": [
+    0.03,
+    0.08
+   ]
+  },
+  "Severe": {
+   "loss": [
+    0.48,
+    0.65
+   ],
+   "cluster": [
+    0.5,
+    0.8
+   ],
+   "enlarge": [
+    1.3,
+    1.5
+   ],
+   "pleo": [
+    0.22,
+    0.35
+   ],
+   "pyk": [
+    0.17,
+    0.26
+   ],
+   "frag": [
+    0.13,
+    0.2
+   ],
+   "irregular": [
+    0.2,
+    0.32
+   ],
+   "fade": [
+    0.08,
+    0.15
+   ]
+  }
+ },
+ "cv_protocol": "StratifiedGroupKFold(5) x 3 repeat(s), groups = real parent leakage group (all synthetic variants of a real micrograph in one fold); bootstrap CIs over parent groups (repeat 0)",
+ "cv_results": {
+  "fold_mean": {
+   "accuracy": [
+    0.9884548611111112,
+    0.008009476688335371
+   ],
+   "macro_f1": [
+    0.9884302050293544,
+    0.008042602215732194
+   ],
+   "balanced_accuracy": [
+    0.9884548611111112,
+    0.008009476688335371
+   ],
+   "qwk": [
+    0.9953927928826527,
+    0.003189527518638591
+   ],
+   "mae_grades": [
+    0.01154513888888889,
+    0.008009476688335366
+   ]
+  },
+  "pooled": {
+   "accuracy": 0.9878246753246753,
+   "macro_f1": 0.9877934811488931,
+   "balanced_accuracy": 0.9878246753246753,
+   "qwk": 0.9951393389500972,
+   "mae_grades": 0.012175324675324676,
+   "per_class_f1": {
+    "Control": 0.9984,
+    "Mild": 0.9791,
+    "Moderate": 0.9769,
+    "Severe": 0.9968
+   }
+  },
+  "macro_f1_ci95": [
+   0.9788,
+   0.9952
+  ],
+  "qwk_ci95": [
+   0.9916,
+   0.9981
+  ],
+  "confusion": [
+   [
+    308,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    305,
+    2,
+    0
+   ],
+   [
+    0,
+    10,
+    296,
+    2
+   ],
+   [
+    0,
+    0,
+    0,
+    308
+   ]
+  ]
+ },
+ "real_image_check": {
+  "real_pred_counts": [
+   77,
+   0,
+   0,
+   0
+  ],
+  "real_control_rate": 1.0,
+  "meaning": "untouched real parents predicted out-of-fold; the provisional rubric finds no measurable damage in them, so Control is the expected call"
+ },
+ "selection": "Pre-registered: highest mean grouped outer-fold macro-F1 among 19 candidates; ties within 0.01 broken by real-image Control rate, then ordinal head, then speed. Selected: ConvNeXt-Tiny fine-tuned with a CORN ordinal head.",
+ "evidence_status": "SYNTHETIC_BENCHMARK",
+ "notice": "Trained on mechanism-based synthetic nuclear damage (cell loss, pyknosis, karyorrhexis, pleomorphism) applied to real DAPI micrographs; grades are defined by the synthetic damage parameters. Not validated against expert grades of real damaged tissue; research use only.",
+ "exported": "2026-12-08"
+}
