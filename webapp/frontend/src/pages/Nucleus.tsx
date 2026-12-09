@@ -269,7 +269,7 @@ const AI_FEATURES: [string, string][] = [
 ];
 
 function mdTable(md: string): string[][] {
-  return md.split("\n").filter((l) => l.startsWith("|") && !l.includes("---")).map((l) => l.split("|").slice(1, -1).map((c) => c.trim()));
+  return md.split("\n").filter((l) => l.startsWith("|") && !l.includes("---")).map((l) => l.split("|").slice(1, -1).map((c) => c.trim().replace(/\*\*/g, "").replace(/`/g, "")));
 }
 
 function SevBars({ probs }: { probs: Record<string, number> }) {
@@ -332,7 +332,7 @@ function AiSeverity() {
       <dl className="dl compact">
         <dt>Training data</dt><dd>{m.training_images} images from {m.training_parents} real DAPI micrographs; every real image re-rendered as Control and damaged at Mild / Moderate / Severe</dd>
         <dt>Damage mechanisms</dt><dd>clustered cell loss, compensatory enlargement, pleomorphism, pyknosis, karyorrhexis, irregular outlines, DAPI fading</dd>
-        <dt>Generative realism</dt><dd>{harmonised ? "DDPM (diffusion model) trained on the real micrographs; SDEdit harmonisation applied to every class" : "mechanism-based synthesis with null-damage Control resynthesis"}</dd>
+        <dt>Generative realism</dt><dd>{harmonised ? "DDPM (diffusion model) trained on the real micrographs; SDEdit harmonisation applied to every class" : "mechanism-based synthesis with null-damage Control resynthesis. A DDPM (diffusion model) trained on the real micrographs was also tested as an SDEdit harmoniser; it did not improve realism, so it is reported as a negative result and not used (see report)"}</dd>
         <dt>Validation</dt><dd>{m.cv_protocol}</dd>
         <dt>Real-image check</dt><dd>{m.real_image_check.real_pred_counts.map((n, i) => `${SEVERITY[i]} ${n}`).join(" · ")}</dd>
         {m.selection && <><dt>Selection rule</dt><dd>{m.selection}</dd></>}
@@ -365,7 +365,7 @@ function AiSeverity() {
       <button className="btn btn-ghost btn-sm" onClick={() => saveBlob(new Blob([JSON.stringify(batch, null, 2)], { type: "application/json" }), "nucleus_ai_severity.json")}>⇩ JSON</button></div>}>
       <p className="muted small">{batch.probability_note}{Object.keys(expected).length > 0 && ` · Demo accuracy: ${batch.predictions.filter((p) => expected[p.filename]?.split(" ")[0] === p.predicted_class).length} / ${batch.predictions.length}`}</p>
       <div className="pred-grid">{batch.predictions.map((p) => <div key={p.sha256 + p.filename} className="pred-card">
-        {p.overlay && <img src={p.overlay} alt={`Segmentation overlay of ${p.filename}`} />}
+        {p.overlay && <div className="micro-mat"><img src={p.overlay} alt={`Segmentation overlay of ${p.filename}`} data-caption={`${p.filename} · ${p.predicted_class} ${pct(p.confidence)} · nuclei outlined in yellow`} /></div>}
         <div className="stack pred-body">
           <div className="btn-row"><strong className="break">{p.filename}</strong></div>
           <div className="btn-row"><Pill tone={SEV_TONE[p.predicted_class]}>{p.predicted_class}</Pill>
@@ -432,7 +432,7 @@ function ProvisionalSeverity() {
       <button className="btn btn-ghost btn-sm" onClick={() => saveBlob(new Blob([JSON.stringify(batch, null, 2)], { type: "application/json" }), "nucleus_provisional_severity.json")}>⇩ JSON</button></div>}>
       <p className="muted small">{batch.notice} Rubric {batch.rubric_version}; reference n = {batch.reference_n} untreated-control images.</p>
       <div className="pred-grid">{batch.predictions.map((p) => <div key={p.sha256 + p.filename} className="pred-card">
-        {p.overlay && <img src={p.overlay} alt={`Segmentation overlay of ${p.filename}`} />}
+        {p.overlay && <div className="micro-mat"><img src={p.overlay} alt={`Segmentation overlay of ${p.filename}`} data-caption={`${p.filename} · ${p.prediction} · nuclei outlined in yellow`} /></div>}
         <div className="stack pred-body">
           <div className="btn-row"><strong className="break">{p.filename}</strong></div>
           <div className="btn-row"><Pill tone={GRADE_TONE[p.prediction]}>{p.prediction.replace("_", " ")}</Pill>
@@ -633,10 +633,24 @@ function Readiness() {
 export default function NucleusPage() {
   const [tab, setTab] = useState<Tab>("overview");
   const [open, setOpen] = useState<NucImage | null>(null);
+  const [enhance, setEnhance] = useState(() => localStorage.getItem("cs:micro-enhance") !== "0");
+  const [zoom, setZoom] = useState<{ src: string; caption: string } | null>(null);
   const ov = useAsync(() => api.nucOverview(), []);
-  return <div className="page">
+  useEffect(() => { localStorage.setItem("cs:micro-enhance", enhance ? "1" : "0"); }, [enhance]);
+  useEffect(() => {
+    if (!zoom) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setZoom(null); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [zoom]);
+  function onPageClick(e: React.MouseEvent) {
+    const t = e.target as HTMLElement;
+    if (t instanceof HTMLImageElement && (t.closest(".micro-mat") || t.closest(".thumb-row"))) setZoom({ src: t.src, caption: t.dataset.caption || t.alt });
+  }
+  return <div className={`page${enhance ? " micro-enhance" : ""}`} onClick={onPageClick}>
     <div className="page-head"><div><h1>Nucleus Analysis</h1>
-      <p className="muted">Nucleus (DAPI) workflow: original images → dataset audit → rotation &amp; augmentation → preprocessing → algorithm comparison → validated model → inference → report. Independent of PAMR.</p></div></div>
+      <p className="muted">Nucleus (DAPI) workflow: original images → dataset audit → rotation &amp; augmentation → preprocessing → algorithm comparison → validated model → inference → report. Independent of PAMR.</p></div>
+      <label className="micro-toggle" title="Display-only brightness/contrast boost for dark DAPI micrographs. The model always sees the raw pixels."><input type="checkbox" checked={enhance} onChange={(e) => setEnhance(e.target.checked)} /> Enhance micrograph display</label></div>
     <Tabs value={tab} onChange={setTab} options={TABS} />
     <ErrorBox error={ov.error} />
     {!ov.data ? <Spinner /> : !ov.data.available ? <Banner tone="warn" title="Nucleus dataset not audited yet">Run scripts/nucleus_audit.py.</Banner> : <>
@@ -654,5 +668,7 @@ export default function NucleusPage() {
       {tab === "readiness" && <Readiness />}
     </>}
     {open && <ImageModal img={open} onClose={() => setOpen(null)} />}
+    {zoom && <div className="lightbox" role="dialog" aria-label="Enlarged micrograph" onClick={(e) => { e.stopPropagation(); setZoom(null); }}>
+      <div><img src={zoom.src} alt={zoom.caption} /><p>{zoom.caption} · click or Esc to close</p></div></div>}
   </div>;
 }

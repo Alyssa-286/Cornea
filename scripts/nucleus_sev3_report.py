@@ -43,12 +43,16 @@ def rows_for(ds: str):
         means = np.array([r["fold_mean"]["macro_f1"][0] for r in rs])
         sds = np.array([r["fold_mean"]["macro_f1"][1] for r in rs])
         base = next((r for r in rs if "__cvseed" not in r["model"]), rs[0])
-        out.append({"ds": ds, "model": "finetune_" + name, "family": "fine-tuned network",
+        follow_up = "__lr" in name or name.startswith("convnext_small")
+        out.append({"ds": ds, "model": "finetune_" + name,
+                    "family": "fine-tuned network (post-hoc follow-up †)" if follow_up else "fine-tuned network",
                     "f1": float(means.mean()), "sd": float(np.sqrt((sds ** 2).mean() + means.var())),
                     "acc": float(np.mean([r["pooled"]["accuracy"] for r in rs])),
                     "qwk": float(np.mean([r["pooled"]["qwk"] for r in rs])),
                     "mae": float(np.mean([r["pooled"]["mae_grades"] for r in rs])),
-                    "ci": None, "real": base["real_pred_counts"], "folds": f"5×{len(rs)}"})
+                    "ci": ((jl(RES / ds / "extra_metrics.json") or {}).get("models", {}).get("finetune_" + name, {})
+                           .get("macro_f1_ci95")),  # group bootstrap on the repeat-0 OOF predictions
+                    "real": base["real_pred_counts"], "folds": f"5×{len(rs)}"})
     return sorted(out, key=lambda x: -x["f1"])
 
 
@@ -97,7 +101,29 @@ def main() -> int:
         if sel:
             w(f"* **Selection rule:** {sel}")
     if v1 and v2:
-        b1, b2 = v1[0], v2[0]
+        xm1 = jl(RES / "v1" / "extra_metrics.json") or {}
+        if xm1:
+            mm = xm1["models"]
+            sel_k = xm1["selected"]
+            frozen = max((k for k in mm if k.startswith("dinov2")), key=lambda k: mm[k]["macro_f1"])
+            fups = [k for k in mm if k.startswith("finetune_") and ("__lr" in k or "convnext_small" in k)]
+            best_fu = max(fups, key=lambda k: mm[k]["macro_f1"]) if fups else None
+            s = mm[sel_k]
+            w(f"* **Uncertainty and calibration (selected model):** macro-F1 95% CI {s['macro_f1_ci95'][0]:.3f}–"
+              f"{s['macro_f1_ci95'][1]:.3f} (group bootstrap), ROC-AUC {s['roc_auc_ovr_macro']:.3f}, expected calibration "
+              f"error {s['ece']:.3f}, Brier {s['brier']:.3f}.")
+            d = mm[frozen]["delta_f1_vs_selected"]
+            line = (f"* **Significance (paired group bootstrap):** selected vs best frozen foundation model (`{frozen}`) "
+                    f"ΔF1 {d['mean']:+.3f} [{d['ci95'][0]:+.3f}, {d['ci95'][1]:+.3f}], p = {d['p_two_sided']:.3f}")
+            if best_fu:
+                e = mm[best_fu]["delta_f1_vs_selected"]
+                line += (f"; vs the best post-hoc follow-up (`{best_fu}`, F1 {mm[best_fu]['macro_f1']:.3f}) ΔF1 "
+                         f"{e['mean']:+.3f} [{e['ci95'][0]:+.3f}, {e['ci95'][1]:+.3f}], p = {e['p_two_sided']:.3f}"
+                         + (" — not a significant difference, so the pre-registered model stays deployed."
+                            if e["ci95"][0] <= 0 <= e["ci95"][1] else "."))
+            w(line)
+        b1 = next(r for r in v1 if "follow-up" not in r["family"])
+        b2 = next(r for r in v2 if "follow-up" not in r["family"])
         keep = "v1" if b2["f1"] < b1["f1"] - 0.01 else "v2"
         w(f"* **Benchmark choice (v1 vs diffusion-harmonised v2):** best v1 `{b1['model']}` {b1['f1']:.3f}, best v2 "
           f"`{b2['model']}` {b2['f1']:.3f}. The pre-registered rule (prefer v2 if within 0.01 of v1) selects **{keep}**"
@@ -175,6 +201,24 @@ def main() -> int:
                   "are still noisy with colour casts, so SDEdit adds a texture signature of its own instead of removing the "
                   "compositing one. The mechanism-only benchmark (v1) is therefore the primary benchmark. Longer training, "
                   "a pretrained latent-diffusion backbone, or a lower SDEdit strength are the next steps.\n")
+        abl = jl(RES / "realism_ablation.json") or {}
+        if "data/synth_v2s10" in abl:
+            b10 = jl(RES / "v2s10" / "classical" / "benchmark.json") or {}
+            best10 = max((r["fold_mean"]["macro_f1"][0], k) for k, r in b10.items() if r.get("fold_mean")) if b10 else None
+            w("**SDEdit-strength ablation.** To test whether a lighter touch helps, harmonisation was repeated at strength "
+              "0.10 (vs 0.25) with the same DDPM.\n")
+            w("| SDEdit strength | Discriminator AUC (real vs synthetic Control) | FD Control | FD Mild | FD Moderate | FD Severe |")
+            w("|---|---|---|---|---|---|")
+            for key, lbl in (("data/synth_v1", "0 (mechanism only, v1)"), ("data/synth_v2s10", "0.10"), ("data/synth_v2", "0.25 (v2)")):
+                r = abl.get(key, {})
+                f = r.get("fd_real_vs_class", {})
+                w(f"| {lbl} | {r.get('discriminator_auc_real_vs_synthetic_control', '—')} | "
+                  + " | ".join(str(f.get(c, "—")) for c in CLASSES) + " |")
+            w("")
+            w("Even at strength 0.10 the harmonised images are *more* separable from real ones than the mechanism-only "
+              "images, so the negative result is not an artefact of a too-strong edit: this DDPM leaves its own texture "
+              "signature." + (f" Best frozen-feature model on the 0.10 set: `{best10[1]}` macro-F1 {best10[0]:.3f}." if best10 else "")
+              + "\n")
         w("![v1 vs v2](figures/fig_v1_vs_v2.png)\n")
         w("*Figure 2. The same synthetic images before and after diffusion harmonisation (crop).* \n")
         w("![DDPM samples](figures/fig_ddpm_unconditional_samples.jpg)\n")
@@ -200,14 +244,43 @@ def main() -> int:
             w(table(rows) + "\n")
             if ds == "v1":
                 w("Fine-tuned rows with 5×3 folds are the mean of three repeats of grouped 5-fold CV with different fold "
-                  "shuffles; the others are one repeat. All fine-tuned networks share one fixed recipe (no per-architecture "
+                  "shuffles; the others are one repeat. The 95% CI column is a group bootstrap of the repeat-0 "
+                  "out-of-fold predictions (for classical models: over all repeats), so a 3-repeat mean can sit at its edge. All fine-tuned networks share one fixed recipe (no per-architecture "
                   "tuning); EfficientNet-B0 did not converge with it, so its low score reflects the recipe, not the "
                   "architecture's ceiling.\n")
+                if any("follow-up" in r["family"] for r in rows):
+                    w("† **Post-hoc follow-up runs** (added after the pre-registered sweep, on the same folds): a larger "
+                      "backbone (ConvNeXt-Small) and per-architecture recipe fixes (EfficientNet-B0: LR 1e-3, 25 epochs; "
+                      "ViT-S DINOv2: LR 2e-5, 20 epochs). Because their recipes were chosen after seeing the v1 results, they "
+                      "are **not eligible for selection** and their scores are optimistic; confirming them needs a nested "
+                      "(inner-fold) hyper-parameter search or a fresh test set. The deployed model stays the pre-registered "
+                      "selection.\n")
             else:
                 w("On v2, the fine-tuning sweep was restricted a priori to the v1 front-runners (ConvNeXt-Tiny CE / CORN ×3 "
                   "repeats) and ViT-S DINOv2 CORN; EfficientNet-B0 and ViT-S CE were not re-run.\n")
     w("![Comparison](figures/fig_model_comparison.png)\n")
-    w("*Figure 3. Macro-F1 of all candidates on both benchmarks.*\n")
+    w("*Figure 3. Macro-F1 of all candidates on both benchmarks (fine-tuned bars average all CV repeats; "
+      "† = post-hoc follow-up, not eligible for selection).*\n")
+    for ds in ("v1", "v2"):
+        xm = jl(RES / ds / "extra_metrics.json")
+        if not xm:
+            continue
+        w(f"### 4.{3 if ds == 'v1' else 4} Uncertainty, discrimination and calibration ({ds})\n")
+        w(f"Pooled out-of-fold predictions (repeat 0) of {xm['n_images']} images; 95% CIs from {xm['bootstrap']} "
+          f"group-bootstrap draws over {xm['n_groups']} real-micrograph leakage groups. ROC-AUC is macro one-vs-rest. "
+          "ECE = expected calibration error of the top-class probability (15 bins; lower is better). ΔF1 is the paired "
+          f"bootstrap difference *selected − candidate* (`{xm['selected']}`); p is the two-sided bootstrap p-value.\n")
+        w("| Model | Macro-F1 [95% CI] | Accuracy [95% CI] | QWK [95% CI] | ROC-AUC | ECE | Brier | ΔF1 vs selected [95% CI] | p |")
+        w("|---|---|---|---|---|---|---|---|---|")
+        for k, r in sorted(xm["models"].items(), key=lambda kv: -kv[1]["macro_f1"]):
+            d = r.get("delta_f1_vs_selected")
+            name = f"**{k}** (selected)" if k == xm["selected"] else (f"{k} *(post-hoc, not selectable)*" if k == xm["ensemble"] else k)
+            w(f"| {name} | {r['macro_f1']:.3f} [{r['macro_f1_ci95'][0]:.3f}–{r['macro_f1_ci95'][1]:.3f}] | "
+              f"{r['accuracy']:.3f} [{r['accuracy_ci95'][0]:.3f}–{r['accuracy_ci95'][1]:.3f}] | "
+              f"{r['qwk']:.3f} [{r['qwk_ci95'][0]:.3f}–{r['qwk_ci95'][1]:.3f}] | {r['roc_auc_ovr_macro']:.3f} | "
+              f"{r['ece']:.3f} | {r['brier']:.3f} | "
+              + (f"{d['mean']:+.3f} [{d['ci95'][0]:+.3f}, {d['ci95'][1]:+.3f}] | {d['p_two_sided']:.3f} |" if d else "— | — |"))
+        w("")
     if cv:
         w("## 5. Selected model\n")
         w("![Confusion](figures/fig_confusion_selected.png) ![Real check](figures/fig_real_check.png)\n")
@@ -245,6 +318,9 @@ def main() -> int:
       "python scripts/nucleus_sev3_finetune.py --synth data/synth_v1 --arch convnext_tiny --head corn --out results/v1/finetune\n"
       "python scripts/nucleus_sev3_diffusion.py train; python scripts/nucleus_sev3_diffusion.py harmonise --dst data/synth_v2\n"
       "python scripts/nucleus_sev3_realism.py; python scripts/nucleus_sev3_domain_shift.py --synth data/synth_v2 --out results/v2/domain_shift.json\n"
+      "python scripts/nucleus_sev3_finetune.py --synth data/synth_v1 --arch vit_s_dinov2 --head ce --lr 2e-5 --epochs 20 --tag-suffix __lr2e-5_e20 --out results/v1/finetune   # post-hoc follow-up (see exA/exB/exC.slurm)\n"
+      "python scripts/nucleus_sev3_diffusion.py harmonise --strength 0.10 --dst data/synth_v2s10   # SDEdit-strength ablation\n"
+      "python scripts/nucleus_sev3_extra_metrics.py --ds v1 --boot 1000   # local: CIs, ROC-AUC, ECE, Brier, paired tests\n"
       "python scripts/nucleus_sev3_export.py ...   # see exports/nucleus_severity_ai/model_manifest.json\n```\n")
     (R / "NUCLEUS_FOUR_CLASS_SEVERITY_REPORT.md").write_text("\n".join(out), encoding="utf-8")
     print("written", R / "NUCLEUS_FOUR_CLASS_SEVERITY_REPORT.md")

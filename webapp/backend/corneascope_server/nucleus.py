@@ -469,7 +469,7 @@ class NucleusService:
             overlay_b64 = ""
             if seg is not None:
                 buf = io.BytesIO()
-                mod.overlay(seg, 384).save(buf, format="JPEG", quality=80)
+                mod.overlay(seg, 512).save(buf, format="JPEG", quality=85)
                 overlay_b64 = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
             rationale = []
             if insufficient:
@@ -584,7 +584,7 @@ class NucleusService:
             overlay_b64 = ""
             if seg is not None:
                 buf = io.BytesIO()
-                rules.overlay(seg, 384).save(buf, format="JPEG", quality=80)
+                rules.overlay(seg, 512).save(buf, format="JPEG", quality=85)
                 overlay_b64 = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
             warnings = []
             if r["measured_features"].get("nuclei_count", 0) < rules.MIN_NUCLEI:
@@ -603,7 +603,7 @@ class NucleusService:
         return {"batch_id": batch, "predicted_utc": stamp, "task": "corneal_endothelial_severity",
                 "model_version": man["model_version"], "evidence_status": man.get("evidence_status"),
                 "notice": man.get("notice"), "classes": list(SEVERITY_CLASSES),
-                "probability_note": "Model probabilities (multinomial logistic regression, not calibrated on real tissue).",
+                "probability_note": "Model probabilities (softmax / CORN ordinal output, averaged over 4 views; not calibrated on real damaged tissue). Images are shown contrast-enhanced for display; the model sees the raw pixels.",
                 "images": len(results), "predictions": results}
 
     def predict_dataset(self, db: Database, image_ids: list[str], actor: str) -> dict[str, Any]:

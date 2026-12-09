@@ -82,7 +82,7 @@ def comparison(results: Path, out: Path) -> None:
         for name, ms in groups.items():  # CV repeats pooled, as in the report table
             m = np.array([x[0] for x in ms])
             s = np.array([x[1] for x in ms])
-            label = "finetune_" + name + (f" (×{len(ms)} repeats)" if len(ms) > 1 else "")
+            label = "finetune_" + name + (" †" if "__lr" in name or name.startswith("convnext_small") else "")
             rows.append((ds, label, float(m.mean()), float(np.sqrt((s ** 2).mean() + m.var()))))
     if not rows:
         return

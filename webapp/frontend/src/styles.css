@@ -162,6 +162,19 @@ input[type="file"] { padding: 8px; }
 .pred-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
 .pred-card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 11px; overflow: hidden; }
 .pred-card img { width: 100%; height: 170px; object-fit: cover; display: block; }
+/* Micrographs: a light mat around a black stage so dark DAPI images stand out from the dark UI; shown whole (contain),
+   click to enlarge. "Enhance" is a display-only brightness/contrast boost (the model always sees raw pixels). */
+.micro-mat { background: #e2e8f0; padding: 6px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+.micro-mat img, img.micro { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: #000; border-radius: 8px; cursor: zoom-in; }
+.pred-card .micro-mat { margin: 10px 10px 0; }
+.thumb-row img { background: #000; border: 3px solid #e2e8f0; }
+.micro-enhance .thumb-row img, .micro-enhance img.micro-raw { filter: brightness(2.1) contrast(1.25); }
+.micro-enhance .micro-mat img, .micro-enhance .lightbox img { filter: brightness(1.25) contrast(1.1); }
+.micro-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); cursor: pointer; user-select: none; }
+.micro-toggle input { width: auto; min-height: 0; }
+.lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(2,6,18,.92); display: grid; place-items: center; padding: 24px; cursor: zoom-out; }
+.lightbox img { max-width: min(96vw, 1100px); max-height: 86vh; background: #000; border: 6px solid #e2e8f0; border-radius: 12px; }
+.lightbox p { color: #e2e8f0; margin: 10px 0 0; text-align: center; font-size: .9rem; }
 .pred-body { padding: 10px 12px; } .pred-label { margin: 6px 0 2px; }
 .prob-row { display: grid; grid-template-columns: 82px 1fr 42px; gap: 6px; align-items: center; }
 .prob-bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; } .prob-bar i { display: block; height: 100%; background: var(--accent, #38bdf8); }

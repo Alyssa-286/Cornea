@@ -24,7 +24,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCH = {"convnext_tiny": "convnext_tiny.fb_in22k_ft_in1k", "efficientnet_b0": "efficientnet_b0.ra_in1k",
-        "vit_s_dinov2": "vit_small_patch14_dinov2.lvd142m"}
+        "vit_s_dinov2": "vit_small_patch14_dinov2.lvd142m", "convnext_small": "convnext_small.fb_in22k_ft_in1k"}
 MEAN = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1)
 STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
 
@@ -133,6 +133,7 @@ def main() -> int:
     ap.add_argument("--size", type=int, default=448)
     ap.add_argument("--epochs", type=int, default=15)
     ap.add_argument("--lr", type=float, default=1e-4)
+    ap.add_argument("--tag-suffix", default="", help="appended to the result name for recipe variants, e.g. __lr1e-3")
     ap.add_argument("--out", required=True)
     ap.add_argument("--cv-seed", type=int, default=0, help="outer-fold shuffle seed (0 = the benchmark's repeat 0)")
     ap.add_argument("--final", action="store_true")
@@ -151,7 +152,7 @@ def main() -> int:
     groups = np.array([r["leakage_group"] for r in syn])
     rgroups = np.array([r["leakage_group"] for r in real])
     strat = np.array([r["magnification"] for r in syn])
-    tag = f"{a.arch}__{a.head}" + (f"__cvseed{a.cv_seed}" if a.cv_seed else "")
+    tag = f"{a.arch}__{a.head}{a.tag_suffix}" + (f"__cvseed{a.cv_seed}" if a.cv_seed else "")
     if a.final:
         ex = set(a.exclude_parents.split(",")) - {""}
         ex_groups = {r["leakage_group"] for r in syn if r["parent_id"] in ex}

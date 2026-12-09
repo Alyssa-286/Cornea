@@ -274,10 +274,13 @@ def assess(path: Path, pixel_size_um: float | None, standard_export: bool = True
 def overlay(seg: Segmentation, size: int = 512) -> Image.Image:
     from skimage.segmentation import find_boundaries
 
-    base = np.clip(seg.plane / max(np.percentile(seg.plane, 99.5), 1e-6), 0, 1)
-    rgb = np.stack([base * 0.25, base * 0.45, base], -1)
+    # Display only: percentile contrast stretch + mild gamma and a bright blue-cyan LUT, so dim DAPI nuclei stay visible
+    # on a dark UI and on projectors. Measurements and the model always use the raw plane.
+    lo, hi = np.percentile(seg.plane, [1, 99.5])
+    base = np.clip((seg.plane - lo) / max(hi - lo, 1e-6), 0, 1) ** 0.8
+    rgb = np.stack([base * 0.35, base * 0.75, base], -1)
     b = find_boundaries(seg.labels, mode="outer")
-    rgb[b] = (1.0, 0.85, 0.1)
+    rgb[b] = (1.0, 0.8, 0.0)
     img = Image.fromarray((rgb * 255).astype(np.uint8))
     img.thumbnail((size, size))
     return img
