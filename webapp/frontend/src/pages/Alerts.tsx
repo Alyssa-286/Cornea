@@ -7,6 +7,7 @@ import {
   ago, Banner, Card, DemoTag, Empty, ErrorBox, Field, fmtTemp, fmtTime, Modal, Pill, SeverityBadge, Spinner, Tabs, toast, useAsync,
 } from "../components/ui";
 import type { AlertStatus } from "../types";
+import "../styles/ops.css";
 
 const STATUS_TONE: Record<AlertStatus, string> = { open: "danger", acknowledged: "warn", investigating: "blue", resolved: "ok" };
 
@@ -98,15 +99,15 @@ export default function Alerts() {
   const openId = Number(params.get("id")) || null;
   const open = (id: number | null) => { if (id) params.set("id", String(id)); else params.delete("id"); setParams(params, { replace: true }); };
 
-  return <div className="page">
+  return <div className="page ops">
     <div className="page-head">
-      <div><h1>Alerts</h1><p className="muted">Rule-based alerts with deduplication: one active alert per condition; repeats are counted, recovery is recorded, and staff resolve with notes.</p></div>
+      <div><div className="eyebrow">Eye bank</div><h1>Alerts</h1><p>One alert per condition — repeats are counted, recovery is recorded, and staff resolve with notes.</p></div>
       <Tabs value={status} onChange={setStatus} options={[["active", "Active"], ["resolved", "Resolved"], ["all", "All"]]} />
     </div>
     <Card><NotificationControls /></Card>
     <ErrorBox error={alerts.error} />
     <Card>
-      {!alerts.data ? <Spinner /> : alerts.data.length === 0 ? <Empty>{status === "active" ? "No active alerts." : "No alerts."} Demo alerts can be triggered from a DEMO unit on the Storage page.</Empty> :
+      {!alerts.data ? <Spinner /> : alerts.data.length === 0 ? <Empty>{status === "active" ? "No active alerts." : "No alerts."} Demo alerts can be triggered from a DEMO unit in Storage monitoring.</Empty> :
         <ul className="list">{alerts.data.map((a) => <li key={a.id}><button className="list-row" onClick={() => open(a.id)}>
           <SeverityBadge severity={a.severity} />
           <div className="list-main">

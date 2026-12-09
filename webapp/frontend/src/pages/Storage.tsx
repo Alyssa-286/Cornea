@@ -2,12 +2,14 @@ import { useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { api, type UnitInput } from "../api";
 import { useAuth } from "../auth";
-import { TempChart } from "../components/TempChart";
+import { Reveal } from "../components/motion";
+import { CHART, TempChart } from "../components/TempChart";
 import {
   ago, Banner, Card, DemoTag, Empty, ErrorBox, Field, fmtTemp, fmtTime, fromLocalInput, Modal, Pill, SeverityBadge,
   Spinner, StatusBadge, Tabs, toast, useAsync,
 } from "../components/ui";
 import type { Unit } from "../types";
+import "../styles/ops.css";
 
 const SOURCE_TONE: Record<string, string> = { manual: "blue", csv: "teal", simulator: "demo", sensor: "violet" };
 export const SourcePill = ({ source }: { source: string }) =>
@@ -148,7 +150,7 @@ function UnitDetail({ unitId, onClose }: { unitId: number; onClose: () => void }
     {tab === "overview" && <>
       <div className="row-between"><h3>Temperature</h3>
         <select value={hours} onChange={(e) => setHours(Number(e.target.value))} aria-label="Period"><option value={6}>6 h</option><option value={24}>24 h</option><option value={168}>7 days</option></select></div>
-      <TempChart points={readings.data || []} unit={u} height={240} color={u.is_demo ? "#c084fc" : "#38bdf8"} />
+      <TempChart points={readings.data || []} unit={u} height={240} color={u.is_demo ? CHART.demo : CHART.accent} />
       <dl className="dl">
         <dt>Unit ID</dt><dd>{u.unit_code}</dd>
         <dt>Category / type</dt><dd>{u.category} · {u.storage_type || "—"}</dd>
@@ -214,17 +216,17 @@ export default function Storage() {
   const selected = Number(params.get("unit")) || null;
   const open = (id: number | null) => { if (id) params.set("unit", String(id)); else params.delete("unit"); setParams(params, { replace: true }); };
 
-  return <div className="page">
+  return <div className="page ops">
     <div className="page-head">
-      <div><h1>Storage Monitoring</h1><p className="muted">Status is Normal only when a fresh reading is inside explicitly configured limits. Stale, missing or unconfigured units are Unknown.</p></div>
-      <div className="btn-row">
+      <div><div className="eyebrow">Eye bank</div><h1>Storage monitoring</h1><p>A unit reads Normal only when a fresh reading sits inside its configured limits; stale, missing or unconfigured units show Unknown.</p></div>
+      <div className="ops-head-actions">
         <Tabs value={view} onChange={setView} options={[["cards", "Cards"], ["table", "Table"]]} />
         {can("admin") && <button className="btn btn-primary" onClick={() => setCreating(true)}>+ Add unit</button>}
       </div>
     </div>
     <ErrorBox error={units.error} />
-    {!units.data ? <Spinner /> : units.data.length === 0 ? <Empty>No storage units yet.</Empty> : view === "cards" ?
-      <div className="unit-grid">{units.data.map((u) => <button key={u.id} className={`unit-tile tile-${u.status}`} onClick={() => open(u.id)}>
+    {!units.data ? <Spinner /> : units.data.length === 0 ? <Empty>No storage units yet — {can("admin") ? "add one with + Add unit, or " : ""}load the demo dataset in Settings &amp; audit (Demo mode).</Empty> : view === "cards" ?
+      <Reveal className="unit-grid">{units.data.map((u) => <button key={u.id} className={`unit-tile tile-${u.status}`} onClick={() => open(u.id)}>
         <div className="unit-tile-head"><StatusBadge status={u.status} /><DemoTag show={u.is_demo} /></div>
         <div className="unit-tile-name">{u.name}</div>
         <div className="unit-tile-code">{u.unit_code} · {u.category} · {u.storage_type || "type not set"}</div>
@@ -232,7 +234,7 @@ export default function Storage() {
         <div className="unit-tile-reason">{u.reason}</div>
         <div className="unit-tile-foot"><span>{u.limits_configured ? u.limits_text : <strong className="text-warn">LIMITS NOT CONFIGURED</strong>}</span>
           <span>{u.active_alerts ? <span className="text-danger">{u.active_alerts} alert(s)</span> : ago(u.latest_reading?.recorded_utc)}</span></div>
-      </button>)}</div>
+      </button>)}</Reveal>
       : <Card><div className="table-wrap"><table className="table table-click">
         <thead><tr><th>Status</th><th>Unit</th><th>Location</th><th>Latest</th><th>Limits</th><th>Interval</th><th>Last valid</th><th>Sources</th><th>Alerts</th></tr></thead>
         <tbody>{units.data.map((u) => <tr key={u.id} onClick={() => open(u.id)}>

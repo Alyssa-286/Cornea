@@ -9,42 +9,39 @@
    ```
 
 2. Open http://127.0.0.1:8000 and sign in with the operator account from `webapp/backend/.env`.
-3. For the storage, inventory and alerts pages, load the demo dataset (**Settings & Audit → Load demo dataset**, admin account) if the
-   Command Centre shows no units.
-4. Open **Nucleus Analysis → 8 · Severity AI (4-class)** and click **Real only** once. That loads the model (~8 s),
-   so the live demo is fast. After that each image takes ~3 s on the laptop CPU (all 25 demo images ≈ 1.5 min).
-5. Projector: keep **Enhance micrograph display** (top right of Nucleus Analysis) switched **on**. It is a
+3. For the eye-bank pages (Eye bank menu, top right), load the demo dataset (**Eye bank → Settings & audit → Load demo
+   dataset**, admin account) if the Command centre shows no units.
+4. Open **Analyze images** and click the **Real** sample chip once. That loads the model (~8 s), so the live demo is
+   fast. After that each image takes ~3 s on the laptop CPU (all 25 samples ≈ 1.5 min).
+5. Projector: keep **Enhance micrographs** (top right of Analyze / Dataset / Research lab) switched **on**. It is a
    display-only brightness/contrast boost for the dark DAPI images; the model always sees the raw pixels. Click any
-   graded image to enlarge it (Esc closes it).
+   micrograph to enlarge it (Esc closes it).
 
 ## Full-project tour (10–12 minutes)
 
 | # | Page | What to say |
 |---|---|---|
-| 1 | Command Centre | Live overview of storage units, tissue inventory and alerts. |
-| 2 | Storage Monitoring / Alerts | Rule-based alerts with deduplication; every action is audited. |
-| 3 | Cornea Inventory | Pseudonymous tissue tracking, deadlines, CSV export. |
-| 4 | Nucleus Analysis 1–5 | Dataset audit (SHA-256 duplicates, leakage groups), gallery, augmentation, preprocessing. |
-| 5 | Nucleus Analysis 6–7 | Earlier models: the experimental-condition pilot (it does not predict severity). |
-| 6 | **Nucleus Analysis 8 · Severity AI** | The main result (below). |
-| 7 | Nucleus Analysis 9 | Rule-based grader: the transparent baseline (macro-F1 0.26 on the benchmark). |
-| 8 | Nucleus Analysis 10–12 | Expert-annotation workflow and readiness checks: the path to real expert grades. |
-| 9 | Reports / Settings & Audit | Exports and the audit log. |
+| 1 | **Home** | What the AI does in one line, the headline scores, and the **damage explorer** slider (drag Control → Severe to show the signs the model learned). Good for non-specialists. |
+| 2 | **Analyze images** | The main demo (below): drag-and-drop upload or one-click samples, grades with confidence and evidence. |
+| 3 | **Accuracy** | Scores with confidence intervals, per-grade rings, confusion heatmap, 23-model comparison chart, how it was trained, honest limits. |
+| 4 | **Dataset** | Gallery, quality audit (SHA-256 duplicates, leakage groups), augmentation, preprocessing. |
+| 5 | **Research lab** | Rule-based grader (transparent baseline, macro-F1 0.26), expert annotation, pipeline readiness, the earlier condition pilot (not severity), reports & files. |
+| 6 | Eye bank menu | Command centre, storage monitoring, inventory, alerts, reports, settings & audit log. |
 
-## Severity AI tab: what to show (5 minutes)
+## Analyze + Accuracy: what to show (5 minutes)
 
-1. **Model card.** Grouped-CV macro-F1 **0.988 ± 0.008** (95% CI 0.979–0.995), QWK 0.995, accuracy 98.8%, and
+1. **Accuracy page.** Grouped-CV macro-F1 **0.988 ± 0.008** (95% CI 0.979–0.995), QWK 0.995, accuracy 98.8%, and
    **77/77 untouched real micrographs called Control**.
 2. **Per-class F1 + confusion matrix.** The few errors are between neighbouring grades (Mild↔Moderate), never
    Control↔Severe.
 3. **Model comparison table.** 23 candidates on the same grouped folds (4 marked † are post-hoc follow-ups): rule-based grader (0.26) → handcrafted
    morphometrics (0.81–0.84) → frozen DINOv2 foundation models (0.96–0.97) → fine-tuned networks (up to 0.99).
-4. **Grade all demo images → "Demo accuracy 25 / 25".** These 5 micrographs were excluded from the exported model's
+4. **Analyze → "Try a sample: All" → "✓ 25 / 25 correct on samples".** These 5 micrographs were excluded from the exported model's
    training. Each card shows the grade, the probabilities, the ground truth with ✓/✗, the nucleus outlines (yellow)
    and the measured features (coverage, gaps, pleomorphism, condensed and fragmented nuclei) behind the grade.
-5. **Real only.** Untouched real micrographs → Control. This agrees with the rule-based rubric: the current DAPI
+5. **Real sample chip.** Untouched real micrographs → Control. This agrees with the rule-based rubric: the current DAPI
    images show no measurable damage.
-6. **Upload any image** with "Upload DAPI image(s)".
+6. **Upload any image**: drag it onto the drop zone (or click it, or paste with Ctrl+V).
 
 ## Key numbers (all in the report)
 

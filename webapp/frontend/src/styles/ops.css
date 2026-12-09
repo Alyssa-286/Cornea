@@ -1,0 +1,108 @@
+/* Eye-bank operations pages (Command centre, Storage, Inventory, Alerts, Reports, Settings) and the sign-in screen.
+   Builds on the shared "lab ivory" tokens in styles.css; every class here is prefixed .ops- (or scoped under .ops). */
+
+/* ---------------------------------------------------------------- shared page polish */
+.ops .page-head h1 { margin-top: 4px; }
+.ops .page-head .eyebrow { display: inline-flex; align-items: center; gap: 6px; }
+.ops .page-head .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: .8; }
+.ops-head-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+/* Links styled as tiles/rows keep ink colour on hover (global a:hover would tint them violet). */
+.ops a.unit-tile, .ops a.unit-tile:hover, .ops a.list-row, .ops a.list-row:hover { color: var(--text); }
+.ops .unit-tile:focus-visible, .ops .list-row:focus-visible, .ops .item-card:focus-visible { outline: 3px solid var(--accent-ring); outline-offset: 2px; }
+.ops .unit-tile-temp { font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.ops .item-card { box-shadow: var(--shadow-1); transition: border-color .2s, transform .2s var(--ease); }
+.ops .item-card:hover { border-color: var(--line-2); transform: translateY(-1px); }
+.ops .modal .tabs { margin: 4px 0 12px; }
+.ops .modal h3:first-child { margin-top: 4px; }
+
+/* live "last reading" chip in the Command centre header */
+.ops-live { display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px; border-radius: 999px; background: var(--surface);
+  border: 1px solid var(--line); box-shadow: var(--shadow-1); font-size: .84rem; color: var(--muted); max-width: 100%; }
+.ops-live strong { color: var(--text-2); font-weight: 650; }
+.ops-live-dot { position: relative; width: 9px; height: 9px; border-radius: 50%; background: var(--unknown); flex-shrink: 0; }
+.ops-live-dot.on { background: var(--ok); }
+.ops-live-dot.on::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--ok); opacity: 0;
+  animation: ops-ping 2.4s var(--ease) infinite; }
+@keyframes ops-ping { 0% { transform: scale(.5); opacity: .55; } 80%, 100% { transform: scale(1.5); opacity: 0; } }
+
+/* unit-health strip (counts by status, from the dashboard API) */
+.ops-health { margin: -2px 0 16px; }
+.ops-health-bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: var(--sunken); gap: 2px; }
+.ops-health-bar i { display: block; height: 100%; min-width: 6px; transition: flex-grow .6s var(--ease); }
+.ops-health-bar .h-normal { background: var(--ok); } .ops-health-bar .h-warning { background: var(--warn); }
+.ops-health-bar .h-critical { background: var(--danger); } .ops-health-bar .h-unknown { background: var(--unknown); }
+.ops-health-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: .8rem; color: var(--muted); }
+.ops-health-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.ops-health-legend b { color: var(--text-2); font-variant-numeric: tabular-nums; }
+.ops-health-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+.ops-chart-note { margin: 8px 0 0; }
+
+/* Reports: export cards */
+.ops-export-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.ops-export { display: flex; flex-direction: column; gap: 10px; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.ops-export:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+.ops-export-top { display: flex; align-items: flex-start; gap: 12px; }
+.ops-export-icon { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; font-size: 1rem;
+  background: var(--accent-soft); color: var(--accent-ink); }
+.ops-export h2 { font-size: 1rem; }
+.ops-export p { margin: 2px 0 0; }
+.ops-export .btn { margin-top: auto; align-self: flex-start; }
+
+/* ---------------------------------------------------------------- sign-in: split screen */
+.ops-login { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(400px, .92fr); background: var(--bg); }
+.ops-login-scope { position: relative; overflow: hidden; isolation: isolate; color: #e8ecff; padding: 44px 52px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
+  background:
+    radial-gradient(90% 70% at 30% 35%, #1d1a5c 0%, rgba(29,26,92,0) 60%),
+    radial-gradient(70% 60% at 85% 90%, #0f2a55 0%, rgba(15,42,85,0) 65%),
+    linear-gradient(160deg, #0b0a24 0%, #06060f 55%, #020308 100%); }
+/* eyepiece: soft vignette + faint reticle ring */
+.ops-login-scope::before { content: ""; position: absolute; z-index: 0; left: 50%; top: 46%; width: min(92vh, 92%); aspect-ratio: 1; transform: translate(-50%, -50%);
+  border-radius: 50%; border: 1px solid rgba(155,231,255,.10); box-shadow: inset 0 0 0 28px rgba(155,231,255,.018), 0 0 120px rgba(95,212,255,.06); pointer-events: none; }
+.ops-login-scope::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(circle at 50% 46%, rgba(2,3,8,0) 0 40%, rgba(2,3,8,.5) 66%, rgba(2,3,8,.88) 92%); }
+.ops-nuclei { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.ops-nuclei i { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: calc(var(--s) * .74); border-radius: 50%;
+  rotate: var(--r); opacity: var(--o); filter: blur(var(--b));
+  background: radial-gradient(closest-side, rgba(226,250,255,.95) 0%, rgba(120,222,255,.85) 30%, rgba(48,160,235,.42) 64%, rgba(30,110,200,0) 100%);
+  box-shadow: 0 0 calc(var(--s) * .55) rgba(95,212,255,.28);
+  animation: ops-drift var(--t) ease-in-out var(--dl) infinite alternate; }
+@keyframes ops-drift {
+  from { translate: 0 0; opacity: var(--o); }
+  to { translate: var(--dx) var(--dy); opacity: calc(var(--o) * .72); }
+}
+.ops-login-top, .ops-login-story { position: relative; z-index: 2; }
+.ops-login-top { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: -.01em; font-size: 1.06rem; }
+.ops-login-top small { display: block; font-size: .7rem; font-weight: 600; color: rgba(214,226,255,.62); letter-spacing: .04em; }
+.ops-login .brand-mark { width: 38px; height: 38px; box-shadow: 0 0 0 3px rgba(255,255,255,.07), 0 0 26px rgba(95,212,255,.45); }
+.ops-login .brand-mark i { width: 12px; height: 12px; }
+.ops-login-story { max-width: 520px; }
+.ops-login-story .eyebrow { color: #8fe3ff; }
+.ops-login-tagline { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.7rem, 3.1vw, 2.6rem); line-height: 1.14; letter-spacing: -.01em;
+  margin: 10px 0 18px; color: #f5f6ff; text-wrap: balance; }
+.ops-grades { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+.ops-grades li { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; font-size: .8rem; font-weight: 600;
+  color: #e3e8ff; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(6px); }
+.ops-grades i { width: 8px; height: 8px; border-radius: 50%; }
+.ops-login-foot { font-size: .8rem; color: rgba(214,226,255,.6); margin: 0; max-width: 440px; }
+
+.ops-login-main { display: grid; place-items: center; padding: 40px 28px; position: relative; }
+.ops-login .login-card { width: min(420px, 100%); border-radius: 24px; padding: 32px 30px 26px; gap: 14px; box-shadow: var(--shadow-2); }
+.ops-login .login-card h1 { font-size: 1.9rem; margin: 2px 0 0; }
+.ops-login-intro { margin: 0; color: var(--muted); font-size: .92rem; }
+.ops-login .login-card .btn-primary { margin-top: 4px; }
+.ops-login-fine { margin: 2px 0 0; text-align: center; }
+
+@media (max-width: 900px) {
+  .ops-login { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .ops-login-scope { padding: 22px 20px 60px; gap: 22px; min-height: 250px; }
+  .ops-login-scope::before { width: 120vw; top: 60%; }
+  .ops-login-tagline { font-size: 1.5rem; margin: 6px 0 12px; }
+  .ops-grades { margin-bottom: 0; }
+  .ops-grades li { padding: 4px 10px; font-size: .74rem; }
+  .ops-login-foot { display: none; }
+  .ops-login-main { place-items: start center; padding: 0 14px 28px; margin-top: -36px; z-index: 3; }
+  .ops-login .login-card { padding: 24px 20px 20px; box-shadow: var(--shadow-3); }
+  .ops-live { font-size: .8rem; }
+}

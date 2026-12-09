@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Link, NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { api } from "./api";
 import { useAuth } from "./auth";
+import { useScrolled } from "./components/motion";
 import { Spinner, Toaster, toast } from "./components/ui";
 import AiAnalysis from "./pages/AiAnalysis";
 import Alerts from "./pages/Alerts";
@@ -9,23 +10,33 @@ import CommandCentre from "./pages/CommandCentre";
 import Inventory from "./pages/Inventory";
 import Login from "./pages/Login";
 import ModelResults from "./pages/ModelResults";
-import NucleusPage from "./pages/Nucleus";
+import AccuracyPage from "./pages/nucleus/Accuracy";
+import AnalyzePage from "./pages/nucleus/Analyze";
+import DatasetPage from "./pages/nucleus/Dataset";
+import HomePage from "./pages/nucleus/Home";
+import LabPage from "./pages/nucleus/Lab";
 import Reports from "./pages/Reports";
 import SettingsPage from "./pages/Settings";
 import SeverityWorkspace from "./pages/Severity";
 import Storage from "./pages/Storage";
 
-const NAV = [
-  { to: "/", label: "Command Centre", short: "Home", icon: "◉", primary: true },
-  { to: "/storage", label: "Storage Monitoring", short: "Storage", icon: "❄", primary: true },
-  { to: "/inventory", label: "Cornea Inventory", short: "Inventory", icon: "▤", primary: true },
-  { to: "/alerts", label: "Alerts", short: "Alerts", icon: "⚑", primary: true },
-  { to: "/nucleus", label: "Nucleus Analysis", short: "Nucleus", icon: "✦" },
-  { to: "/ai", label: "PAMR pilot (separate)", short: "PAMR", icon: "◇" },
-  { to: "/results", label: "PAMR pilot results", short: "PAMR results", icon: "▥" },
-  { to: "/severity", label: "PAMR severity labels", short: "PAMR labels", icon: "✎" },
-  { to: "/reports", label: "Reports", short: "Reports", icon: "⇩" },
-  { to: "/settings", label: "Settings & Audit", short: "Settings", icon: "⚙" },
+/** Nucleus severity AI: the main product, always visible. */
+const MAIN = [
+  { to: "/", label: "Home", icon: "◎" },
+  { to: "/analyze", label: "Analyze images", short: "Analyze", icon: "✦", cta: true },
+  { to: "/accuracy", label: "Accuracy", icon: "◔" },
+  { to: "/dataset", label: "Dataset", icon: "▦" },
+  { to: "/lab", label: "Research lab", short: "Lab", icon: "⚗" },
+];
+/** Eye-bank operations: still available, grouped in one menu so they don't compete with the nucleus workflow.
+ *  The earlier PAMR pilot pages are intentionally not linked (routes kept so old links still work). */
+const EYEBANK = [
+  { to: "/operations", label: "Command centre", hint: "Units, tissue and alerts at a glance", icon: "◉" },
+  { to: "/storage", label: "Storage monitoring", hint: "Fridge temperatures", icon: "❄" },
+  { to: "/inventory", label: "Cornea inventory", hint: "Tissue tracking and deadlines", icon: "▤" },
+  { to: "/alerts", label: "Alerts", hint: "Active and past alerts", icon: "⚑" },
+  { to: "/reports", label: "Reports", hint: "Exports", icon: "⇩" },
+  { to: "/settings", label: "Settings & audit", hint: "Accounts, demo data, audit log", icon: "⚙" },
 ];
 
 /** Polls the alert feed; raises in-app toasts and (when permitted) browser notifications while the app is open. */
@@ -59,67 +70,109 @@ function useAlertFeed(enabled: boolean) {
   return active;
 }
 
+function useClickAway(open: boolean, close: () => void) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (!open) return;
+    const on = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) close(); };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    document.addEventListener("mousedown", on);
+    document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("mousedown", on); document.removeEventListener("keydown", key); };
+  }, [open, close]);
+  return ref;
+}
+
+export function BrandMark() { return <span className="brand-mark" aria-hidden><i /></span>; }
+
 export default function App() {
   const { user, checking, signOut } = useAuth();
-  const [moreOpen, setMoreOpen] = useState(false);
+  const [menu, setMenu] = useState<"" | "eyebank" | "user" | "more">("");
   const location = useLocation();
+  const scrolled = useScrolled();
   const activeAlerts = useAlertFeed(!!user);
-  useEffect(() => setMoreOpen(false), [location.pathname]);
+  const close = () => setMenu("");
+  const ebRef = useClickAway(menu === "eyebank", close);
+  const userRef = useClickAway(menu === "user", close);
+  useEffect(() => { setMenu(""); window.scrollTo({ top: 0 }); }, [location.pathname]);
 
   if (checking) return <div className="center-screen"><Spinner label="Connecting to CorneaScope…" /></div>;
   if (!user) return <><Login /><Toaster /></>;
 
-  const navItem = (n: (typeof NAV)[number], compact = false) => (
-    <NavLink key={n.to} to={n.to} end={n.to === "/"} className={({ isActive }) => `nav-item${isActive ? " active" : ""}`}>
+  const ebActive = EYEBANK.some((n) => location.pathname.startsWith(n.to));
+  const main = (n: (typeof MAIN)[number], compact = false) => (
+    <NavLink key={n.to} to={n.to} end={n.to === "/"} className={({ isActive }) => `navlink${n.cta && !compact ? " cta" : ""}${isActive ? " active" : ""}`}>
+      <span className="nav-icon" aria-hidden>{n.icon}</span><span>{compact ? n.short || n.label : n.label}</span>
+    </NavLink>
+  );
+  const ebItem = (n: (typeof EYEBANK)[number]) => (
+    <NavLink key={n.to} to={n.to} className={({ isActive }) => `menu-item${isActive ? " active" : ""}`}>
       <span className="nav-icon" aria-hidden>{n.icon}</span>
-      <span className="nav-label">{compact ? n.short : n.label}</span>
+      <span style={{ flex: 1 }}>{n.label}<small>{n.hint}</small></span>
       {n.to === "/alerts" && activeAlerts > 0 && <span className="nav-count">{activeAlerts}</span>}
     </NavLink>
   );
 
   return <div className="shell">
-    <aside className="sidebar">
-      <div className="brand"><img src="/icons/icon-192.png" alt="" /><div><strong>CorneaScope</strong><small>Research MVP</small></div></div>
-      <nav>{NAV.map((n) => navItem(n))}</nav>
-      <div className="sidebar-foot">
-        <div className="who"><span>{user.username}</span><span className="role">{user.role}</span></div>
-        <button className="btn btn-ghost btn-sm" onClick={signOut}>Sign out</button>
+    <header className={`topnav${scrolled ? " scrolled" : ""}`}>
+      <div className="topnav-inner">
+        <Link to="/" className="brand"><BrandMark /><span>CorneaScope<small>Nucleus severity AI</small></span></Link>
+        <nav className="navlinks" aria-label="Main">{MAIN.map((n) => main(n))}</nav>
+        <div className="nav-right">
+          <div className="menu menu-eyebank" ref={ebRef}>
+            <button className={`navlink${ebActive ? " active" : ""}`} aria-expanded={menu === "eyebank"} onClick={() => setMenu(menu === "eyebank" ? "" : "eyebank")}>
+              Eye bank {activeAlerts > 0 && <span className="nav-count">{activeAlerts}</span>} <span aria-hidden>▾</span>
+            </button>
+            {menu === "eyebank" && <div className="menu-pop"><div className="menu-label">Eye-bank operations</div>{EYEBANK.map(ebItem)}</div>}
+          </div>
+          <div className="menu" ref={userRef}>
+            <button className="avatar" title={`${user.username} (${user.role})`} aria-expanded={menu === "user"} onClick={() => setMenu(menu === "user" ? "" : "user")}>{user.username.slice(0, 1)}</button>
+            {menu === "user" && <div className="menu-pop">
+              <div className="menu-label">Signed in</div>
+              <div className="menu-item" style={{ cursor: "default" }}><span style={{ flex: 1 }}>{user.username}<small>{user.role}</small></span></div>
+              <button className="menu-item" onClick={signOut}><span className="nav-icon" aria-hidden>⎋</span> Sign out</button>
+            </div>}
+          </div>
+        </div>
       </div>
-    </aside>
+    </header>
+    <div className="research-note"><b>Research prototype</b> · not validated for clinical or operational decisions</div>
 
-    <div className="main">
-      <header className="topbar">
-        <div className="topbar-brand"><img src="/icons/icon-192.png" alt="" /><strong>CorneaScope</strong></div>
-        <div className="mvp-flag" title="This software has not been validated">RESEARCH MVP — NOT VALIDATED FOR CLINICAL OR OPERATIONAL RELIANCE</div>
-        <button className="btn btn-ghost btn-sm topbar-signout" onClick={signOut}>{user.username} · Sign out</button>
-      </header>
-      <main className="content">
-        <Routes>
-          <Route path="/" element={<CommandCentre />} />
-          <Route path="/storage" element={<Storage />} />
-          <Route path="/inventory" element={<Inventory />} />
-          <Route path="/alerts" element={<Alerts />} />
-          <Route path="/nucleus" element={<NucleusPage />} />
-          <Route path="/ai" element={<AiAnalysis />} />
-          <Route path="/results" element={<ModelResults />} />
-          <Route path="/severity" element={<SeverityWorkspace />} />
-          <Route path="/reports" element={<Reports />} />
-          <Route path="/settings" element={<SettingsPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </main>
-    </div>
+    <main className="content" key={location.pathname}>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/analyze" element={<AnalyzePage />} />
+        <Route path="/accuracy" element={<AccuracyPage />} />
+        <Route path="/dataset" element={<DatasetPage />} />
+        <Route path="/lab" element={<LabPage />} />
+        <Route path="/nucleus" element={<Navigate to="/analyze" replace />} />
+        <Route path="/operations" element={<CommandCentre />} />
+        <Route path="/storage" element={<Storage />} />
+        <Route path="/inventory" element={<Inventory />} />
+        <Route path="/alerts" element={<Alerts />} />
+        <Route path="/reports" element={<Reports />} />
+        <Route path="/settings" element={<SettingsPage />} />
+        {/* PAMR pilot: hidden from navigation, kept reachable by direct link */}
+        <Route path="/ai" element={<AiAnalysis />} />
+        <Route path="/results" element={<ModelResults />} />
+        <Route path="/severity" element={<SeverityWorkspace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </main>
+    <footer className="app-foot"><span>CorneaScope · Nucleus four-class severity AI (Control · Mild · Moderate · Severe)</span><span>Research use only — not a diagnosis</span></footer>
 
     <nav className="bottom-nav" aria-label="Main">
-      {NAV.filter((n) => n.primary).map((n) => navItem(n, true))}
-      <button className={`nav-item${moreOpen ? " active" : ""}`} onClick={() => setMoreOpen((v) => !v)} aria-expanded={moreOpen}>
-        <span className="nav-icon" aria-hidden>☰</span><span className="nav-label">More</span>
+      {MAIN.slice(0, 4).map((n) => main(n, true))}
+      <button className={`navlink${menu === "more" ? " active" : ""}`} onClick={() => setMenu(menu === "more" ? "" : "more")} aria-expanded={menu === "more"}>
+        <span className="nav-icon" aria-hidden>☰</span><span>More</span>{activeAlerts > 0 && <span className="nav-count">{activeAlerts}</span>}
       </button>
     </nav>
-    {moreOpen && <div className="more-sheet-backdrop" onClick={() => setMoreOpen(false)}>
+    {menu === "more" && <div className="more-sheet-backdrop" onClick={close}>
       <div className="more-sheet" onClick={(e) => e.stopPropagation()}>
-        {NAV.filter((n) => !n.primary).map((n) => navItem(n))}
-        <button className="nav-item" onClick={signOut}><span className="nav-icon">⎋</span><span className="nav-label">Sign out ({user.username})</span></button>
+        {main(MAIN[4])}
+        <div className="menu-label" style={{ padding: "8px 12px 2px", fontSize: ".7rem", color: "var(--faint)", fontWeight: 700, letterSpacing: ".12em" }}>EYE BANK</div>
+        {EYEBANK.map(ebItem)}
+        <button className="menu-item" onClick={signOut}><span className="nav-icon">⎋</span> Sign out ({user.username})</button>
       </div>
     </div>}
     <Toaster />

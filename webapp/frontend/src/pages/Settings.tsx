@@ -3,6 +3,7 @@ import { api } from "../api";
 import { useAuth } from "../auth";
 import { Banner, Card, DemoTag, ErrorBox, Field, fmtTime, Pill, Spinner, Tabs, toast, useAsync } from "../components/ui";
 import type { Settings } from "../types";
+import "../styles/ops.css";
 
 type Tab = "monitoring" | "alerts" | "notifications" | "demo" | "sensor" | "inventory" | "audit" | "system";
 
@@ -59,8 +60,8 @@ export default function SettingsPage() {
     catch (e) { toast(e instanceof Error ? e.message : String(e), "danger"); } finally { setBusy(false); }
   }
 
-  return <div className="page">
-    <div className="page-head"><div><h1>Settings &amp; Audit Log</h1><p className="muted">Changes are validated and recorded in the audit log. Storage temperature limits are configured per unit on the Storage page.</p></div></div>
+  return <div className="page ops">
+    <div className="page-head"><div><div className="eyebrow">Eye bank</div><h1>Settings &amp; audit</h1><p>Every change is validated and audited; temperature limits are set per unit in Storage monitoring.</p></div></div>
     <Tabs value={tab} onChange={setTab} options={[["monitoring", "Monitoring"], ["alerts", "Alert rules"], ["notifications", "Notifications"], ["demo", "Demo mode"], ["sensor", "Sensor adapter"], ["inventory", "Inventory"], ["audit", "Audit log"], ["system", "System"]]} />
     <ErrorBox error={all.error} />
     {!all.data ? <Spinner /> : <>

@@ -2,27 +2,21 @@ import { useEffect, useMemo, useState } from "react";
 import { Bar, BarChart, Cell, ErrorBar, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { api } from "../api";
 import { useAuth } from "../auth";
-import { Banner, Card, download, Empty, ErrorBox, Field, Kpi, Modal, num, pct, Pill, saveBlob, Spinner, Tabs, toCsv, toast, useAsync } from "../components/ui";
+import { Banner, Card, download, Empty, ErrorBox, Field, Kpi, Modal, num, pct, Pill, saveBlob, Spinner, toCsv, toast, useAsync } from "../components/ui";
 import type { NucAiBatch, NucAugmentation, NucBatch, NucImage, NucOverview, NucPipeline, NucPrediction, NucProvisionalBatch, NucResults } from "../types";
 
-type Tab = "overview" | "gallery" | "audit" | "augment" | "preprocess" | "models" | "infer" | "ai" | "severity" | "annotate" | "report" | "readiness";
-const TABS: [Tab, string][] = [
-  ["overview", "1 · Overview"], ["gallery", "2 · Gallery"], ["audit", "3 · Audit"], ["augment", "4 · Augmentation"],
-  ["preprocess", "5 · Preprocessing"], ["models", "6 · Models"], ["infer", "7 · Condition pilot"], ["ai", "8 · Severity AI (4-class)"],
-  ["severity", "9 · Severity (rule-based)"], ["annotate", "10 · Annotation"], ["report", "11 · Report"], ["readiness", "12 · Readiness"],
-];
 // condition colours (pilot) + ordinal severity colours (Control < Mild < Moderate < Severe)
-const COND_COLOR: Record<string, string> = { Control: "#22c55e", Hypo: "#f59e0b", "Hypo+Met": "#a78bfa", Met: "#38bdf8", Mild: "#facc15", Moderate: "#fb923c", Severe: "#ef4444" };
-const SEVERITY = ["Control", "Mild", "Moderate", "Severe"] as const;
-const tip = { background: "#0f2342", border: "1px solid #1e3a5f" };
+export const COND_COLOR: Record<string, string> = { Control: "#0f9f6e", Hypo: "#d99a00", "Hypo+Met": "#8b5cf6", Met: "#2b8fd6", Mild: "#d99a00", Moderate: "#ea6a12", Severe: "#d4264f" };
+export const SEVERITY = ["Control", "Mild", "Moderate", "Severe"] as const;
+export const tip = { background: "#ffffff", border: "1px solid #e7e2d9", borderRadius: 12, boxShadow: "0 8px 24px rgba(28,29,41,.12)", color: "#1c1d29" };
 
-function CondPill({ c }: { c: string }) {
+export function CondPill({ c }: { c: string }) {
   const tone = c === "Control" ? "ok" : c === "Hypo" ? "warn" : c === "Hypo+Met" ? "violet" : c === "Met" ? "blue" : "neutral";
   return <Pill tone={tone}>{c || "—"}</Pill>;
 }
 
 // ------------------------------------------------------------------ 1 overview
-function Overview({ o }: { o: NucOverview }) {
+export function Overview({ o }: { o: NucOverview }) {
   const s = o.summary;
   const counts = Object.entries(s.unique_primary_by_condition || {});
   return <>
@@ -58,7 +52,7 @@ function Overview({ o }: { o: NucOverview }) {
 }
 
 // ------------------------------------------------------------------ 2 gallery
-function Gallery({ onOpen }: { onOpen: (img: NucImage) => void }) {
+export function Gallery({ onOpen }: { onOpen: (img: NucImage) => void }) {
   const [condition, setCondition] = useState("");
   const [scope, setScope] = useState("primary");
   const imgs = useAsync(() => api.nucImages({ scope, condition }), [scope, condition]);
@@ -78,10 +72,10 @@ function Gallery({ onOpen }: { onOpen: (img: NucImage) => void }) {
   </Card>;
 }
 
-function ImageModal({ img, onClose }: { img: NucImage; onClose: () => void }) {
+export function ImageModal({ img, onClose }: { img: NucImage; onClose: () => void }) {
   return <Modal title={img.filename} onClose={onClose} wide>
     <div className="grid-2">
-      <img className="report-img" src={api.nucThumbUrl(img.image_id, 720)} alt={img.filename} />
+      <div className="micro-mat"><img src={api.nucThumbUrl(img.image_id, 720)} alt={img.filename} data-caption={img.filename} /></div>
       <dl className="dl compact">
         <dt>Path</dt><dd className="small break">datasets/{img.relative_path}</dd>
         <dt>Condition</dt><dd><CondPill c={img.condition} /> <span className="small">{img.condition_detail}</span></dd>
@@ -100,7 +94,7 @@ function ImageModal({ img, onClose }: { img: NucImage; onClose: () => void }) {
 }
 
 // ------------------------------------------------------------------ 3 audit
-function Audit({ o }: { o: NucOverview }) {
+export function Audit({ o }: { o: NucOverview }) {
   const dups = useAsync(() => api.nucDuplicates(), []);
   const s = o.summary;
   return <>
@@ -127,7 +121,7 @@ function Audit({ o }: { o: NucOverview }) {
 }
 
 // ------------------------------------------------------------------ 4 augmentation
-function Augmentation() {
+export function Augmentation() {
   const aug = useAsync(() => api.nucAugmentation(), []);
   const [kind, setKind] = useState("experimental_condition");
   const [n, setN] = useState(6);
@@ -159,7 +153,7 @@ function Augmentation() {
 }
 
 // ------------------------------------------------------------------ 5 preprocessing
-function Preprocessing() {
+export function Preprocessing() {
   const imgs = useAsync(() => api.nucImages({ scope: "primary" }), []);
   const [id, setId] = useState("");
   useEffect(() => { if (!id && imgs.data?.length) setId(imgs.data.find((x) => x.model_eligible === "True")?.image_id || imgs.data[0].image_id); }, [imgs.data, id]);
@@ -178,7 +172,7 @@ function Preprocessing() {
 }
 
 // ------------------------------------------------------------------ 6 models
-function Models() {
+export function Models() {
   const res = useAsync(() => api.nucResults(), []);
   if (!res.data) return <Spinner />;
   const r: NucResults = res.data;
@@ -214,7 +208,7 @@ function Models() {
     <div className="grid-2">
       <Card title="Confusion matrix (out-of-fold, repeat seed 42)">
         <table className="table confusion"><thead><tr><th>recorded ↓ / predicted →</th>{labels.map((l) => <th key={l}>{l}</th>)}</tr></thead>
-          <tbody>{cm.map((row, i) => <tr key={i}><th>{labels[i]}</th>{row.map((v, j) => <td key={j} style={{ background: i === j ? "rgba(45,212,191,.25)" : v ? "rgba(239,68,68,.15)" : undefined }}>{v}</td>)}</tr>)}</tbody></table>
+          <tbody>{cm.map((row, i) => <tr key={i}><th>{labels[i]}</th>{row.map((v, j) => <td key={j} style={{ background: i === j ? "rgba(15,159,110,.16)" : v ? "rgba(212,38,79,.10)" : undefined }}>{v}</td>)}</tr>)}</tbody></table>
       </Card>
       <Card title="Per-class performance (out-of-fold, seed 42)">
         <table className="table"><thead><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>n</th><th>ROC-AUC</th><th>PR-AUC</th></tr></thead>
@@ -227,12 +221,12 @@ function Models() {
     <Card title="Algorithm comparison — mean outer-fold macro-F1 ± SD">
       <div style={{ height: Math.max(300, rows.length * 20) }}><ResponsiveContainer>
         <BarChart data={rows} layout="vertical" margin={{ left: 10, right: 30, top: 4, bottom: 4 }}>
-          <XAxis type="number" domain={[0, 1]} tick={{ fill: "#94a3b8", fontSize: 11 }} />
-          <YAxis type="category" dataKey="name" width={250} tick={{ fill: "#cbd5e1", fontSize: 11 }} />
+          <XAxis type="number" domain={[0, 1]} tick={{ fill: "#6c6f80", fontSize: 11 }} />
+          <YAxis type="category" dataKey="name" width={250} tick={{ fill: "#3a3c4e", fontSize: 11 }} />
           <Tooltip formatter={(v) => num(Number(v), 3)} contentStyle={tip} />
           <Bar dataKey="f1" isAnimationActive={false}>
-            {rows.map((d) => <Cell key={d.name} fill={d.sel ? "#2dd4bf" : d.base ? "#64748b" : "#38bdf8"} fillOpacity={d.sel ? 1 : 0.7} />)}
-            <ErrorBar dataKey="sd" width={3} stroke="#cbd5e1" />
+            {rows.map((d) => <Cell key={d.name} fill={d.sel ? "#5b4ce0" : d.base ? "#b9b4a8" : "#a99ff0"} fillOpacity={d.sel ? 1 : 0.7} />)}
+            <ErrorBar dataKey="sd" width={3} stroke="#6c6f80" />
           </Bar>
         </BarChart>
       </ResponsiveContainer></div>
@@ -252,34 +246,34 @@ function ProbBars({ p, top }: { p: NucPrediction; top: string }) {
   const data = Object.entries(p.probabilities).map(([k, v]) => ({ k, v }));
   return <div style={{ height: 120 }}><ResponsiveContainer>
     <BarChart data={data} layout="vertical" margin={{ left: 0, right: 44, top: 2, bottom: 2 }}>
-      <XAxis type="number" domain={[0, 1]} hide /><YAxis type="category" dataKey="k" width={70} tick={{ fill: "#cbd5e1", fontSize: 12 }} />
+      <XAxis type="number" domain={[0, 1]} hide /><YAxis type="category" dataKey="k" width={70} tick={{ fill: "#3a3c4e", fontSize: 12 }} />
       <Tooltip formatter={(v) => pct(Number(v))} contentStyle={tip} />
-      <Bar dataKey="v" isAnimationActive={false} label={{ position: "right", fill: "#e2e8f0", fontSize: 12, formatter: (v: unknown) => pct(Number(v)) }}>
+      <Bar dataKey="v" isAnimationActive={false} label={{ position: "right", fill: "#3a3c4e", fontSize: 12, formatter: (v: unknown) => pct(Number(v)) }}>
         {data.map((d) => <Cell key={d.k} fill={COND_COLOR[d.k] || "#64748b"} fillOpacity={d.k === top ? 1 : 0.4} />)}
       </Bar>
     </BarChart></ResponsiveContainer></div>;
 }
 
 // ------------------------------------------------------------------ 8 four-class AI severity (synthetic damage benchmark)
-const SEV_TONE: Record<string, "ok" | "warn" | "danger" | "neutral" | "violet"> = { Control: "ok", Mild: "warn", Moderate: "violet", Severe: "danger" };
-const AI_FEATURES: [string, string][] = [
+export const SEV_TONE: Record<string, string> = { Control: "control", Mild: "mild", Moderate: "moderate", Severe: "severe" };
+export const AI_FEATURES: [string, string][] = [
   ["nuclei_count", "Nuclei segmented"], ["density_scalefree", "Nuclear coverage (scale-free density)"], ["gap_fraction", "Cell-free gap fraction"],
   ["area_cv", "Nuclear area CV (pleomorphism)"], ["irregular_fraction", "Irregular nuclei fraction"], ["bright_small_fraction", "Condensed (pyknotic-like) fraction"],
   ["fragment_ratio", "DAPI fragments per nucleus"], ["spacing_index", "Spacing index"],
 ];
 
-function mdTable(md: string): string[][] {
+export function mdTable(md: string): string[][] {
   return md.split("\n").filter((l) => l.startsWith("|") && !l.includes("---")).map((l) => l.split("|").slice(1, -1).map((c) => c.trim().replace(/\*\*/g, "").replace(/`/g, "")));
 }
 
-function SevBars({ probs }: { probs: Record<string, number> }) {
+export function SevBars({ probs }: { probs: Record<string, number> }) {
   return <div className="stack">{SEVERITY.map((k) =>
     <div key={k} className="prob-row"><span className="small">{k}</span>
       <div className="prob-bar"><i style={{ width: `${Math.round((probs[k] || 0) * 100)}%`, background: COND_COLOR[k] }} /></div>
       <span className="small mono">{pct(probs[k] || 0)}</span></div>)}</div>;
 }
 
-function AiSeverity() {
+export function AiSeverity() {
   const { can } = useAuth();
   const model = useAsync(() => api.nucSeverityAiModel(), []);
   const demo = useAsync(() => api.nucSeverityAiDemo(), []);
@@ -324,7 +318,7 @@ function AiSeverity() {
     <Card title="Per-class F1 and confusion matrix (held-out real parents)">
       <div className="table-wrap"><table className="table"><thead><tr><th>Grade</th>{SEVERITY.map((c) => <th key={c}><Pill tone={SEV_TONE[c]}>{c}</Pill></th>)}</tr></thead><tbody>
         <tr><th>F1</th>{SEVERITY.map((c) => <td key={c} className="mono">{num(cv.pooled.per_class_f1[c])}</td>)}</tr>
-        {(cv.confusion || []).map((r, i) => <tr key={i}><th>true {SEVERITY[i]}</th>{r.map((v, j) => <td key={j} className="mono" style={i === j ? { color: "#22c55e", fontWeight: 700 } : undefined}>{v}</td>)}</tr>)}
+        {(cv.confusion || []).map((r, i) => <tr key={i}><th>true {SEVERITY[i]}</th>{r.map((v, j) => <td key={j} className="mono" style={i === j ? { color: "#0f9f6e", fontWeight: 700 } : undefined}>{v}</td>)}</tr>)}
       </tbody></table></div>
       <p className="muted small">Rows = true grade, columns = predicted grade (out-of-fold, repeat 0).</p>
     </Card>
@@ -370,9 +364,9 @@ function AiSeverity() {
           <div className="btn-row"><strong className="break">{p.filename}</strong></div>
           <div className="btn-row"><Pill tone={SEV_TONE[p.predicted_class]}>{p.predicted_class}</Pill>
             <span className="muted small">confidence {pct(p.confidence)} · expected grade {num(p.expected_grade)} (0 = Control, 3 = Severe)</span></div>
-          {expected[p.filename] && <div className="small">Ground truth: <strong>{expected[p.filename]}</strong> {expected[p.filename].split(" ")[0] === p.predicted_class ? <span style={{ color: "#22c55e" }}>✓ correct</span> : <span style={{ color: "#ef4444" }}>✗</span>}</div>}
+          {expected[p.filename] && <div className="small">Ground truth: <strong>{expected[p.filename]}</strong> {expected[p.filename].split(" ")[0] === p.predicted_class ? <span style={{ color: "#0f9f6e" }}>✓ correct</span> : <span style={{ color: "#d4264f" }}>✗</span>}</div>}
           <SevBars probs={p.probabilities} />
-          {p.warnings.length > 0 && <p className="small" style={{ color: "#facc15" }}>⚠ {p.warnings.join("; ")}</p>}
+          {p.warnings.length > 0 && <p className="small" style={{ color: "#a86f00" }}>⚠ {p.warnings.join("; ")}</p>}
           <dl className="dl compact">{AI_FEATURES.filter(([k]) => p.measured_features[k] !== undefined).map(([k, lbl]) =>
             [<dt key={k + "t"}>{lbl}</dt>, <dd key={k + "d"} className="mono">{Number.isInteger(p.measured_features[k]) ? String(p.measured_features[k]) : num(p.measured_features[k])}</dd>])}</dl>
         </div>
@@ -382,7 +376,7 @@ function AiSeverity() {
 }
 
 // ------------------------------------------------------------------ 9 provisional severity (research-derived)
-const GRADE_TONE: Record<string, "ok" | "warn" | "danger" | "neutral" | "violet"> = { CONTROL: "ok", MILD: "warn", MODERATE: "violet", SEVERE: "danger", INSUFFICIENT_EVIDENCE: "neutral" };
+const GRADE_TONE: Record<string, string> = { CONTROL: "control", MILD: "mild", MODERATE: "moderate", SEVERE: "severe", INSUFFICIENT_EVIDENCE: "neutral" };
 const FEATURE_LABEL: Record<string, string> = {
   nuclei_count: "Nuclei segmented", spacing_index: "Spacing index (NN dist / nuclear diameter)", spacing_cv: "Spacing CV (disorder)",
   gap_fraction: "Cell-free gap fraction", area_cv: "Nuclear area CV (pleomorphism)", irregular_fraction: "Irregular nuclei fraction",
@@ -390,7 +384,7 @@ const FEATURE_LABEL: Record<string, string> = {
   calibrated_nuclear_density_per_mm2: "Nuclear density (/mm², calibrated)", jcs_ecd_band_information_only: "JCS ECD band (information only)",
 };
 
-function ProvisionalSeverity() {
+export function ProvisionalSeverity() {
   const { can } = useAuth();
   const [files, setFiles] = useState<File[]>([]);
   const [pixel, setPixel] = useState("");
@@ -411,7 +405,7 @@ function ProvisionalSeverity() {
   return <>
     <Banner tone="warn" title="Provisional research grading — not expert-validated">
       Grades come from measured DAPI nuclear features (spacing, gaps, pleomorphism, irregularity, condensation, fragmentation) scored against
-      the untreated-control reference. Cell boundaries, hexagonality and junction (ZO-1/PAMR) integrity are NOT measurable from a nuclear stain. Expert-validated severity prediction stays unavailable until expert grades exist. Not a clinical diagnosis.
+      the untreated-control reference. Cell boundaries, hexagonality and cell-junction (ZO-1) integrity are NOT measurable from a nuclear stain. Expert-validated severity prediction stays unavailable until expert grades exist. Not a clinical diagnosis.
     </Banner>
     {can("operator") ? <Card title="Grade images (CONTROL / MILD / MODERATE / SEVERE)">
       <div className="stack">
@@ -450,7 +444,7 @@ function ProvisionalSeverity() {
   </>;
 }
 
-function Inference({ o }: { o: NucOverview }) {
+export function Inference({ o }: { o: NucOverview }) {
   const { can } = useAuth();
   const status = useAsync(() => api.nucModel(), []);
   const h1 = useAsync(() => api.nucImages({ scope: "primary", condition: "H1 (undocumented)" }), []);
@@ -483,7 +477,7 @@ function Inference({ o }: { o: NucOverview }) {
       : <Banner tone="danger" title="Severity prediction unavailable">{o.model.severity_notice} The model below predicts the <strong>experimental condition</strong> an image resembles — not damage severity, not a diagnosis.</Banner>}
     <Card title="Nucleus model status">
       {!s ? <Spinner /> : !s.bundle_present ? <Banner tone="warn" title="No exported Nucleus model">Run scripts/nucleus_benchmark.py and scripts/nucleus_export.py.</Banner> : <>
-        {s.state === "ready" && <Banner tone="ok" title="Nucleus model loaded (CPU)">Loaded in {s.load_seconds}s from exports/nucleus_final_export (SHA-256 verified). Independent of the PAMR model.</Banner>}
+        {s.state === "ready" && <Banner tone="ok" title="Nucleus model loaded (CPU)">Loaded in {s.load_seconds}s from exports/nucleus_final_export (SHA-256 verified).</Banner>}
         {(s.state === "loading" || s.state === "not_loaded") && <Spinner label="Loading the Nucleus model…" />}
         {s.state === "error" && <Banner tone="danger" title="Model unavailable">{s.error}</Banner>}
         <dl className="dl compact">
@@ -536,7 +530,7 @@ function Inference({ o }: { o: NucOverview }) {
 }
 
 // ------------------------------------------------------------------ 8 annotation
-function Annotation() {
+export function Annotation() {
   const { can } = useAuth();
   const imgs = useAsync(() => api.nucImages({ scope: "primary" }), []);
   const anns = useAsync(() => api.nucAnnotations(), []);
@@ -569,7 +563,7 @@ function Annotation() {
     </Card>
     {sel && <Modal title={`Annotate ${sel.filename}`} onClose={() => setSel(null)} wide>
       <div className="grid-2">
-        <img className="report-img" src={api.nucThumbUrl(sel.image_id, 720)} alt={sel.filename} />
+        <div className="micro-mat"><img src={api.nucThumbUrl(sel.image_id, 720)} alt={sel.filename} /></div>
         <div className="stack">
           <p className="small">Recorded condition: <CondPill c={sel.condition} /> {sel.magnification} — context only; it is <strong>not</strong> a severity label.</p>
           <Field label="Severity (required, explicit)"><select value={form.severity_label} onChange={(e) => setForm({ ...form, severity_label: e.target.value })} disabled={!can("operator")}>
@@ -587,7 +581,7 @@ function Annotation() {
 }
 
 // ------------------------------------------------------------------ 9 report
-function Report() {
+export function Report() {
   const res = useAsync(() => api.nucResults(), []);
   const files = res.data?.files || [];
   return <Card title="Downloadable reports and evidence">
@@ -601,7 +595,7 @@ function Report() {
 
 // ------------------------------------------------------------------ 10 readiness
 const STEP_TONE: Record<string, "ok" | "warn" | "danger" | "neutral" | "blue"> = { done: "ok", partial: "warn", blocked: "danger", pending: "neutral", ready_to_load: "blue" };
-function Readiness() {
+export function Readiness() {
   const pipe = useAsync(() => api.nucPipeline(), []);
   const p: NucPipeline | null | undefined = pipe.data;
   if (!p) return <><ErrorBox error={pipe.error} /><Spinner /></>;
@@ -627,48 +621,4 @@ function Readiness() {
       </Card>
     </div>
   </>;
-}
-
-// ------------------------------------------------------------------ page
-export default function NucleusPage() {
-  const [tab, setTab] = useState<Tab>("overview");
-  const [open, setOpen] = useState<NucImage | null>(null);
-  const [enhance, setEnhance] = useState(() => localStorage.getItem("cs:micro-enhance") !== "0");
-  const [zoom, setZoom] = useState<{ src: string; caption: string } | null>(null);
-  const ov = useAsync(() => api.nucOverview(), []);
-  useEffect(() => { localStorage.setItem("cs:micro-enhance", enhance ? "1" : "0"); }, [enhance]);
-  useEffect(() => {
-    if (!zoom) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setZoom(null); };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [zoom]);
-  function onPageClick(e: React.MouseEvent) {
-    const t = e.target as HTMLElement;
-    if (t instanceof HTMLImageElement && (t.closest(".micro-mat") || t.closest(".thumb-row"))) setZoom({ src: t.src, caption: t.dataset.caption || t.alt });
-  }
-  return <div className={`page${enhance ? " micro-enhance" : ""}`} onClick={onPageClick}>
-    <div className="page-head"><div><h1>Nucleus Analysis</h1>
-      <p className="muted">Nucleus (DAPI) workflow: original images → dataset audit → rotation &amp; augmentation → preprocessing → algorithm comparison → validated model → inference → report. Independent of PAMR.</p></div>
-      <label className="micro-toggle" title="Display-only brightness/contrast boost for dark DAPI micrographs. The model always sees the raw pixels."><input type="checkbox" checked={enhance} onChange={(e) => setEnhance(e.target.checked)} /> Enhance micrograph display</label></div>
-    <Tabs value={tab} onChange={setTab} options={TABS} />
-    <ErrorBox error={ov.error} />
-    {!ov.data ? <Spinner /> : !ov.data.available ? <Banner tone="warn" title="Nucleus dataset not audited yet">Run scripts/nucleus_audit.py.</Banner> : <>
-      {tab === "overview" && <Overview o={ov.data} />}
-      {tab === "gallery" && <Gallery onOpen={setOpen} />}
-      {tab === "audit" && <Audit o={ov.data} />}
-      {tab === "augment" && <Augmentation />}
-      {tab === "preprocess" && <Preprocessing />}
-      {tab === "models" && <Models />}
-      {tab === "infer" && <Inference o={ov.data} />}
-      {tab === "ai" && <AiSeverity />}
-      {tab === "severity" && <ProvisionalSeverity />}
-      {tab === "annotate" && <Annotation />}
-      {tab === "report" && <Report />}
-      {tab === "readiness" && <Readiness />}
-    </>}
-    {open && <ImageModal img={open} onClose={() => setOpen(null)} />}
-    {zoom && <div className="lightbox" role="dialog" aria-label="Enlarged micrograph" onClick={(e) => { e.stopPropagation(); setZoom(null); }}>
-      <div><img src={zoom.src} alt={zoom.caption} /><p>{zoom.caption} · click or Esc to close</p></div></div>}
-  </div>;
 }

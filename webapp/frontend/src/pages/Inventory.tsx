@@ -6,6 +6,7 @@ import {
   toast, toLocalInput, useAsync,
 } from "../components/ui";
 import type { Item, Settings, Unit } from "../types";
+import "../styles/ops.css";
 
 function DeadlineCell({ item }: { item: Item }) {
   if (!item.deadline_utc) return <span className="muted">not set</span>;
@@ -106,10 +107,10 @@ export default function Inventory() {
   const units = useAsync(() => api.units(), []);
   const settings = useAsync(() => api.settings(), []);
 
-  return <div className="page">
+  return <div className="page ops">
     <div className="page-head">
-      <div><h1>Cornea Inventory</h1><p className="muted">Pseudonymous tracking of corneal tissue and other cold-stored items. Deadlines and review rules come from your authorised protocol.</p></div>
-      <div className="btn-row">
+      <div><div className="eyebrow">Eye bank</div><h1>Cornea inventory</h1><p>Pseudonymous tracking of corneal tissue and other cold-stored items, with deadlines from your authorised protocol.</p></div>
+      <div className="ops-head-actions">
         <button className="btn btn-ghost" onClick={() => download(api.inventoryExportUrl(filters), "inventory_export.csv").catch((e) => toast(e.message, "danger"))}>⇩ Export CSV</button>
         {can("operator") && <button className="btn btn-primary" onClick={() => setCreating(true)}>+ Register item</button>}
       </div>
