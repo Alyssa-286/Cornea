@@ -1,0 +1,3781 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>CorneaScope consolidated report</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+@page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+body { font: 10pt/1.45 "Segoe UI", Calibri, Arial, sans-serif; color: #1b2a3a; }
+h1 { font: 700 20pt/1.2 Cambria, Georgia, serif; margin: 0 0 10pt; color: #0b1f33; }
+h1 .part { font: 600 10pt Calibri, Arial, sans-serif; color: #2f6fe4; letter-spacing: .08em; text-transform: uppercase; }
+h2 { font: 700 14pt/1.25 Cambria, Georgia, serif; margin: 16pt 0 6pt; color: #0b1f33; break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.3pt; }
+th, td { border: 1px solid #d5dce6; padding: 3pt 5pt; vertical-align: top; text-align: left; overflow-wrap: anywhere; }
+th { background: #eef3fb; }
+tr { break-inside: avoid; }
+img { max-width: 100%; max-height: 205mm; display: block; margin: 8pt auto 2pt; break-inside: avoid; }
+p:has(> img) { break-inside: avoid; }
+pre { background: #f4f6f9; padding: 6pt 8pt; font-size: 7.6pt; white-space: pre-wrap; overflow-wrap: anywhere; break-inside: avoid; }
+code { font-family: Consolas, "Courier New", monospace; font-size: .92em; }
+blockquote { margin: 8pt 0; padding: 6pt 10pt; background: #fbf5ea; border-radius: 4pt; }
+.doc { break-before: page; }
+.src { color: #8a96a6; font-size: 8pt; margin-top: 14pt; }
+.cover { height: 255mm; display: flex; flex-direction: column; justify-content: center; }
+.cover h1 { font-size: 34pt; }
+.cover .sub { font: 15pt/1.4 Cambria, Georgia, serif; color: #33475e; margin-bottom: 18pt; }
+.cover .warn { background: #fbf5ea; color: #7a4d0b; padding: 8pt 12pt; border-radius: 4pt; font-weight: 600; }
+.cover .meta { color: #5b6878; margin-top: 18pt; }
+.toc { break-before: page; } .toc ol { list-style: none; padding: 0; }
+.toc li { display: flex; justify-content: space-between; border-bottom: 1px dotted #c5ccd6; padding: 5pt 0; font-size: 11pt; }
+.toc a { color: #1b2a3a; text-decoration: none; } .toc a span { color: #2f6fe4; font-weight: 600; margin-right: 6pt; }
+.toc .file { color: #8a96a6; font-size: 8.5pt; }
+a { color: #2f6fe4; }
+.katex-display { margin: 6pt 0; font-size: .92em; max-width: 100%; }
+</style></head><body>
+<div class="cover">
+  <h1>CorneaScope</h1>
+  <div class="sub">Nucleus-based corneal endothelial severity assessment<br>Consolidated technical documentation — all reports, figures and evidence</div>
+  <div class="warn">Provisional research grading (CONTROL · MILD · MODERATE · SEVERE). Not expert-validated, not a clinical diagnosis.
+  The Control/Hypo/Hypo+Met/Met condition pilot is not a severity model.</div>
+  <div class="meta">Repository Alyssa-286/Cornea · branch feature/nucleus-severity-readiness · documentation commit 4b5572e (based on c355d48)<br>
+  Prepared 6 November 2026 · 12 parts · figures from reports/FINAL_VISUALS/</div>
+</div>
+<div class="toc"><h1>Contents</h1><ol><li><a href="#part-1"><span>Part 1</span> Complete technical report</a><span class="file">FINAL_CORNEASCOPE_COMPLETE_TECHNICAL_REPORT.md</span></li><li><a href="#part-2"><span>Part 2</span> Implementation audit</a><span class="file">FINAL_CORNEASCOPE_IMPLEMENTATION_AUDIT.md</span></li><li><a href="#part-3"><span>Part 3</span> Research background and literature</a><span class="file">FINAL_RESEARCH_BACKGROUND_AND_LITERATURE.md</span></li><li><a href="#part-4"><span>Part 4</span> Nucleus dataset profile</a><span class="file">FINAL_NUCLEUS_DATASET_PROFILE.md</span></li><li><a href="#part-5"><span>Part 5</span> Severity grading algorithm</a><span class="file">FINAL_SEVERITY_ALGORITHM_EXPLANATION.md</span></li><li><a href="#part-6"><span>Part 6</span> Feature engineering</a><span class="file">FINAL_FEATURE_ENGINEERING_ANALYSIS.md</span></li><li><a href="#part-7"><span>Part 7</span> Algorithm and model comparison</a><span class="file">FINAL_ALGORITHM_AND_MODEL_COMPARISON.md</span></li><li><a href="#part-8"><span>Part 8</span> Results</a><span class="file">FINAL_RESULTS_AND_PERFORMANCE_ANALYSIS.md</span></li><li><a href="#part-9"><span>Part 9</span> Website implementation and verification</a><span class="file">FINAL_WEBSITE_IMPLEMENTATION_AND_VERIFICATION.md</span></li><li><a href="#part-10"><span>Part 10</span> Limitations and failure analysis</a><span class="file">FINAL_LIMITATIONS_AND_FAILURE_ANALYSIS.md</span></li><li><a href="#part-11"><span>Part 11</span> Completed and pending work</a><span class="file">FINAL_COMPLETED_AND_PENDING_WORK.md</span></li><li><a href="#part-12"><span>Part 12</span> Appendix — visual evidence index</a><span class="file">FINAL_VISUALS/README.md</span></li></ol>
+<p class="src">Part 1 summarises the whole project; Parts 2–11 are the detailed reports it refers to; Part 12 indexes every figure with its caption and source.
+Links between parts are clickable.</p></div>
+<section class="doc" id="part-1"><h1 class="doc-title"><span class="part">Part 1</span><br>CorneaScope — Nucleus-based corneal endothelial severity assessment: complete technical report</h1>
+<p>Repository <code>Alyssa-286/Cornea</code>, branch <code>feature/nucleus-severity-readiness</code>, HEAD <code>c355d48</code> (2026-11-06), in sync with
+<code>origin</code>. Prepared 2026-11-06 from an audit of the code, data, outputs, a fresh test run and the running application.
+Companion documents (same folder): implementation audit, research background, dataset profile, algorithm explanation,
+feature engineering, algorithm comparison, results, website verification, limitations, completed/pending work.
+Visual evidence: <code>reports/FINAL_VISUALS/</code> (index: <code>FINAL_VISUALS/README.md</code>).</p>
+<hr />
+<h2>1. Executive summary</h2>
+<ul>
+<li><strong>Goal.</strong> Grade corneal endothelial damage from microscopy images as CONTROL · MILD · MODERATE · SEVERE.</li>
+<li><strong>Built.</strong> A complete, reproducible pipeline: DAPI nuclear segmentation → seven scale-free nuclear indicators → robust
+  comparison with untreated controls → point-based <strong>provisional</strong> grade with confidence, rationale and evidence status →
+  served by CorneaScope (FastAPI + React) in a "Severity (provisional)" tab.</li>
+<li><strong>Result on 81 unique images:</strong> CONTROL 72 · MILD 5 (all low confidence 0.42) · MODERATE 0 · SEVERE 0 ·
+  INSUFFICIENT_EVIDENCE 4. Re-run today: identical.</li>
+<li><strong>Not validated.</strong> No expert has graded any image (0/81), so <strong>no severity accuracy exists</strong>. Cut-offs are
+  project-specific.</li>
+<li><strong>Separate experiment.</strong> An experimental-condition pilot (Control/Hypo/Hypo+Met/Met) reached grouped-CV macro-F1
+  0.676 ± 0.216 (DINOv2 + handcrafted, logistic regression). It is <strong>not</strong> a severity result.</li>
+<li><strong>Key finding.</strong> The DAPI-only exports carry almost no nuclear damage signal relative to the untreated reference; the
+  lab's damage readout (PAMR/ZO-1 junctions) is in channels these files do not contain.</li>
+<li><strong>Next action.</strong> Mam grades the 81 images in the annotation workbook (and states whether nuclear signs are an
+  acceptable basis), plus cornea IDs.</li>
+<li><strong>Tests.</strong> Research 89 passed, backend 90 passed, frontend typecheck + build clean.</li>
+</ul>
+<h2>2. Research motivation</h2>
+<p>Endothelial cells keep the cornea clear and barely regenerate (Joyce 2003). Storage and treatment stress (hypothermia,
+metformin) may injure them. A consistent, explainable four-level grade would let the lab compare conditions and
+interventions objectively and at scale.</p>
+<h2>3. Problem definition</h2>
+<p>Given one DAPI image of ex-vivo corneal endothelium, output a grade in {CONTROL, MILD, MODERATE, SEVERE} or
+INSUFFICIENT_EVIDENCE, with the measurements and reasons behind it, without claiming more than the image supports.
+Four related tasks must be kept apart (details: research background §3): condition classification (exists, pilot),
+morphological damage assessment (exists, provisional), clinical grading (information only), expert-validated severity
+classification (blocked).</p>
+<h2>4. Scientific background</h2>
+<p>Damage shows as cell loss, enlargement, polymegathism, pleomorphism, junction disruption, nuclear condensation and
+fragmentation, and bare areas. ZO-1 and phalloidin reveal borders and junctions; DAPI shows nuclei only. DAPI can give
+count/density (if calibrated), spacing, gaps, nuclear size variability, irregularity, condensation and fragments. It
+cannot give cell area, hexagonality, junction integrity or viability. → <code>FINAL_RESEARCH_BACKGROUND_AND_LITERATURE.md</code>.</p>
+<h2>5. Literature review</h2>
+<p>Published: JCS ECD bands (Kinoshita 2014: ≥ 2000 / 1000–2000 / 500–1000 / &lt; 500 cells/mm²); CEE-System grades I–V from
+density + Xin-Value (Li 2025, needs cell borders); Hoechst-based nuclear ECD (Ninotta 2026); apoptotic condensation and
+fragmentation (Cho 1999); hypothermic damage is junctional in this lab's model (Thanuja 2021); the lab's PAMR/ZO-1
+four-grade scheme (Shilpashree 2023). <strong>No publication gives nuclear-indicator thresholds for Mild/Moderate/Severe</strong>, so
+ours are project-specific. Full table with DOIs: research background §4.</p>
+<h2>6. Dataset description</h2>
+<p>89 primary files → <strong>81 unique</strong> (8 byte-identical copies removed; 17 exact-duplicate groups; 21 near-duplicate groups).
+Conditions: Control 11, Hypo 8, Hypo+Met 16, Met 29, H1 (undocumented) 17. Magnification: 63X 46, 40X 32, 10X 1, 20X 1,
+unknown 1. 77 are 1024 × 1024 RGB JPEG; 4 non-standard. Pixel size known for H1 only (17). 0 expert labels, 0 cornea IDs.</p>
+<p><img alt="By magnification" src="file:///E:/cornea/reports/FINAL_VISUALS/charts/dataset_by_magnification.png" />
+<img alt="By condition" src="file:///E:/cornea/reports/FINAL_VISUALS/charts/dataset_by_condition.png" /></p>
+<h2>7. Dataset quality audit</h2>
+<p>DAPI-only (R/G p99 ≤ 26, B 75–253). Controls are all 40X from one acquisition group; treated images mostly 63X →
+<strong>acquisition confound</strong>. Visual issues: out-of-focus regions, dense blurry H1 40X fields, coarse-chromatin 63X nuclei,
+tissue edges at 10X. → <code>FINAL_NUCLEUS_DATASET_PROFILE.md</code>.</p>
+<p><img alt="Eligibility" src="file:///E:/cornea/reports/FINAL_VISUALS/charts/dataset_eligibility.png" /></p>
+<h2>8. Preprocessing</h2>
+<p>Blue channel / 255 → Gaussian background (σ = 50) subtracted, clipped at 0 → square-root intensity compression.
+Rotation/augmentation exists only for the condition-pilot training folds, not for grading.</p>
+<h2>9. Segmentation</h2>
+<p>Two-pass, scale-adaptive: pass 1 (σ = 3, closing r = 3, Otsu) estimates the typical nuclear area (area-weighted median,
+capped by distance-transform peaks) → diameter d; pass 2 smooths with σ = max(1.5, d/12), Otsu, closes with
+r = max(1, round(d/10)), fills holes, opens; small objects (&lt; 0.25 A) are counted as fragments and removed; nuclei are split by
+marker watershed on the smoothed distance transform (peaks ≥ 0.6 d apart, height ≥ 0.12 d).</p>
+<p><img alt="Segmentation workflow" src="file:///E:/cornea/reports/FINAL_VISUALS/algorithm/segmentation_workflow.png" />
+<img alt="Steps on a control image" src="file:///E:/cornea/reports/FINAL_VISUALS/segmentation/steps_Nuc_c_40x_1.png" /></p>
+<p><em>Real intermediate arrays for <code>Nucleus/Control/40x/Nuc_c_40x_1.jpg</code> (d = 45.7 px, 117 nuclei). The dim right half shows
+the missed-dim-nuclei failure mode.</em> Further examples: <code>steps_Nuc_MET7_63X_11.png</code>, <code>steps_Nuc_H1_63X_1.png</code>.</p>
+<h2>10. Feature engineering</h2>
+<p>Graded (scale-free): spacing index, spacing CV, gap fraction, nuclear area CV, irregular fraction (solidity &lt; 0.85),
+condensed fraction (&lt; 0.5 × median area and &gt; 1.5 × median intensity), fragment ratio. Reported only: focus, saturation,
+foreground fraction, calibrated density, nuclear area in µm², JCS band. → <code>FINAL_FEATURE_ENGINEERING_ANALYSIS.md</code>.</p>
+<p><img alt="Feature workflow" src="file:///E:/cornea/reports/FINAL_VISUALS/algorithm/feature_extraction_workflow.png" /></p>
+<h2>11. Provisional grading algorithm</h2>
+<p>Reference = 11 untreated Controls (leave-one-out for Controls). Robust z per indicator; z &gt; 2 → 1 point, z &gt; 4 → 2 points;
+sum 0–1 CONTROL, 2–4 MILD, 5–7 MODERATE, ≥ 8 SEVERE. Insufficient evidence for non-standard exports, &lt; 15 nuclei,
+median nuclear area &lt; 40 px, unreadable files. → <code>FINAL_SEVERITY_ALGORITHM_EXPLANATION.md</code>.</p>
+<h2>12. Mathematical formulation</h2>
+<div class="arithmatex">\[s_k=\max\!\big(1.4826\,\mathrm{median}|v-\mu_k|,\ \max(0.1|\mu_k|, m_k)\big)\]</div>
+<div class="arithmatex">\[z_k=\frac{x_k-\mu_k}{s_k}\]</div>
+<div class="arithmatex">\[P=\sum_k \big[\mathbb 1(z_k&gt;2)+\mathbb 1(z_k&gt;4)\big]\]</div>
+<p><span class="arithmatex">\(m\)</span> = 0.01 (gap), 0.02 (condensed, fragments), 0.001 otherwise. Confidence <span class="arithmatex">\(c=\min(0.9,\,0.35+0.15\min_b|P-b|)\)</span>,
+<span class="arithmatex">\(b\in\{1.5,4.5,7.5\}\)</span>, capped 0.45 if N &lt; 30, 0.30 if insufficient. Likelihoods: softmax of <span class="arithmatex">\(-(P-c_g)^2/4.5\)</span> with
+<span class="arithmatex">\(c=(0,3,6,9.5)\)</span> — not calibrated.</p>
+<p>Worked example <code>Nuc_MET7_63X_11.jpg</code>: area CV 0.591 (z +2.21, +1), fragment ratio 0.304 (z +2.71, +1), others ≤ 0.14 →
+P = 2 → <strong>MILD</strong>, confidence 0.42, likelihoods 0.331 / 0.645 / 0.023 / 0.000. Its overlay shows split kidney-shaped
+nuclei, so the grade may be a segmentation artefact.</p>
+<p><img alt="Grading workflow" src="file:///E:/cornea/reports/FINAL_VISUALS/algorithm/reference_and_grading_workflow.png" />
+<img alt="Decision flowchart" src="file:///E:/cornea/reports/FINAL_VISUALS/algorithm/severity_decision_flowchart.png" /></p>
+<h2>13. Architecture</h2>
+<p><img alt="Current architecture" src="file:///E:/cornea/reports/FINAL_VISUALS/architecture/current_system_architecture.png" /></p>
+<p><em>Current implemented system. Green = implemented and tested; amber dashed = implemented, partially tested (rule engine
+cut-offs, result display, importer); grey dashed = FUTURE (expert grades, group-aware training, validated model,
+agreement study). Mermaid source: <code>architecture/current_system_architecture.mmd</code>.</em></p>
+<p><img alt="Future architecture" src="file:///E:/cornea/reports/FINAL_VISUALS/architecture/future_validated_architecture.png" /></p>
+<p><em>FUTURE / NOT YET IMPLEMENTED target architecture.</em></p>
+<h2>14. End-to-end workflow</h2>
+<p>Batch: <code>scripts/nucleus_provisional_grading.py</code> reads the manifest (81 representatives) and CZI pixel sizes → <code>assess()</code>
+each image → builds the Control reference → <code>grade()</code> → writes CSV, overlays, contact sheets, <code>features.json</code>, <code>index.html</code>.
+Web: upload → <code>/api/nucleus/severity/provisional</code> → <code>NucleusService.provisional_severity()</code> (isolated module + stored
+reference) → JSON + overlay → results card.</p>
+<p><img alt="Browser workflow" src="file:///E:/cornea/reports/FINAL_VISUALS/architecture/browser_workflow.png" /></p>
+<h2>15. Algorithm comparisons</h2>
+<p>Severity: rule-based grading selected; supervised models (classical, frozen deep, fine-tuned CNN, ordinal) are
+implemented but <strong>not run</strong> for severity because there are no labels and two classes have no examples; training on the
+rule's output was rejected as circular. Condition pilot (appendix): 54 candidates under grouped CV; DINOv2+handcrafted
+LogReg 0.676 ± 0.216 selected over linear SVM 0.683 ± 0.190 by the pre-registered tie rule; fine-tuned CNNs 0.28–0.48;
+baselines 0.16–0.22. → <code>FINAL_ALGORITHM_AND_MODEL_COMPARISON.md</code>.</p>
+<h2>16. Results</h2>
+<table>
+<thead>
+<tr>
+<th>Grade</th>
+<th style="text-align: right;">Images</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CONTROL</td>
+<td style="text-align: right;">72</td>
+</tr>
+<tr>
+<td>MILD</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>MODERATE</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>SEVERE</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>INSUFFICIENT_EVIDENCE</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Grade distribution" src="file:///E:/cornea/reports/FINAL_VISUALS/charts/grade_distribution.png" />
+<img alt="Grade by condition" src="file:///E:/cornea/reports/FINAL_VISUALS/charts/grade_by_condition.png" />
+<img alt="Confidence" src="file:///E:/cornea/reports/FINAL_VISUALS/charts/confidence_distribution.png" /></p>
+<p>Per condition, magnification, confidence, MILD/INSUFFICIENT lists, reference table: <code>FINAL_RESULTS_AND_PERFORMANCE_ANALYSIS.md</code>.
+Calibrated density (H1, ≥ 80-nucleus fields): 3,303–5,490 nuclei/mm².</p>
+<h2>17. Result interpretation</h2>
+<ul>
+<li>Almost no nuclear damage signal relative to the untreated reference. Treated groups appear <em>less</em> disordered, which is
+  most plausibly the 40X-vs-63X / session difference, <strong>not</strong> a treatment benefit.</li>
+<li>The 5 MILD candidates have plausible technical explanations (tissue edge, blur, split nuclei) and need expert review.</li>
+<li>No MODERATE/SEVERE exists in this data; none was fabricated.</li>
+</ul>
+<h2>18. Website implementation</h2>
+<p>FastAPI backend + React/TypeScript/Vite frontend; Nucleus page with 11 tabs; tab 8 "Severity (provisional)" uploads
+images, shows overlay, grade, evidence status, confidence, likelihood bars (marked not calibrated), rationale,
+features with z, CSV/JSON export. Tab 7 "Condition pilot" is separate. → <code>FINAL_WEBSITE_IMPLEMENTATION_AND_VERIFICATION.md</code>.</p>
+<p><img alt="Severity tab" src="file:///E:/cornea/reports/FINAL_VISUALS/screenshots/02_severity_tab_before_upload.png" /></p>
+<h2>19. API design</h2>
+<p><code>POST /api/nucleus/severity/provisional</code> (operator; multipart <code>files</code>; optional <code>pixel_size_um</code> 0.01–10) → task,
+evidence_status, validated=false, notice, classes, rubric_version, reference_n, predictions[ {prediction,
+candidate_grade, class_probabilities, probability_note, confidence, measured_features, robust_z, grading_rationale,
+evidence_status, rubric_version, overlay, sha256} ]. <code>POST /api/nucleus/severity/predict</code> → 409 until a validated
+<code>task_id=severity</code> bundle exists. Condition labels can never appear in severity responses.</p>
+<h2>20. Test results (verification matrix)</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Command</th>
+<th>Count</th>
+<th>Result</th>
+<th>Proves</th>
+<th>Does not prove</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Research suite</td>
+<td><code>.\.venv_app\Scripts\python.exe -m pytest -q tests</code></td>
+<td>89</td>
+<td><strong>89 passed</strong> (79 s)</td>
+<td>data/manifest logic, pipeline, importer, grader behaviour on synthetic images</td>
+<td>segmentation accuracy on real nuclei; clinical validity</td>
+</tr>
+<tr>
+<td>↳ <code>test_nucleus_severity_rules.py</code></td>
+<td></td>
+<td>5</td>
+<td>passed</td>
+<td>disc counting; density only with pixel size; simulated cell loss raises grade; blank → insufficient; no condition labels</td>
+<td>that cut-offs match an expert</td>
+</tr>
+<tr>
+<td>↳ <code>test_nucleus_annotation_import.py</code></td>
+<td></td>
+<td>7</td>
+<td>passed</td>
+<td>workbook validation and import incl. synthetic end-to-end severity path</td>
+<td>that Mam's real file will import (not yet returned)</td>
+</tr>
+<tr>
+<td>↳ <code>test_nucleus.py</code>, <code>test_nucleus_pipeline.py</code></td>
+<td></td>
+<td>28 + 35</td>
+<td>passed</td>
+<td>audit, augmentation, folds, leakage, export</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Backend suite</td>
+<td><code>cd webapp\backend; ..\..\.venv_app\Scripts\python.exe -m pytest -q</code></td>
+<td>90</td>
+<td><strong>90 passed</strong> (181 s)</td>
+<td>API auth/CSRF, routing, storage, alerts</td>
+<td>browser rendering</td>
+</tr>
+<tr>
+<td>↳ <code>test_nucleus_provisional_severity.py</code></td>
+<td></td>
+<td>3</td>
+<td>passed</td>
+<td>response schema and vocabulary; files required; validated route stays 409; operator role required</td>
+<td>grade correctness</td>
+</tr>
+<tr>
+<td>↳ <code>test_nucleus_severity_routing.py</code></td>
+<td></td>
+<td>3</td>
+<td>passed</td>
+<td>a severity bundle enables the route; wrong class order / condition bundle keeps it gated</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td><code>npm run typecheck</code>; <code>npm run build</code></td>
+<td>—</td>
+<td>clean; 613 modules built</td>
+<td>type safety, build</td>
+<td>runtime behaviour</td>
+</tr>
+<tr>
+<td>Grader reproducibility</td>
+<td>in-memory re-run vs CSV</td>
+<td>81</td>
+<td>0 mismatches</td>
+<td>determinism</td>
+<td>correctness</td>
+</tr>
+<tr>
+<td>Browser integration</td>
+<td><code>python scripts\final_visuals_screenshots.py</code> (throwaway :8001)</td>
+<td>4 uploads + 1 API call</td>
+<td>CONTROL, MILD, INSUFFICIENT rendered; batch of 3; <code>/severity/predict</code> 409</td>
+<td>real file-input → API → UI path</td>
+<td>OS file dialog itself; other browsers</td>
+</tr>
+<tr>
+<td>Export integrity</td>
+<td><code>sha256sum exports/nucleus_final_export.zip</code></td>
+<td>1</td>
+<td>matches stored hash</td>
+<td>condition bundle unchanged</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Logs: <code>reports/FINAL_VISUALS/test_logs/</code>.</p>
+<h2>21. Visual evidence</h2>
+<p>Index with captions, types and sources: <code>reports/FINAL_VISUALS/README.md</code> (architecture, algorithm, segmentation,
+grading examples, charts, screenshots, roadmap).</p>
+<p><img alt="Grading examples" src="file:///E:/cornea/reports/FINAL_VISUALS/grading/example_control_Nuc_c_40x_1.png" />
+<img alt="Insufficient" src="file:///E:/cornea/reports/FINAL_VISUALS/grading/example_insufficient_evidence_Nuc_H7_MET7_63X_1.png" /></p>
+<h2>22. Limitations</h2>
+<p>DAPI-only; no borders, no ZO-1/PAMR; no expert labels; no MODERATE/SEVERE; no cornea IDs; acquisition confound;
+calibration for 17/81; segmentation split/merge/miss errors; project-specific cut-offs; heuristic confidence.
+→ <code>FINAL_LIMITATIONS_AND_FAILURE_ANALYSIS.md</code>.</p>
+<h2>23. Completed work</h2>
+<p>See <code>FINAL_COMPLETED_AND_PENDING_WORK.md</code> §A: audit, segmentation, features, provisional grades, review pack, API, UI,
+annotation workbook/importer, condition pilot on HPC, tests, documentation.</p>
+<h2>24. Outstanding work</h2>
+<p>§B–C of the same file. P0: Mam's grades, decision on grading basis, cornea IDs.</p>
+<h2>25. Future roadmap</h2>
+<p><img alt="Roadmap" src="file:///E:/cornea/reports/FINAL_VISUALS/roadmap/development_roadmap.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Milestones / deliverables</th>
+<th>Depends on</th>
+<th>Tests / acceptance criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Current provisional system</td>
+<td>grader, CSV, review pack, API, UI (<strong>done</strong>)</td>
+<td>—</td>
+<td>tests green; reproducible CSV</td>
+</tr>
+<tr>
+<td>2 Mam's expert validation</td>
+<td>81 graded images; basis decision; disagreements recorded; second grader if possible</td>
+<td>workbook</td>
+<td>importer dry-run passes; QWK(rule, Mam) and confusion matrix reported; inter-rater κ</td>
+</tr>
+<tr>
+<td>3 Additional channels</td>
+<td>PAMR / ZO-1 for the same fields; CZI pixel sizes</td>
+<td>lab</td>
+<td>channels registered to DAPI; border segmentation checked visually; cell area, CV, hexagonality computed</td>
+</tr>
+<tr>
+<td>4 Validated four-class dataset</td>
+<td>specimen-level, leakage-safe manifest with all four grades</td>
+<td>2, 3, cornea IDs</td>
+<td>≥ 2 independent corneas per class (more for a credible estimate); validator reports 0 leaks</td>
+</tr>
+<tr>
+<td>5 Model comparison</td>
+<td>rule vs classical vs frozen deep vs CNN vs ordinal, grouped CV by cornea (HPC stages 01–09, <code>task: severity</code>)</td>
+<td>4</td>
+<td>pre-registered metric (QWK / macro-F1), bootstrap CIs, beats rule baseline</td>
+</tr>
+<tr>
+<td>6 Independent evaluation</td>
+<td>held-out corneas never used in selection</td>
+<td>5</td>
+<td>test-set QWK with CI; per-class recall; calibration (ECE)</td>
+</tr>
+<tr>
+<td>7 Production CorneaScope</td>
+<td><code>task_id=severity</code> bundle on <code>/severity/predict</code>; calibrated confidence; provenance and versioning</td>
+<td>6</td>
+<td>route returns predictions only from a validated bundle; monitoring; documented model card</td>
+</tr>
+</tbody>
+</table>
+<h2>26. Reproducibility commands (PowerShell, from <code>E:\cornea</code>)</h2>
+<pre><code class="language-powershell"># 1 environment (existing venv)
+.\.venv_app\Scripts\Activate.ps1
+# 2-3 provisional grading → CSV, overlays, review HTML, features.json (overwrites those outputs)
+.\.venv_app\Scripts\python.exe scripts\nucleus_czi_metadata.py
+.\.venv_app\Scripts\python.exe scripts\nucleus_provisional_grading.py
+# 4 open the visual review
+start reports\NUCLEUS_SEVERITY_VISUAL_REVIEW\index.html
+# 5-6 backend serving the built frontend (port 8000)
+cd webapp\frontend; npm run build; cd ..\..
+.\.venv_app\Scripts\python.exe -m uvicorn corneascope_server.main:create_app --factory --app-dir webapp\backend --host 127.0.0.1 --port 8000
+# (frontend dev server alternative: cd webapp\frontend; npm run dev)
+# 7 research tests
+.\.venv_app\Scripts\python.exe -m pytest -q tests
+# 8 backend tests
+cd webapp\backend; ..\..\.venv_app\Scripts\python.exe -m pytest -q; cd ..\..
+# 9 frontend typecheck and build
+cd webapp\frontend; npm run typecheck; npm run build; cd ..\..
+# 10 upload test: browser → Nucleus Analysis → 8 · Severity (provisional) → Upload DAPI image(s) → Grade
+#    scripted (throwaway instance on 8001 must be running): python scripts\final_visuals_screenshots.py
+# 11 documentation visuals
+.\.venv_app\Scripts\python.exe scripts\final_visuals_data.py
+.\.venv_app\Scripts\python.exe scripts\final_visuals_diagrams.py
+# after Mam returns the workbook
+.\.venv_app\Scripts\python.exe scripts\nucleus_import_annotations.py &lt;returned.xlsx&gt; --dry-run
+</code></pre>
+<h2>27. References</h2>
+<p>Kinoshita S et al., Nippon Ganka Gakkai Zasshi 2014, PMID 24640787 · Li D et al., npj Digit Med 2025,
+doi:10.1038/s41746-025-02239-0 · Shimazaki J et al., Br J Ophthalmol 1996;80:69, doi:10.1136/bjo.80.1.69 · Sierra JS et
+al., Biomed Opt Express 2023, doi:10.1364/BOE.477495 · McMullen AJ et al., Transl Vis Sci Technol 2024,
+doi:10.1167/tvst.13.11.27 · Ninotta S et al., Sci Rep 2026, doi:10.1038/s41598-026-35103-6 · Sagnial T et al., Sci Rep
+2025, doi:10.1038/s41598-025-91512-z · Cho KS et al., IOVS 1999, PMID 10102288 · Thanuja MY et al., J Ocul Pharmacol Ther
+2021, doi:10.1089/jop.2021.0036 · Shilpashree PS et al., J Ocul Pharmacol Ther 2023, doi:10.1089/jop.2022.0154 · Benetz BAM
+et al., TVST 2024, doi:10.1167/tvst.13.8.40 · Rouhbakhshzaeri M et al., JCRS 2019, PMID 30527441 · Lee BJ et al., IOVS 2026,
+PMID 41789845 · Joyce NC, Prog Retin Eye Res 2003 · Oquab M et al. (DINOv2) · Cao W et al. (CORAL) · Shi X et al. (CORN) ·
+Tejani AS et al. (CLAIM 2024), doi:10.1148/ryai.240300 · full verified list: <code>reports/nucleus_literature_references.csv</code>.</p>
+<h2>28. Appendices</h2>
+<ul>
+<li>A. Condition pilot (not severity): <code>FINAL_ALGORITHM_AND_MODEL_COMPARISON.md</code> Appendix A;
+  <code>NUCLEUS_HPC_DEMO_RESULTS_2026-11-06.md</code>.</li>
+<li>B. Grading protocol: <code>docs/NUCLEUS_SEVERITY_GRADING_PROTOCOL.md</code>.</li>
+<li>C. Earlier reports: <code>NUCLEUS_SEVERITY_MASTER_HANDOFF_2026-11-06.md</code>, <code>NUCLEUS_SEVERITY_DATASET_ASSESSMENT.md</code>,
+  <code>NUCLEUS_MODEL_SELECTION_DEFENSE.md</code>, <code>NUCLEUS_EXPERIMENT_PROTOCOL.md</code>.</li>
+<li>D. Implementation audit and git state: <code>FINAL_CORNEASCOPE_IMPLEMENTATION_AUDIT.md</code>.</li>
+</ul><p class="src">Source file: reports/FINAL_CORNEASCOPE_COMPLETE_TECHNICAL_REPORT.md</p></section><section class="doc" id="part-2"><h1 class="doc-title"><span class="part">Part 2</span><br>CorneaScope: implementation audit (Nucleus severity track)</h1>
+<p>Audit date: 2026-11-06 (afternoon, after this morning's pushes). Branch <code>feature/nucleus-severity-readiness</code>.
+Everything below was checked against the repository, output files, a fresh test run and the running application.
+Nothing is labelled complete only because a file exists.</p>
+<h2>1. Git state</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HEAD</td>
+<td><code>c355d48</code> (2026-11-06 10:16 IST), "Nucleus: provisional four-class severity grader, review pack, API and UI"</td>
+</tr>
+<tr>
+<td>Remote</td>
+<td><code>origin/feature/nucleus-severity-readiness</code> = <code>c355d48</code>. 0 commits ahead, 0 behind (after <code>git fetch --all</code>)</td>
+</tr>
+<tr>
+<td><code>main</code></td>
+<td><code>fcb3b3f</code> (Adarsh, 2026-11-05: Nucleus module)</td>
+</tr>
+<tr>
+<td>Uncommitted</td>
+<td><code>src/cornea_ml/nucleus/severity_rules.py</code>: adds an optional <code>debug</code> dict to <code>segment()</code> that receives intermediate arrays for the documentation figures. The grade is identical with or without it (re-run below: 81/81 match).</td>
+</tr>
+<tr>
+<td>Untracked</td>
+<td><code>reports/FINAL_VISUALS/</code>, <code>reports/FINAL_*.md/.pptx/.pdf</code> (this documentation), <code>scripts/final_visuals_*.py</code>, <code>runs/local_inference_check.csv</code>, <code>runs/nucleus_oof_gallery.html</code>, <code>runs/preflight/</code>, <code>.claude/</code></td>
+</tr>
+</tbody>
+</table>
+<h3>This morning's pushes (2026-11-06)</h3>
+<table>
+<thead>
+<tr>
+<th>Commit</th>
+<th>Time (IST)</th>
+<th>What it did</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0f39aff</code></td>
+<td>09:00</td>
+<td>HPC preflight gates on a CUDA matmul instead of <code>nvidia-smi</code> (NVML driver/library mismatch on <code>sit-gpu</code>)</td>
+</tr>
+<tr>
+<td><code>c2c2b19</code></td>
+<td>09:04</td>
+<td>Task-aware export version; SIT facts recorded in runbook</td>
+</tr>
+<tr>
+<td><code>0d440c6</code></td>
+<td>09:25</td>
+<td>HPC run results: <strong>condition pilot</strong> (Control/Hypo/Hypo+Met/Met) trained on SIT (2× L40). Bundle <code>nucleus-condition-pilot-2.0.0-hpc</code> installed in <code>exports/nucleus_final_export/</code></td>
+</tr>
+<tr>
+<td><code>c355d48</code></td>
+<td>10:16</td>
+<td><strong>Provisional four-class severity grader</strong> (rules, batch script, CSV, visual review, API <code>POST /api/nucleus/severity/provisional</code>, frontend tab 8, annotation workbook update, protocol, literature review, handoff)</td>
+</tr>
+</tbody>
+</table>
+<p>Earlier: <code>86d2658</code> (2026-11-05 23:46) severity-readiness pipeline, annotation pack, HPC runbook; <code>fcb3b3f</code> (Adarsh) the Nucleus module.</p>
+<h2>2. Verification performed for this audit</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Command / method</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Research tests</td>
+<td><code>.venv_app\Scripts\python.exe -m pytest -q tests</code></td>
+<td><strong>89 passed</strong>, 0 failed, 3 warnings (79 s). Log: <code>reports/FINAL_VISUALS/test_logs/research_pytest.txt</code></td>
+</tr>
+<tr>
+<td>Backend tests</td>
+<td><code>cd webapp\backend; ..\..\.venv_app\Scripts\python.exe -m pytest -q</code></td>
+<td><strong>90 passed</strong>, 0 failed, 2 warnings (181 s). Log: <code>.../backend_pytest.txt</code></td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td><code>npm run typecheck; npm run build</code></td>
+<td>tsc clean; Vite build OK (613 modules). Log: <code>.../frontend_typecheck_build.txt</code></td>
+</tr>
+<tr>
+<td>Grader reproducibility</td>
+<td>Re-ran <code>assess → build_reference (LOO) → grade</code> in memory for all 81 images, no files written</td>
+<td><strong>0 mismatches</strong> in grade and nuclei count against the committed CSV</td>
+</tr>
+<tr>
+<td>CSV counts</td>
+<td>parsed <code>reports/NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv</code></td>
+<td>CONTROL 72, MILD 5, MODERATE 0, SEVERE 0, INSUFFICIENT_EVIDENCE 4 (= 81)</td>
+</tr>
+<tr>
+<td>Condition-pilot numbers</td>
+<td><code>exports/nucleus_final_export/evaluation/model_comparison_all.csv</code></td>
+<td>LogReg 0.6765 ± 0.2165 (selected), linear SVM 0.6833 ± 0.1902: match the HPC report</td>
+</tr>
+<tr>
+<td>Export integrity</td>
+<td><code>sha256sum exports/nucleus_final_export.zip</code></td>
+<td><code>552b463a…1d7e</code>, equal to the stored <code>.sha256</code>; <code>git status exports datasets</code> clean</td>
+</tr>
+<tr>
+<td>Website</td>
+<td>Throwaway instance (port 8001, separate data dir, generated test account); real dataset files uploaded through the page's <code>&lt;input type=file&gt;</code> (Playwright)</td>
+<td>CONTROL, MILD and INSUFFICIENT_EVIDENCE all returned and rendered; validated route returns 409. See <code>FINAL_WEBSITE_IMPLEMENTATION_AND_VERIFICATION.md</code></td>
+</tr>
+<tr>
+<td>DAPI-only claim</td>
+<td>99th percentile per channel over the 77 standard exports</td>
+<td>R p99 ≤ 26, G p99 ≤ 25, B p99 75–253: signal only in blue</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Implementation inventory</h2>
+<p>Status legend: <strong>CT</strong> = complete and tested · <strong>IT</strong> = implemented, not fully tested · <strong>PI</strong> = partially implemented ·
+<strong>NI</strong> = not implemented · <strong>BL</strong> = blocked by data or expert annotations.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Purpose</th>
+<th>Files</th>
+<th>Algorithm / technology</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dataset audit + manifests</td>
+<td>Hashes, duplicates, magnification, quality, leakage groups</td>
+<td><code>scripts/nucleus_audit.py</code>, <code>nucleus_manifests.py</code>, <code>datasets/Nucleus/manifests/*.csv</code></td>
+<td>SHA-256, perceptual hash, Laplacian variance</td>
+<td>CT</td>
+<td><code>tests/test_nucleus.py</code> (28), manifests present</td>
+</tr>
+<tr>
+<td>CZI metadata extraction</td>
+<td>Pixel size, session time</td>
+<td><code>scripts/nucleus_czi_metadata.py</code>, <code>nucleus_czi_metadata.csv</code></td>
+<td>CZI XML parsing</td>
+<td>CT (H1 only: 17/81 have CZI)</td>
+<td>manifest rows with <code>pixel_size_um_x</code></td>
+</tr>
+<tr>
+<td>Augmentation</td>
+<td>Rotation/flip, fold-safe</td>
+<td><code>scripts/nucleus_augment.py</code>, <code>nucleus_fold_augmentation_index.csv</code></td>
+<td>dihedral / standard8</td>
+<td>CT</td>
+<td><code>test_nucleus_pipeline.py</code></td>
+</tr>
+<tr>
+<td>DAPI extraction + preprocessing</td>
+<td>Nuclear plane</td>
+<td><code>severity_rules.dapi_plane</code>, <code>segment</code></td>
+<td>blue channel /255; Gaussian σ=50 background subtraction; √ intensity</td>
+<td>CT</td>
+<td>unit tests + 81/81 reproduction</td>
+</tr>
+<tr>
+<td>Nuclear segmentation</td>
+<td>Nucleus instances</td>
+<td><code>severity_rules.segment</code></td>
+<td>Otsu, binary closing/fill/opening, distance transform, <code>peak_local_max</code>, marker watershed (scikit-image, SciPy)</td>
+<td>IT (synthetic tests + visual checks; no manual nucleus ground truth)</td>
+<td><code>test_segmentation_counts_discs</code>; overlays for 81 images</td>
+</tr>
+<tr>
+<td>Segmentation QC</td>
+<td>Evidence gate</td>
+<td><code>severity_rules.assess</code></td>
+<td>≥15 nuclei, median area ≥40 px, standard export, focus score</td>
+<td>CT</td>
+<td><code>test_blank_image_is_insufficient</code>; 4 INSUFFICIENT images</td>
+</tr>
+<tr>
+<td>Feature extraction</td>
+<td>7 scale-free indicators + density</td>
+<td><code>severity_rules.measure</code></td>
+<td>regionprops, k-d tree NN, convex hull</td>
+<td>CT (computation); indicators not biologically validated</td>
+<td><code>test_calibrated_density_only_with_pixel_size</code></td>
+</tr>
+<tr>
+<td>Reference statistics</td>
+<td>Control distribution</td>
+<td><code>severity_rules.build_reference</code></td>
+<td>median, 1.4826·MAD, spread floor, leave-one-out</td>
+<td>CT</td>
+<td><code>features.json</code> reference_stats</td>
+</tr>
+<tr>
+<td>Provisional grading engine</td>
+<td>Points → grade</td>
+<td><code>severity_rules.grade</code></td>
+<td>robust z, 1/2 points, cut-offs 2/5/8</td>
+<td>IT: code tested; cut-offs project-specific and <strong>not expert-validated</strong></td>
+<td><code>test_cell_loss_raises_grade</code>, <code>test_grade_vocabulary_never_condition_labels</code></td>
+</tr>
+<tr>
+<td>Batch grading + review pack</td>
+<td>CSV, overlays, sheets, HTML</td>
+<td><code>scripts/nucleus_provisional_grading.py</code>, <code>reports/NUCLEUS_SEVERITY_VISUAL_REVIEW/</code></td>
+<td>—</td>
+<td>CT</td>
+<td>reproduction 0 mismatches</td>
+</tr>
+<tr>
+<td>Backend provisional API</td>
+<td>Serve grades</td>
+<td><code>webapp/backend/corneascope_server/nucleus.py::provisional_severity</code>, <code>main.py</code> route</td>
+<td>FastAPI, multipart upload, isolated module load</td>
+<td>CT</td>
+<td><code>test_nucleus_provisional_severity.py</code> (3) + live browser run</td>
+</tr>
+<tr>
+<td>Validated severity API</td>
+<td>Expert-validated model</td>
+<td><code>POST /api/nucleus/severity/predict</code></td>
+<td>requires bundle with <code>task_id=severity</code></td>
+<td><strong>BL</strong> (returns 409)</td>
+<td><code>test_nucleus_severity_routing.py</code>; live 409</td>
+</tr>
+<tr>
+<td>Frontend Nucleus page</td>
+<td>11 tabs</td>
+<td><code>webapp/frontend/src/pages/Nucleus.tsx</code></td>
+<td>React 19 + TypeScript + Vite</td>
+<td>CT (typecheck/build) + screenshots</td>
+<td><code>reports/FINAL_VISUALS/screenshots/</code></td>
+</tr>
+<tr>
+<td>Severity (provisional) tab</td>
+<td>Upload, grade, overlay, features, CSV/JSON</td>
+<td><code>Nucleus.tsx::ProvisionalSeverity</code>, <code>api.ts::nucSeverityProvisional</code></td>
+<td>—</td>
+<td>IT: real upload path exercised by Playwright; no automated frontend test</td>
+<td>screenshots 02–06</td>
+</tr>
+<tr>
+<td>Condition pilot (separate task)</td>
+<td>Control/Hypo/Hypo+Met/Met</td>
+<td><code>scripts/nucleus_benchmark.py</code>, <code>nucleus_finetune.py</code>, <code>nucleus_compare.py</code>, <code>exports/nucleus_final_export/</code></td>
+<td>DINOv2-small + handcrafted, LogReg</td>
+<td>CT as a <strong>condition</strong> pilot (grouped CV); not severity</td>
+<td><code>reports/NUCLEUS_HPC_DEMO_RESULTS_2026-11-06.md</code></td>
+</tr>
+<tr>
+<td>HPC package</td>
+<td>Slurm stages 00–10</td>
+<td><code>hpc/nucleus/</code>, <code>scripts/hpc_preflight.sh</code></td>
+<td>Slurm, checksummed bundles</td>
+<td>CT for condition task; severity track BL</td>
+<td>jobs 3889–3902</td>
+</tr>
+<tr>
+<td>Expert annotation workbook</td>
+<td>Mam's grades</td>
+<td><code>datasets/Nucleus/annotations/nucleus_expert_annotation_sheet.xlsx</code>, <code>scripts/nucleus_annotation_pack.py</code></td>
+<td>openpyxl</td>
+<td>CT (built); <strong>0/81 returned</strong></td>
+<td>file present</td>
+</tr>
+<tr>
+<td>Annotation importer</td>
+<td>Validate + import grades</td>
+<td><code>scripts/nucleus_import_annotations.py</code></td>
+<td>schema checks, dry-run</td>
+<td>CT on synthetic labels; BL on real data</td>
+<td><code>test_nucleus_annotation_import.py</code> (7)</td>
+</tr>
+<tr>
+<td>Rule-vs-expert agreement (QWK, confusion)</td>
+<td>First real severity evaluation</td>
+<td>—</td>
+<td>—</td>
+<td><strong>NI / BL</strong></td>
+<td>needs expert grades</td>
+</tr>
+<tr>
+<td>Supervised 4-class severity model</td>
+<td>Trained classifier</td>
+<td>stages 01–09 with <code>task: severity</code></td>
+<td>grouped CV, ordinal heads (CORAL/CORN) ready</td>
+<td><strong>BL</strong> (0 labels; 0 MODERATE/SEVERE)</td>
+<td>stage 01 exits 2 with severity task</td>
+</tr>
+<tr>
+<td>Junction (ZO-1 / PAMR) features for the same fields</td>
+<td>Cell borders, hexagonality</td>
+<td>—</td>
+<td>—</td>
+<td><strong>NI</strong> (channel not in exports)</td>
+<td>channel measurement above</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Bottom line</h2>
+<ul>
+<li>The <strong>provisional</strong> four-class grader works end to end (research script → CSV/overlays → API → browser) and is reproducible.</li>
+<li>No severity <strong>accuracy</strong> exists or can exist yet: there are no expert grades.</li>
+<li>The only trained model is the <strong>condition pilot</strong>, which predicts experimental groups, not severity.</li>
+</ul><p class="src">Source file: reports/FINAL_CORNEASCOPE_IMPLEMENTATION_AUDIT.md</p></section><section class="doc" id="part-3"><h1 class="doc-title"><span class="part">Part 3</span><br>Research background and literature (CorneaScope Nucleus track)</h1>
+<p>Sources are the PubMed/PMC- and Crossref-verified records already collected in this repository
+(<code>reports/NUCLEUS_SEVERITY_LITERATURE_REVIEW.md</code>, <code>reports/NUCLEUS_LITERATURE_REVIEW.md</code>,
+<code>reports/nucleus_literature_references.csv</code>). No new citations were added for this document. Where a statement is general
+background rather than a finding of a listed paper, it is marked <em>background</em>.</p>
+<h2>1. The research problem</h2>
+<p>The lab studies how corneal endothelium responds to stress (hypothermic storage, metformin treatment and their combination)
+in ex-vivo tissue. It wants CorneaScope to tell, from a microscopy image, <strong>how damaged</strong> the endothelium is, on a
+four-level scale: <strong>CONTROL (normal) · MILD · MODERATE · SEVERE</strong>.</p>
+<p>The images available to the Nucleus track are DAPI nuclear-stain exports. The question this project answers is therefore:
+<em>How much of a four-level damage grade can be measured honestly from nuclei alone, and what is needed for the rest?</em></p>
+<h2>2. Scientific background</h2>
+<h3>2.1 The corneal endothelium (<em>background</em>; Joyce 2003, <em>Prog Retin Eye Res</em>)</h3>
+<p>A single layer of flat, mostly hexagonal cells on Descemet's membrane at the back of the cornea. Its pump and barrier
+functions keep the stroma dehydrated and transparent. Human endothelial cells have very limited proliferative capacity
+in vivo (Joyce 2003), so lost cells are replaced mainly by neighbours spreading out.</p>
+<h3>2.2 Why damage matters and how it shows</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>What happens</th>
+<th>What measures it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cell loss</td>
+<td>Fewer cells per mm² (lower endothelial cell density, ECD)</td>
+<td>Calibrated cell or nucleus count per area</td>
+</tr>
+<tr>
+<td>Enlargement</td>
+<td>Remaining cells spread to cover gaps</td>
+<td>Mean cell area; in nuclear terms, wider nucleus spacing</td>
+</tr>
+<tr>
+<td>Polymegathism</td>
+<td>Greater variation in cell size</td>
+<td>Cell-area CV (needs cell borders)</td>
+</tr>
+<tr>
+<td>Pleomorphism</td>
+<td>Loss of hexagonal shape</td>
+<td>% hexagonal cells (needs cell borders)</td>
+</tr>
+<tr>
+<td>Junction damage</td>
+<td>Tight-junction (ZO-1) and peri-junctional actomyosin ring (PAMR) disruption</td>
+<td>ZO-1 / phalloidin channels</td>
+</tr>
+<tr>
+<td>Nuclear injury</td>
+<td>Condensation (pyknosis), fragmentation in apoptosis</td>
+<td>DAPI/Hoechst morphology (Cho 1999)</td>
+</tr>
+<tr>
+<td>Bare areas</td>
+<td>Cell-free regions exposing Descemet's membrane</td>
+<td>Border stain, histology, SEM; nucleus-free gaps only as an analogue</td>
+</tr>
+</tbody>
+</table>
+<h3>2.3 Markers</h3>
+<ul>
+<li><strong>ZO-1</strong> marks tight junctions and outlines every cell. It gives cell borders, area, hexagonality and junction integrity.</li>
+<li><strong>Phalloidin (F-actin / PAMR)</strong> shows the peri-junctional actin ring. The lab's hypothermia work shows damage here
+  first (Thanuja 2021).</li>
+<li><strong>DAPI / Hoechst</strong> stain DNA, i.e. nuclei only.</li>
+</ul>
+<h3>2.4 What DAPI can and cannot tell us</h3>
+<p>DAPI gives nucleus <strong>position, size, shape and brightness</strong>. From that we can derive nuclear count (and density if the pixel
+size is known), spacing, spacing variability, nucleus-free gaps, nuclear size variability, irregular shapes, condensed
+nuclei and DNA fragments.</p>
+<p>DAPI <strong>cannot</strong> show cell borders, so it cannot give cell area, cell-area CV (polymegathism), hexagonality (pleomorphism),
+tight-junction or PAMR integrity, or live/dead status (DAPI stains fixed nuclei regardless of viability).
+Most published mild-versus-moderate criteria rely on exactly these border-based features.</p>
+<h2>3. Why four levels, and the four different tasks that are easy to confuse</h2>
+<p>A four-level scale lets the lab rank interventions, not just say "damaged or not". It mirrors published clinical scales
+(JCS density bands; CEE-System grades) and the lab's own PAMR/ZO-1 Control/Mild/Moderate/Severe scheme (Shilpashree 2023).</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Question</th>
+<th>Labels come from</th>
+<th>Exists in this project?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Experimental-condition classification</strong></td>
+<td>Which treatment group was this image taken from?</td>
+<td>Folder names (Control, Hypo, Hypo+Met, Met)</td>
+<td><strong>Yes</strong>: the condition pilot (DINOv2 + LogReg). <em>Not severity</em></td>
+</tr>
+<tr>
+<td><strong>Morphological damage assessment</strong></td>
+<td>How abnormal are the measured nuclei relative to untreated tissue?</td>
+<td>Measurements vs a reference</td>
+<td><strong>Yes</strong>: provisional rule-based grader</td>
+</tr>
+<tr>
+<td><strong>Clinical severity grading</strong></td>
+<td>Where does this endothelium fall on a clinical scale?</td>
+<td>Published thresholds (e.g. JCS ECD bands)</td>
+<td>Only as <em>information</em> (calibrated density for H1; human thresholds)</td>
+</tr>
+<tr>
+<td><strong>Expert-validated severity classification</strong></td>
+<td>What grade would the expert give, and can a model reproduce it on new corneas?</td>
+<td>Mam's independent grades</td>
+<td><strong>No</strong> — 0/81 graded; blocked</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The Control/Hypo/Hypo+Met/Met condition-pilot model is NOT a severity model.</strong> A treated image is not automatically
+damaged, and a treatment folder name is not a grade. The software enforces this: condition labels can never appear in a
+severity response (tested in <code>test_grade_vocabulary_never_condition_labels</code> and the backend routing tests).</p>
+<h2>4. Literature review</h2>
+<p>Published thresholds are quoted as recorded in the repository's verified review. Anything this project proposes is
+labelled <strong>project-specific</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Title / authors</th>
+<th>Year · journal</th>
+<th>DOI / ID</th>
+<th>Modality · sample</th>
+<th>Grading / measurement</th>
+<th>Reported result</th>
+<th>Relevance</th>
+<th>Limits for our data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><em>Grading for corneal endothelial damage.</em> Kinoshita S, Amano S, Inoue Y, Ohashi Y, Takahashi H, Tsubota K, et al. (Japanese Corneal Society)</td>
+<td>2014 · Nippon Ganka Gakkai Zasshi</td>
+<td>PMID 24640787</td>
+<td>Clinical specular microscopy · human</td>
+<td>ECD bands</td>
+<td>Normal ≥ 2000 cells/mm²; G1 1000–2000; G2 500–1000; G3 &lt; 500; G4 bullous keratopathy</td>
+<td>Published density scale; we report the band for calibrated H1 images</td>
+<td>Human, in vivo; needs calibration (H1 only); species/protocol differ → <strong>information only</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><em>A novel single-cell level evaluation method for corneal endothelial cell function.</em> Li D, Li Z, Duan H, Wang X, Lin Z, Dai K, et al.</td>
+<td>2025 · npj Digit Med</td>
+<td>10.1038/s41746-025-02239-0</td>
+<td>ML segmentation of cell boundaries · injury models + clinical</td>
+<td>CEE-System: grades I–V from density + Xin-Value</td>
+<td>Table 2 bands (e.g. grade I CD &gt; 2000, XV 0.2–0.28); XV correlated with mitochondrial function; 9 ophthalmologists 0.42–0.54 agreement vs system</td>
+<td>Shows a five-level functional scale; lists cell loss, polymegathism, cell-free areas as damage signs</td>
+<td>Requires cell polygons → <strong>not computable from DAPI</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><em>Non-invasive assessment of the donor corneal endothelium using ocular redox fluorometry.</em> Shimazaki J, Laing RA, Tsubota K, Kenyon KR</td>
+<td>1996 · Br J Ophthalmol 80:69</td>
+<td>10.1136/bjo.80.1.69</td>
+<td>Redox fluorometry + specular + EM · 42 recipients, 4 donor corneas</td>
+<td>Histological damage, mild vs severe</td>
+<td>Redox ratio rose with mild and fell with severe damage (p &lt; 0.0001)</td>
+<td>Damage spans mild to severe histologically</td>
+<td>The 4-feature grading table quoted in the original brief could <strong>not be verified</strong> (scanned PDF). Not used</td>
+</tr>
+<tr>
+<td>4</td>
+<td><em>Corneal endothelium assessment in specular microscopy images with Fuchs' dystrophy via deep regression of signed distance maps.</em> Sierra JS, Pineda J, Rueda D, et al.</td>
+<td>2023 · Biomed Opt Express</td>
+<td>10.1364/BOE.477495</td>
+<td>UNet on specular images · human</td>
+<td>Density, cell area, guttae</td>
+<td>Density difference −41.9 cells/mm² (95% CI −306 to 223) vs manual</td>
+<td>Method analogy: segment → morphometry</td>
+<td>Specular, cell borders, human</td>
+</tr>
+<tr>
+<td>5</td>
+<td><em>Investigating the Tolerance of Corneal Endothelial Cells to Surgical Fluid Pressure Using Intact Porcine Eyes.</em> McMullen AJ, Dantsoho ZA, Chamness S, et al.</td>
+<td>2024 · Transl Vis Sci Technol</td>
+<td>10.1167/tvst.13.11.27</td>
+<td>Fluorescence, nucleic-acid viability dyes · porcine, n = 8–9/group</td>
+<td>% injured cells</td>
+<td>Positive control separated from sham</td>
+<td><strong>Closest analogue</strong>: per-cell nuclear-dye readout in porcine endothelium</td>
+<td>Live/dead dyes; our DAPI cannot separate live/dead</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Ninotta S, et al.</td>
+<td>2026 · Sci Rep</td>
+<td>10.1038/s41598-026-35103-6</td>
+<td>Hoechst nuclear staining · ex vivo</td>
+<td>Hoechst-based ECD</td>
+<td>Reproduced the between-group difference of conventional ECD (2025 vs 1775 Hoechst; 2150 vs 1708 conventional)</td>
+<td><strong>Basis for nuclear-count density as an ECD surrogate</strong></td>
+<td>Not a formal agreement study</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Sagnial T, et al.</td>
+<td>2025 · Sci Rep</td>
+<td>10.1038/s41598-025-91512-z</td>
+<td>Hoechst–Calcein labelling</td>
+<td>Viability counting protocol, inter-operator variability</td>
+<td>—</td>
+<td>Supports nuclear counterstain counting</td>
+<td>Viability needs a second dye</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Cho KS, et al.</td>
+<td>1999 · Invest Ophthalmol Vis Sci</td>
+<td>PMID 10102288</td>
+<td>Bovine endothelial cells, oxidative injury</td>
+<td>Morphology of apoptosis/necrosis</td>
+<td>Chromosomal condensation and fragmentation in apoptotic cells</td>
+<td>Biological basis for condensed / fragmented nuclei indicators</td>
+<td>No severity thresholds</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Thanuja MY, Suma BS, Dinesh D, Ranganath SH, Srinivas SP</td>
+<td>2021 · J Ocul Pharmacol Ther</td>
+<td>10.1089/jop.2021.0036</td>
+<td>Porcine endothelial cells, hypothermia</td>
+<td>PAMR, ZO-1, microtubules</td>
+<td>PAMR destruction and ZO-1 displacement; attenuated by Epothilone B</td>
+<td><strong>Same lab and model</strong>: hypothermic damage is cytoskeletal/junctional</td>
+<td>DAPI does not show it</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Shilpashree PS, et al.</td>
+<td>2023 · J Ocul Pharmacol Ther</td>
+<td>10.1089/jop.2022.0154</td>
+<td>PAMR and ZO-1 images</td>
+<td>Control/Mild/Moderate/Severe; GLCM, Hu moments, hexagon counts, ensembles</td>
+<td>Four-grade scheme for junction markers</td>
+<td>The lab's own four-level scale</td>
+<td>Junction channels, not nuclei</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Benetz BAM, et al.</td>
+<td>2024 · Transl Vis Sci Technol</td>
+<td>10.1167/tvst.13.8.40</td>
+<td>Self-supervised DL · 15,138 donor specular images</td>
+<td>Automated ECD</td>
+<td>Within 10% of manual for 81–93%</td>
+<td>Automated density works with border images and large data</td>
+<td>Not nuclei; data scale far above ours</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Rouhbakhshzaeri M, et al.</td>
+<td>2019 · J Cataract Refract Surg</td>
+<td>PMID 30527441</td>
+<td>Porcine ex vivo, trypan blue</td>
+<td>% cell loss after phaco</td>
+<td>Reproducible injury model</td>
+<td>Porcine injury quantified as % loss</td>
+<td>Different stain</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Lee BJ, et al.</td>
+<td>2026 · Invest Ophthalmol Vis Sci</td>
+<td>PMID 41789845</td>
+<td>Porcine and human cells, oxidative injury</td>
+<td>Viability, TUNEL</td>
+<td>Dose-dependent apoptosis</td>
+<td>Apoptosis markers beyond DAPI morphology</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Methodological references used for the ML design (all verified in <code>reports/nucleus_literature_references.csv</code>): CLAIM 2024
+(Tejani et al., 10.1148/ryai.240300), TRIPOD+AI (Collins et al.), DINOv2 (Oquab et al.), leakage (Kapoor &amp; Narayanan 2023),
+medical-imaging ML pitfalls (Varoquaux &amp; Cheplygina 2022), CORAL/CORN ordinal regression (Cao et al.; Shi et al.), Frank &amp;
+Hall 2001 ordinal classification, Varma &amp; Simon 2006 and Cawley &amp; Talbot 2010 (selection bias / nested CV), Chicco &amp; Jurman
+2020 (MCC), Cohen 1968 (weighted kappa), Stringer et al. (Cellpose), Moen et al. 2019 (deep learning for cellular image
+analysis).</p>
+<h2>5. Verified findings vs project-specific methods</h2>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JCS ECD bands, CEE-System bands</td>
+<td><strong>Published</strong> (quoted)</td>
+</tr>
+<tr>
+<td>Hoechst/DAPI nuclear count can serve as an ECD surrogate when calibrated</td>
+<td><strong>Published</strong> (Ninotta 2026; Sagnial 2025), not a formal agreement study</td>
+</tr>
+<tr>
+<td>Condensation/fragmentation are signs of endothelial apoptosis</td>
+<td><strong>Published</strong> (Cho 1999)</td>
+</tr>
+<tr>
+<td>Hypothermic damage in this model is junctional (PAMR/ZO-1)</td>
+<td><strong>Published</strong> (Thanuja 2021, same lab)</td>
+</tr>
+<tr>
+<td>Seven scale-free nuclear indicators, robust z vs untreated controls, 1/2 points at z &gt; 2/4, grade cuts 2/5/8</td>
+<td><strong>Project-specific</strong>; no publication supports these cut-offs</td>
+</tr>
+<tr>
+<td>Spacing index as a cell-loss/enlargement surrogate; nucleus-free gaps as a cell-free-area analogue</td>
+<td><strong>Project-specific</strong> proxies, biologically plausible, not validated</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Consequence for the project</h2>
+<p>The literature supports a <strong>nuclear measurement</strong> layer (density where calibrated, nuclear injury signs) but not a full
+four-level severity grade from DAPI alone. Mild-versus-moderate distinctions in the literature come mostly from cell
+borders and junctions. The current grader is therefore a provisional research construct, and the decisive next input is
+Mam's grading plus junction channels of the same fields.</p><p class="src">Source file: reports/FINAL_RESEARCH_BACKGROUND_AND_LITERATURE.md</p></section><section class="doc" id="part-4"><h1 class="doc-title"><span class="part">Part 4</span><br>Nucleus dataset profile</h1>
+<p>Sources: <code>datasets/Nucleus/manifests/nucleus_image_manifest.csv</code>, <code>nucleus_czi_metadata.csv</code>,
+<code>reports/NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv</code>, <code>reports/NUCLEUS_SEVERITY_VISUAL_REVIEW/features.json</code>.
+All counts were re-computed on 2026-11-06 for this report.</p>
+<h2>1. Inventory</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Files catalogued</td>
+<td>131 = 89 primary + 42 alternate exports (kept as reference only)</td>
+</tr>
+<tr>
+<td>Primary files</td>
+<td>89</td>
+</tr>
+<tr>
+<td>Byte-identical extra copies removed</td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>Unique originals (SHA-256)</strong></td>
+<td><strong>81</strong></td>
+</tr>
+<tr>
+<td>Exact-duplicate groups</td>
+<td>17</td>
+</tr>
+<tr>
+<td>Suspected near-duplicate groups (perceptual hash)</td>
+<td>21</td>
+</tr>
+<tr>
+<td>Leakage families used for grouped CV (condition pilot)</td>
+<td>77 duplicate families over 81 uniques; 56 groups in the 60-image condition-pilot set</td>
+</tr>
+<tr>
+<td>Expert severity labels</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>Cornea / specimen IDs</td>
+<td><strong>0</strong> recorded</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Composition</h2>
+<p><img alt="Unique images by magnification" src="file:///E:/cornea/reports/FINAL_VISUALS/charts/dataset_by_magnification.png" /></p>
+<p><em>Figure 1. Unique originals by magnification (actual data, <code>nucleus_image_manifest.csv</code>).</em></p>
+<table>
+<thead>
+<tr>
+<th>Condition (folder; context only, never a grade)</th>
+<th>10X</th>
+<th>20X</th>
+<th>40X</th>
+<th>63X</th>
+<th>unknown</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control (untreated)</td>
+<td>–</td>
+<td>–</td>
+<td><strong>11</strong></td>
+<td>–</td>
+<td>–</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Hypo (hypothermia 7 d)</td>
+<td>–</td>
+<td>–</td>
+<td>1</td>
+<td>7</td>
+<td>–</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Hypo+Met (hypothermia + metformin 7 d)</td>
+<td>–</td>
+<td>–</td>
+<td>8</td>
+<td>8</td>
+<td>–</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Met (metformin 2.5 / 5 mM 7 d)</td>
+<td>–</td>
+<td>–</td>
+<td>8</td>
+<td>21</td>
+<td>–</td>
+<td>29</td>
+</tr>
+<tr>
+<td>H1 (undocumented condition)</td>
+<td>1</td>
+<td>1</td>
+<td>4</td>
+<td>10</td>
+<td>1</td>
+<td>17</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td>1</td>
+<td>1</td>
+<td>32</td>
+<td>46</td>
+<td>1</td>
+<td><strong>81</strong></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Unique images by condition" src="file:///E:/cornea/reports/FINAL_VISUALS/charts/dataset_by_condition.png" /></p>
+<p><em>Figure 2. Unique originals by source experimental condition (actual data). Condition is not severity.</em></p>
+<p>Acquisition groups (folders): MET 5 mM (18), H1 session (17), Control (11), MET 2.5 mM (11), Hypo+2.5 mM MT (9),
+Hypo/MT 7 (8), Hypo+5 mM MT (5), Hypo+2.5 mM MT batch 2 (2).</p>
+<h2>3. Formats and resolution</h2>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Size</th>
+<th>Mode</th>
+<th>Images</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JPEG</td>
+<td>1024 × 1024</td>
+<td>RGB</td>
+<td><strong>77</strong></td>
+<td>standard export, gradable</td>
+</tr>
+<tr>
+<td>JPEG</td>
+<td>2082 × 1410</td>
+<td>RGB</td>
+<td>1 (<code>Nuc_H7_63X_9.jpg</code>)</td>
+<td>non-standard → INSUFFICIENT</td>
+</tr>
+<tr>
+<td>PNG</td>
+<td>259 × 232</td>
+<td>RGBA</td>
+<td>1 (<code>Nuc_H7_MET7_63X_1.png</code>, Hypo+2.5 mM MT 7 D)</td>
+<td>crop → INSUFFICIENT</td>
+</tr>
+<tr>
+<td>PNG</td>
+<td>396 × 295</td>
+<td>RGBA</td>
+<td>1 (<code>Nuc_H7_MET7_63X_1.png</code>, batch 2)</td>
+<td>crop → INSUFFICIENT</td>
+</tr>
+<tr>
+<td>TIFF</td>
+<td>1024 × 1024</td>
+<td>palette</td>
+<td>1 (<code>2.5 medformin_7D_63X_3.czi nuclei- C=3.tif</code>)</td>
+<td>non-standard, low signal → INSUFFICIENT</td>
+</tr>
+</tbody>
+</table>
+<p>MIP: one unique image is a maximum-intensity projection (<code>Nuc_H1_Image23_MIP.jpg</code>). Other H1 <code>_MIP</code> files are
+byte-identical to their z-stack exports, so they count once.</p>
+<h2>4. Channel identity (verified from pixels)</h2>
+<p>For the 77 standard exports, per-channel 99th percentiles are <strong>R ≤ 26, G ≤ 25 (JPEG noise) and B 75–253</strong>. All signal is
+in the blue channel. The images are <strong>DAPI-only</strong>. The lab's slides document DAPI with Texas-red phalloidin and ZO-1, but
+those channels are <strong>not</strong> in these exports. They exist in the CZI originals and the separate PAMR dataset.
+Consequence: no cell borders, no junctions, no actin ring.</p>
+<h2>5. Physical calibration</h2>
+<table>
+<thead>
+<tr>
+<th>Series</th>
+<th>Images</th>
+<th>Pixel size</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>17</td>
+<td>0.066–0.415 µm/px (63X zoom 0.5–2.0: 0.066–0.242; 40X: 0.104–0.208; 20X 0.208; 10X 0.415)</td>
+<td>CZI metadata, single session 2026-09-24 13:06–14:27</td>
+</tr>
+<tr>
+<td>7-day series + Controls</td>
+<td>64</td>
+<td><strong>unknown</strong></td>
+<td>JPG exports only, no CZI</td>
+</tr>
+</tbody>
+</table>
+<p>So calibrated density (nuclei/mm²) is possible for <strong>17/81</strong> images only. Everything used for grading is scale-free.</p>
+<h2>6. Quality and evidence eligibility</h2>
+<p><img alt="Eligibility" src="file:///E:/cornea/reports/FINAL_VISUALS/charts/dataset_eligibility.png" /></p>
+<p><em>Figure 3. Image quality and evidence eligibility per condition (actual data, grades CSV).</em></p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Images</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gradable</td>
+<td>77</td>
+<td>standard export, ≥ 15 nuclei, median nuclear area ≥ 40 px</td>
+</tr>
+<tr>
+<td>INSUFFICIENT_EVIDENCE</td>
+<td>4</td>
+<td>the four non-standard exports above (two also have &lt; 15 nuclei)</td>
+</tr>
+<tr>
+<td>Flagged low signal</td>
+<td>1</td>
+<td>the TIFF (99th percentile &lt; 0.25)</td>
+</tr>
+</tbody>
+</table>
+<p>Visual problems seen in overlays (see <code>FINAL_VISUALS/segmentation/segmentation_quality_examples.png</code>): out-of-focus
+regions in tilted tissue (dim nuclei missed), dense blurry 40X H1 fields (touching nuclei merge), coarse-chromatin 63X
+nuclei split in two, and tissue edges in the 10X field (inflates the gap fraction).</p>
+<h2>7. Acquisition confounding</h2>
+<ul>
+<li>All <strong>11 untreated Controls are 40X</strong> and come from one acquisition group (no CZI, so the session date cannot be
+  confirmed from metadata; the project records them as a separate session).</li>
+<li>Treated 7-day images are <strong>36/53 at 63X</strong>, from other acquisition groups.</li>
+<li>H1 is one session with an undocumented condition.</li>
+</ul>
+<p>Effects:
+1. <strong>Biological interpretation.</strong> Any difference between Controls and treated groups mixes treatment with objective,
+   zoom, staining batch, focus depth and day. Example: the treated groups show <em>lower</em> nuclear irregularity and
+   fragmentation than Controls (median irregular fraction Control 0.206 vs Hypo 0.022, Hypo+Met 0.047, Met 0.136). That
+   cannot be read as "treatment made tissue healthier"; it is most likely resolution and focus.
+2. <strong>Machine learning.</strong> A classifier can learn magnification or session instead of biology. The condition pilot's
+   "magnification only" baseline reached macro-F1 0.221 versus 0.159 for majority class, which shows magnification
+   carries some label information. Controls were also the easiest class (recall 0.94).
+3. <strong>Reference choice.</strong> The provisional grader uses the 40X Controls as its reference, so 63X images are compared
+   against a different acquisition. The indicators are ratios (scale-free), which removes pixel scale but not
+   resolution, staining or focus effects.</p>
+<h2>8. Median measurements by condition (gradable images)</h2>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>n</th>
+<th>nuclei/field</th>
+<th>spacing index</th>
+<th>spacing CV</th>
+<th>gap fraction</th>
+<th>nuclear area CV</th>
+<th>irregular</th>
+<th>condensed</th>
+<th>fragments/nucleus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control (reference)</td>
+<td>11</td>
+<td>124</td>
+<td>1.394</td>
+<td>0.277</td>
+<td>0.000</td>
+<td>0.414</td>
+<td>0.206</td>
+<td>0.000</td>
+<td>0.145</td>
+</tr>
+<tr>
+<td>Hypo</td>
+<td>7</td>
+<td>52</td>
+<td>1.308</td>
+<td>0.152</td>
+<td>0.000</td>
+<td>0.306</td>
+<td>0.022</td>
+<td>0.000</td>
+<td>0.049</td>
+</tr>
+<tr>
+<td>Hypo+Met</td>
+<td>14</td>
+<td>75</td>
+<td>1.320</td>
+<td>0.211</td>
+<td>0.000</td>
+<td>0.338</td>
+<td>0.047</td>
+<td>0.000</td>
+<td>0.032</td>
+</tr>
+<tr>
+<td>Met</td>
+<td>28</td>
+<td>68</td>
+<td>1.318</td>
+<td>0.190</td>
+<td>0.000</td>
+<td>0.388</td>
+<td>0.136</td>
+<td>0.000</td>
+<td>0.078</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>17</td>
+<td>77</td>
+<td>1.141</td>
+<td>0.261</td>
+<td>0.000</td>
+<td>0.415</td>
+<td>0.071</td>
+<td>0.000</td>
+<td>0.028</td>
+</tr>
+</tbody>
+</table>
+<h2>9. What the images support</h2>
+<table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th>Supported?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nuclear count, spacing, gaps, size variability, irregularity, condensation, fragments</td>
+<td>Yes (scale-free)</td>
+</tr>
+<tr>
+<td>Calibrated nuclear density</td>
+<td>H1 only (17 images)</td>
+</tr>
+<tr>
+<td>Cell area, polymegathism, hexagonality</td>
+<td>No (no borders)</td>
+</tr>
+<tr>
+<td>Junction / PAMR integrity</td>
+<td>No (channel absent)</td>
+</tr>
+<tr>
+<td>Viability</td>
+<td>No (DAPI stains all fixed nuclei)</td>
+</tr>
+<tr>
+<td>Per-cornea analysis</td>
+<td>No (no cornea IDs)</td>
+</tr>
+</tbody>
+</table><p class="src">Source file: reports/FINAL_NUCLEUS_DATASET_PROFILE.md</p></section><section class="doc" id="part-5"><h1 class="doc-title"><span class="part">Part 5</span><br>The provisional severity grading algorithm (rubric <code>nucleus-provisional-rubric-1.0</code>)</h1>
+<p>Implementation: <code>src/cornea_ml/nucleus/severity_rules.py</code> (283 lines) driven by <code>scripts/nucleus_provisional_grading.py</code>.
+Every equation below is transcribed from the code; line numbers refer to <code>severity_rules.py</code>. Status: <strong>PROVISIONAL,
+not expert-validated</strong>. The cut-offs are project-specific.</p>
+<p><img alt="Pipeline" src="file:///E:/cornea/reports/FINAL_VISUALS/algorithm/image_processing_pipeline.png" /></p>
+<p><em>Figure 1. Complete image-processing pipeline (algorithm diagram, <code>scripts/final_visuals_diagrams.py</code>).</em></p>
+<h2>1. Step by step: one image through the system</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>Input</th>
+<th>Operation (exact)</th>
+<th>Output</th>
+<th>Code</th>
+<th>Why</th>
+<th>Failure modes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Validation</td>
+<td>uploaded bytes / dataset file</td>
+<td>extension ∈ {jpg, jpeg, png, tif, tiff, bmp}; size ≤ <code>max_upload_mb</code>; batch ≤ <code>max_batch_images</code>; PIL must decode</td>
+<td>file on disk</td>
+<td><code>nucleus.py::provisional_severity</code>; batch: <code>standard_export</code> flag from manifest</td>
+<td>reject unreadable / oversized input</td>
+<td>API does not know the standard-export flag (see §8)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>DAPI extraction</td>
+<td>image</td>
+<td><code>convert("RGB")</code>, take channel 2 (blue), divide by 255</td>
+<td>float plane P ∈ [0,1]</td>
+<td><code>dapi_plane</code> L65</td>
+<td>DAPI is the blue channel; R/G hold only noise</td>
+<td>a non-blue export would read as empty</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Background subtraction</td>
+<td>P</td>
+<td>B = Gaussian(P, σ = 50); F = max(P − B, 0)</td>
+<td>flat-field F</td>
+<td><code>segment</code> L80–81</td>
+<td>removes uneven illumination / out-of-focus haze</td>
+<td>very large nuclei (&gt; ~σ) partly subtracted</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Intensity compression</td>
+<td>F</td>
+<td>R = √F</td>
+<td>R</td>
+<td>L84</td>
+<td>lifts dim nuclei relative to bright chromatin so one threshold catches both</td>
+<td>amplifies noise in empty areas</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Coarse mask (pass 1)</td>
+<td>R</td>
+<td>Gaussian(R, 3) &gt; Otsu; binary closing with disk r = 3; fill holes; opening r = 1</td>
+<td>coarse mask</td>
+<td><code>_mask(3.0, 3)</code> L86–92, L105</td>
+<td>first estimate of what is nucleus</td>
+<td>merges touching nuclei</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Nuclear scale</td>
+<td>coarse mask</td>
+<td>area-weighted median component area A (components ≥ 30 px); cap A ≤ π(1.2·r₉₀)² where r₉₀ = 90th percentile of distance-transform peak heights; d = √(4A/π)</td>
+<td>typical diameter d (px)</td>
+<td><code>_typical</code>, L94–116</td>
+<td>makes every later parameter scale with the nucleus, so 40X and high-zoom 63X are handled</td>
+<td>chromatin-textured nuclei can bias A; cap limits it</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Final mask (pass 2)</td>
+<td>R, d</td>
+<td>Gaussian(R, σ = max(1.5, d/12)) &gt; Otsu; closing r = max(1, round(d/10)); fill holes; opening r = 1</td>
+<td>mask M</td>
+<td>L118</td>
+<td>smoothing at nuclear scale keeps one nucleus as one object</td>
+<td>over-closing merges close neighbours</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Fragment count</td>
+<td>M</td>
+<td>components with 0.08·A ≤ area &lt; 0.25·A (and ≥ 4 px)</td>
+<td><code>fragments</code></td>
+<td>L119–122</td>
+<td>DNA fragments (apoptosis sign)</td>
+<td>noise specks, split nuclei counted</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Small-object removal</td>
+<td>M</td>
+<td>remove components &lt; max(0.25·A, 8) px</td>
+<td>M′</td>
+<td>L123</td>
+<td>fragments are not nuclei</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Watershed split</td>
+<td>M′</td>
+<td>D = Gaussian(EDT(M′), max(1, d/15)); markers = <code>peak_local_max(D, min_distance = max(0.6d, 3), threshold_abs = 0.12d)</code>; labels = watershed(−D, markers, mask = M′)</td>
+<td>label image L</td>
+<td>L124–129</td>
+<td>split touching nuclei</td>
+<td>kidney-shaped nuclei split in two; touching pairs with one peak stay merged</td>
+</tr>
+<tr>
+<td>11</td>
+<td>QC</td>
+<td>L</td>
+<td>≥ 15 nuclei; median area ≥ 40 px; standard export</td>
+<td><code>insufficient_reasons</code></td>
+<td><code>assess</code> L256–271</td>
+<td>ratios are unstable on tiny samples</td>
+<td>—</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Features</td>
+<td>L, P</td>
+<td>§3</td>
+<td>7 indicators + extras</td>
+<td><code>measure</code> L143–195</td>
+<td>quantify damage-related morphology</td>
+<td>see feature report</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Reference</td>
+<td>Control features</td>
+<td>median and robust SD per indicator, leave-one-out for Controls</td>
+<td>(μ, s) per indicator</td>
+<td><code>build_reference</code> L208–217</td>
+<td>define "untreated"</td>
+<td>Controls are 40X, one acquisition group</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Grade</td>
+<td>features, reference</td>
+<td>robust z → points → grade; confidence; soft likelihoods</td>
+<td>grade, confidence, rationale</td>
+<td><code>grade</code> L220–244</td>
+<td>transparent, explainable rule</td>
+<td>cut-offs not validated</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Evidence</td>
+<td>grade, QC</td>
+<td>INSUFFICIENT_EVIDENCE overrides the grade (candidate kept); confidence capped 0.3</td>
+<td>final output</td>
+<td>grading script L95–105; <code>nucleus.py</code> L466–492</td>
+<td>never present a weak measurement as a grade</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Libraries: NumPy, SciPy (<code>ndimage.gaussian_filter</code>, <code>binary_closing</code>, <code>binary_fill_holes</code>, <code>binary_opening</code>,
+<code>distance_transform_edt</code>, <code>laplace</code>, <code>spatial.cKDTree</code>, <code>spatial.ConvexHull</code>), scikit-image (<code>threshold_otsu</code>, <code>label</code>,
+<code>remove_small_objects</code>, <code>peak_local_max</code>, <code>watershed</code>, <code>regionprops</code>, <code>points_in_poly</code>, <code>find_boundaries</code>), Pillow.</p>
+<p><img alt="Segmentation workflow" src="file:///E:/cornea/reports/FINAL_VISUALS/algorithm/segmentation_workflow.png" /></p>
+<p><em>Figure 2. Two-pass scale-adaptive segmentation (algorithm diagram).</em></p>
+<p><img alt="Steps on a real image" src="file:///E:/cornea/reports/FINAL_VISUALS/segmentation/steps_Nuc_MET7_63X_11.png" /></p>
+<p><em>Figure 3. Actual intermediate arrays for <code>Nucleus/MET/5 mM met 7 days/63x/Nuc_MET7_63X_11.jpg</code> (sha256 1bba975d…):
+original, background-subtracted √ intensity, binary mask (σ = 8.2, closing r = 10), watershed labels with markers,
+final overlay, centroids + nearest-neighbour links. Produced by <code>scripts/final_visuals_data.py</code> calling
+<code>severity_rules.segment()</code>. Note the two kidney-shaped nuclei in the centre split in two.</em></p>
+<h2>2. How the reference is selected</h2>
+<ul>
+<li>Pool = every image whose folder condition is <strong>Control</strong> (untreated) and that passes QC: <strong>11 images, all 40X</strong>
+  (<code>REFERENCE_CONDITION = "Control"</code>, grading script L37, L84–85).</li>
+<li>The reference is a <em>distribution</em>, not a label. Controls are graded too.</li>
+<li><strong>Leave-one-out</strong>: when a Control image is graded, the reference is rebuilt from the other 10
+  (<code>build_reference(ref_pool, exclude=iid)</code>, L98). Non-Control images use all 11.</li>
+<li>At least 5 reference images are required, otherwise the script stops (L86).</li>
+<li>The web API uses the <strong>stored full reference</strong> (n = 11) from <code>features.json</code>, without leave-one-out, because an
+  uploaded file has no identity in the reference.</li>
+</ul>
+<h2>3. Reference statistics (actual, n = 11)</h2>
+<p>For each indicator k with reference values v:</p>
+<div class="arithmatex">\[\mu_k = \operatorname{median}(v), \qquad \text{MAD}_k = \operatorname{median}(|v-\mu_k|), \qquad
+s_k = \max\big(1.4826\cdot\text{MAD}_k,\ \max(0.10\,|\mu_k|,\ m_k)\big)\]</div>
+<p>where <span class="arithmatex">\(m_k\)</span> = 0.01 (gap fraction), 0.02 (condensed fraction, fragment ratio), 0.001 otherwise (<code>MIN_SD</code>, L52, L213–216).
+1.4826 × MAD estimates the SD for normal data while resisting outliers. The floor stops near-constant indicators (e.g. gap
+fraction is 0 in almost every Control) from turning a trivial value into a huge z.</p>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>median μ</th>
+<th>1.4826·MAD</th>
+<th>floor</th>
+<th>s used</th>
+<th>floor active?</th>
+<th>Control range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>spacing_index</td>
+<td>1.3936</td>
+<td>0.0813</td>
+<td>0.1394</td>
+<td><strong>0.1394</strong></td>
+<td>yes</td>
+<td>1.234–1.663</td>
+</tr>
+<tr>
+<td>spacing_cv</td>
+<td>0.2772</td>
+<td>0.0402</td>
+<td>0.0277</td>
+<td><strong>0.0402</strong></td>
+<td>no</td>
+<td>0.208–0.365</td>
+</tr>
+<tr>
+<td>gap_fraction</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0100</td>
+<td><strong>0.0100</strong></td>
+<td>yes</td>
+<td>0.000–0.002</td>
+</tr>
+<tr>
+<td>area_cv</td>
+<td>0.4135</td>
+<td>0.0805</td>
+<td>0.0414</td>
+<td><strong>0.0805</strong></td>
+<td>no</td>
+<td>0.339–0.539</td>
+</tr>
+<tr>
+<td>irregular_fraction</td>
+<td>0.2061</td>
+<td>0.0801</td>
+<td>0.0206</td>
+<td><strong>0.0801</strong></td>
+<td>no</td>
+<td>0.080–0.298</td>
+</tr>
+<tr>
+<td>condensed_fraction</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0200</td>
+<td><strong>0.0200</strong></td>
+<td>yes</td>
+<td>0.000–0.015</td>
+</tr>
+<tr>
+<td>fragment_ratio</td>
+<td>0.1452</td>
+<td>0.0587</td>
+<td>0.0200</td>
+<td><strong>0.0587</strong></td>
+<td>no</td>
+<td>0.051–0.228</td>
+</tr>
+</tbody>
+</table>
+<p>Source: <code>reports/NUCLEUS_SEVERITY_VISUAL_REVIEW/features.json</code> → <code>reference_stats</code>; raw MAD re-computed from the 11
+Control rows.</p>
+<h2>4. Normalisation, points and grade</h2>
+<p>All seven indicators are oriented so that <strong>larger = more damage-like</strong> (<code>INDICATORS</code>, sign +1). For image value <span class="arithmatex">\(x_k\)</span>:</p>
+<div class="arithmatex">\[z_k = \frac{x_k-\mu_k}{s_k}, \qquad
+p_k = \begin{cases}2 &amp; z_k&gt;4\\ 1 &amp; 2&lt;z_k\le4\\ 0 &amp; z_k\le 2\end{cases}, \qquad P=\sum_{k=1}^{7}p_k\ (0\ldots14)\]</div>
+<div class="arithmatex">\[\text{grade}=\begin{cases}\text{CONTROL} &amp; P\le1\\ \text{MILD} &amp; 2\le P\le4\\ \text{MODERATE} &amp; 5\le P\le7\\ \text{SEVERE} &amp; P\ge8\end{cases}\]</div>
+<p>(<code>POINT_CUTS = (2, 4)</code>, <code>GRADE_CUTS = (2, 5, 8)</code>, L46–47, L227–234.) Only one-sided deviations score: a value <em>below</em>
+the reference (e.g. fewer irregular nuclei) never adds points. A single indicator gives at most 2 points, i.e. at most
+MILD; MODERATE needs ≥ 3 indicators abnormal together. This is deliberate protection against a single artefact.</p>
+<p><img alt="Grading workflow" src="file:///E:/cornea/reports/FINAL_VISUALS/algorithm/reference_and_grading_workflow.png" /></p>
+<p><em>Figure 4. Reference statistics and grading (algorithm diagram, equations as implemented).</em></p>
+<h2>5. Confidence</h2>
+<div class="arithmatex">\[\text{margin}=\min_{b\in\{1.5,\,4.5,\,7.5\}}|P-b|,\qquad c=\min(0.9,\ 0.35+0.15\cdot\text{margin})\]</div>
+<p>then <span class="arithmatex">\(c \le 0.45\)</span> if fewer than 30 nuclei, rounded to 2 decimals (L235–241). The batch script also caps <span class="arithmatex">\(c \le 0.5\)</span> for
+"low focus" (focus score &lt; 0.5, none occurred) and <span class="arithmatex">\(c \le 0.3\)</span> for INSUFFICIENT_EVIDENCE (L103–105).
+Resulting values in this dataset: P = 0 → 0.57; P = 1 or 2 → 0.42; &lt; 30 nuclei → ≤ 0.45; insufficient → 0.30.
+Confidence is a <strong>distance-to-boundary heuristic</strong>, not a calibrated probability.</p>
+<h2>6. Rule-derived grade likelihoods (shown as bars in the app)</h2>
+<div class="arithmatex">\[\ell_g = -\frac{(P-c_g)^2}{2\cdot1.5^2},\quad c=(0,\,3,\,6,\,9.5),\qquad q_g=\frac{e^{\ell_g}}{\sum_h e^{\ell_h}}\]</div>
+<p>(<code>_soft_probabilities</code>, L247–253.) A smoothed picture of where P sits between the cut-offs. Labelled in the app and API as
+<strong>"NOT calibrated probabilities"</strong>.</p>
+<h2>7. INSUFFICIENT_EVIDENCE</h2>
+<p>Assigned (candidate grade kept, confidence ≤ 0.3) when any of:
+- non-standard export (crop, different size/format; batch only, from the manifest);
+- fewer than 15 nuclei segmented (<code>MIN_NUCLEI</code>);
+- median nuclear area &lt; 40 px (nuclei too small to measure shape);
+- the image cannot be decoded, or fewer than 3 nuclei (no features → no grade).</p>
+<h2>8. Magnification and calibration</h2>
+<ul>
+<li><strong>Magnification is never an input.</strong> Segmentation parameters scale with the per-image nuclear diameter d, and every
+  graded indicator is a ratio of lengths or a fraction, so it does not depend on pixel size.</li>
+<li><strong>Calibration is used only for reporting.</strong> If <code>pixel_size_um</code> is known (H1 CZI; or typed by an operator in the app),
+  density = nuclei / (H·W·px²) in mm² and the JCS band are added to the output "for information only". They never
+  change the grade.</li>
+<li><strong>Known difference between batch and web.</strong> The batch run passes the manifest's <code>standard_export</code> flag. The API passes
+  <code>standard_export=True</code> for every upload (<code>nucleus.py</code> L461), so an uploaded crop is only marked insufficient if it also
+  fails the nucleus-count or size test. Example: the 7-nucleus PNG crop is INSUFFICIENT in both; the 44-nucleus PNG crop
+  and <code>Nuc_H7_63X_9.jpg</code> would be graded through the web while the batch CSV marks them INSUFFICIENT. Controls uploaded to
+  the web are graded against n = 11, not leave-one-out n = 10. Neither changed any grade we tested.</li>
+</ul>
+<p><img alt="Decision flowchart" src="file:///E:/cornea/reports/FINAL_VISUALS/algorithm/severity_decision_flowchart.png" /></p>
+<p><em>Figure 5. Severity decision and evidence-status flowchart (algorithm diagram).</em></p>
+<h2>9. Worked example: <code>Nuc_MET7_63X_11.jpg</code> (actual values)</h2>
+<p>File <code>Nucleus/MET/5 mM met 7 days/63x/Nuc_MET7_63X_11.jpg</code>, sha256 <code>1bba975de08e2fd1216adb757a11b91cb9f4f45b31b08029820e4a81efcc5a55</code>,
+source condition Met (context only), 63X, no pixel size. Typical nuclear diameter d = 98.3 px → σ = 8.2, closing r = 10,
+min peak distance 58 px. 23 nuclei segmented.</p>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>x (image)</th>
+<th>μ (ref)</th>
+<th>s (ref)</th>
+<th>z = (x−μ)/s</th>
+<th>points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>spacing_index</td>
+<td>1.3289</td>
+<td>1.3936</td>
+<td>0.1394</td>
+<td>−0.46</td>
+<td>0</td>
+</tr>
+<tr>
+<td>spacing_cv</td>
+<td>0.2709</td>
+<td>0.2772</td>
+<td>0.0402</td>
+<td>−0.16</td>
+<td>0</td>
+</tr>
+<tr>
+<td>gap_fraction</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0100</td>
+<td>0.00</td>
+<td>0</td>
+</tr>
+<tr>
+<td>area_cv</td>
+<td>0.5914</td>
+<td>0.4135</td>
+<td>0.0805</td>
+<td><strong>+2.21</strong></td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>irregular_fraction</td>
+<td>0.2174</td>
+<td>0.2061</td>
+<td>0.0801</td>
+<td>+0.14</td>
+<td>0</td>
+</tr>
+<tr>
+<td>condensed_fraction</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0200</td>
+<td>0.00</td>
+<td>0</td>
+</tr>
+<tr>
+<td>fragment_ratio</td>
+<td>0.3043</td>
+<td>0.1452</td>
+<td>0.0587</td>
+<td><strong>+2.71</strong></td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td><strong>Total P</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>2 → MILD</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Confidence: margin = |2 − 1.5| = 0.5 → 0.35 + 0.075 = 0.425; 23 &lt; 30 nuclei → cap 0.45 (not binding) → <strong>0.42</strong>.</li>
+<li>Likelihoods: CONTROL 0.331, <strong>MILD 0.645</strong>, MODERATE 0.023, SEVERE 0.000.</li>
+<li>Evidence status: <strong>PROVISIONAL</strong> (gradable, standard export).</li>
+<li>Rationale shown in the app (verbatim): "2 damage points against the untreated-control reference (n=11); abnormal:
+  area_cv 0.591 (z +2.2, +1); fragment_ratio 0.304 (z +2.7, +1)".</li>
+<li><strong>Honest reading.</strong> Figure 3 shows two kidney-shaped nuclei split into halves by the watershed. Splitting creates small
+  objects, which raises nuclear-area CV, and the field holds only 23 nuclei. This MILD candidate may be a segmentation
+  artefact rather than damage. That is exactly why it carries low confidence and goes to Mam for review.</li>
+</ul>
+<p><img alt="MILD example" src="file:///E:/cornea/reports/FINAL_VISUALS/grading/example_mild_Nuc_MET7_63X_11.png" /></p>
+<p><em>Figure 6. The worked example as graded (actual data, grades CSV + features.json).</em></p>
+<p>For contrast, <code>Nuc_c_40x_1.jpg</code> (Control, 117 nuclei). Batch run, leave-one-out n = 10: z = +1.95 spacing index,
+−0.51 spacing CV, 0.00 gaps, +1.60 area CV, +0.65 irregular, 0.00 condensed, +1.20 fragments. No z &gt; 2, so P = 0 → CONTROL,
+confidence 0.57. Uploaded through the web (full reference n = 11) the z-values shift slightly (+1.93, −0.54, 0, +1.16, …)
+and the grade is the same
+(<code>FINAL_VISUALS/grading/example_control_Nuc_c_40x_1.png</code>).</p>
+<h2>10. What the algorithm is and is not</h2>
+<ul>
+<li>It <strong>is</strong> a transparent, deterministic, reproducible measurement-and-rule system whose every grade can be traced to
+  numbers and a reason.</li>
+<li>It <strong>is not</strong> a trained model, a clinical standard, or validated against any expert. Its four-level output is a
+  research construct until Mam's grades allow agreement statistics (quadratic-weighted κ, confusion matrix).</li>
+</ul><p class="src">Source file: reports/FINAL_SEVERITY_ALGORITHM_EXPLANATION.md</p></section><section class="doc" id="part-6"><h1 class="doc-title"><span class="part">Part 6</span><br>Feature engineering and measurements</h1>
+<p>All features come from <code>severity_rules.measure()</code> (L143–195), <code>focus_score()</code> (L198) and <code>assess()</code> (L256), computed on
+the watershed label image L and the DAPI plane P. Notation: nuclei i = 1…N are regions of L with area ≥ 8 px; <span class="arithmatex">\(a_i\)</span> area,
+<span class="arithmatex">\(\bar I_i\)</span> mean DAPI intensity, <span class="arithmatex">\(\text{sol}_i\)</span> solidity (area / convex-hull area), <span class="arithmatex">\(c_i\)</span> centroid. "Inner" nuclei do not
+touch the image border; shape statistics use inner nuclei when there are ≥ 10 of them, otherwise all.</p>
+<p><img alt="Feature extraction" src="file:///E:/cornea/reports/FINAL_VISUALS/algorithm/feature_extraction_workflow.png" /></p>
+<p><em>Figure 1. Feature extraction workflow (algorithm diagram, formulas as implemented).</em></p>
+<h2>1. Feature dictionary</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Definition (as implemented)</th>
+<th>Biological interpretation</th>
+<th>Unit</th>
+<th>Type</th>
+<th>Used for grade?</th>
+<th>Limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nuclei_count</code></td>
+<td>N</td>
+<td>Cells in the field (one nucleus per endothelial cell, mostly)</td>
+<td>count</td>
+<td>measured</td>
+<td>QC (≥ 15; &lt; 30 lowers confidence)</td>
+<td>field size differs by zoom; missed dim nuclei; split nuclei double-count</td>
+</tr>
+<tr>
+<td><code>median_nuclear_area_px</code></td>
+<td><span class="arithmatex">\(\tilde a = \text{median}(a_i^{inner})\)</span></td>
+<td>nuclear size</td>
+<td>px²</td>
+<td>measured</td>
+<td>QC (≥ 40)</td>
+<td>pixel units, not comparable across zoom</td>
+</tr>
+<tr>
+<td><code>nuclear_eq_diameter_px</code></td>
+<td><span class="arithmatex">\(D=\sqrt{4\tilde a/\pi}\)</span></td>
+<td>nuclear size</td>
+<td>px</td>
+<td>derived</td>
+<td>normaliser</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong><code>spacing_index</code></strong></td>
+<td><span class="arithmatex">\(\text{median}_i\,\text{NN}_i / D\)</span>, NN = distance to the nearest other centroid (k-d tree)</td>
+<td>Cells spread out after cell loss / enlargement → higher</td>
+<td>ratio (scale-free)</td>
+<td>derived</td>
+<td><strong>yes</strong></td>
+<td>depends on nuclear size too (nuclear swelling lowers it); oblique sections compress spacing</td>
+</tr>
+<tr>
+<td><strong><code>spacing_cv</code></strong></td>
+<td><span class="arithmatex">\(\text{SD}(\text{NN})/\text{median}(\text{NN})\)</span></td>
+<td>spatial disorder; proxy for polymegathism</td>
+<td>ratio</td>
+<td>derived</td>
+<td><strong>yes</strong></td>
+<td>missed nuclei create long NN distances</td>
+</tr>
+<tr>
+<td><strong><code>gap_fraction</code></strong></td>
+<td>fraction of a 4-px grid of points inside the nuclei's convex hull whose distance to the nearest centroid &gt; 2·median NN</td>
+<td>nucleus-free (cell-free) regions</td>
+<td>fraction</td>
+<td>derived</td>
+<td><strong>yes</strong></td>
+<td>out-of-focus regions and tissue edges mimic gaps (e.g. 10X H1 field)</td>
+</tr>
+<tr>
+<td><strong><code>area_cv</code></strong></td>
+<td><span class="arithmatex">\(\text{SD}(a^{inner})/\text{mean}(a^{inner})\)</span></td>
+<td>nuclear pleomorphism / size variability</td>
+<td>ratio</td>
+<td>derived</td>
+<td><strong>yes</strong></td>
+<td>over-splitting and merging both inflate it</td>
+</tr>
+<tr>
+<td><strong><code>irregular_fraction</code></strong></td>
+<td>fraction with solidity &lt; 0.85</td>
+<td>lobulated / irregular nuclei</td>
+<td>fraction</td>
+<td>derived</td>
+<td><strong>yes</strong></td>
+<td>kidney-shaped normal nuclei; merged pairs</td>
+</tr>
+<tr>
+<td><strong><code>condensed_fraction</code></strong></td>
+<td>fraction with <span class="arithmatex">\(a_i &lt; 0.5\tilde a\)</span> <strong>and</strong> <span class="arithmatex">\(\bar I_i &gt; 1.5\,\text{median}(\bar I)\)</span></td>
+<td>pyknosis / chromatin condensation (apoptosis)</td>
+<td>fraction</td>
+<td>derived</td>
+<td><strong>yes</strong></td>
+<td>bright small debris; saturation</td>
+</tr>
+<tr>
+<td><strong><code>fragment_ratio</code></strong></td>
+<td>(# mask pieces with area in [0.08 A, 0.25 A), ≥ 4 px) / N, A = typical nuclear area</td>
+<td>DNA fragmentation (apoptotic bodies)</td>
+<td>ratio</td>
+<td>derived</td>
+<td><strong>yes</strong></td>
+<td>noise specks, textured chromatin fragments</td>
+</tr>
+<tr>
+<td><code>foreground_fraction</code></td>
+<td>fraction of pixels inside any nucleus</td>
+<td>nuclear coverage</td>
+<td>fraction</td>
+<td>derived</td>
+<td>no (reported)</td>
+<td>zoom-dependent</td>
+</tr>
+<tr>
+<td><code>focus_score</code></td>
+<td><span class="arithmatex">\(10^4\cdot\text{Var}(\nabla^2 G_{\sigma=1}(P))\)</span></td>
+<td>sharpness</td>
+<td>a.u.</td>
+<td>measured</td>
+<td>confidence cap if &lt; 0.5 (none occurred)</td>
+<td>depends on content density</td>
+</tr>
+<tr>
+<td><code>saturated_fraction</code></td>
+<td>fraction of pixels with P ≥ 0.99</td>
+<td>over-exposure</td>
+<td>fraction</td>
+<td>measured</td>
+<td>no (reported)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>calibrated_nuclear_density_per_mm2</code></td>
+<td><span class="arithmatex">\(N / ((H\,p/1000)(W\,p/1000))\)</span>, p = µm/px</td>
+<td>ECD surrogate (Ninotta 2026)</td>
+<td>nuclei/mm²</td>
+<td>estimated</td>
+<td><strong>no</strong> (information only)</td>
+<td>H1 only; edge effects in small fields; nucleus ≠ cell in every case</td>
+</tr>
+<tr>
+<td><code>mean_nuclear_area_um2</code></td>
+<td><span class="arithmatex">\(\tilde a\,p^2\)</span> (median, despite the name)</td>
+<td>nuclear size</td>
+<td>µm²</td>
+<td>estimated</td>
+<td>no</td>
+<td>H1 only; field name says "mean" but the code uses the median</td>
+</tr>
+<tr>
+<td><code>jcs_ecd_band_information_only</code></td>
+<td>JCS band of the density</td>
+<td>clinical context</td>
+<td>label</td>
+<td>derived</td>
+<td><strong>no</strong></td>
+<td>human clinical thresholds</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Requested measurements that are not available</h2>
+<table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th>Status</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cell count / cell area / cell-area CV (true polymegathism)</td>
+<td>unavailable</td>
+<td>no cell-border stain in the exports</td>
+</tr>
+<tr>
+<td>Hexagonality (pleomorphism)</td>
+<td>unavailable</td>
+<td>needs cell polygons</td>
+</tr>
+<tr>
+<td>Junction (ZO-1) / PAMR integrity</td>
+<td>unavailable</td>
+<td>channels not exported</td>
+</tr>
+<tr>
+<td>Viability (live/dead)</td>
+<td>unavailable</td>
+<td>DAPI stains all fixed nuclei</td>
+</tr>
+<tr>
+<td>Nuclear density for the 64 non-H1 images</td>
+<td>unavailable</td>
+<td>no pixel size</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Classification of features</h2>
+<ul>
+<li><strong>Directly measured:</strong> nuclei count, nuclear areas, intensities, solidity, centroids, focus, saturation.</li>
+<li><strong>Derived (scale-free ratios):</strong> the seven graded indicators.</li>
+<li><strong>Estimated (need calibration):</strong> density, nuclear area in µm², JCS band.</li>
+<li><strong>Not biologically validated as severity indicators:</strong> all seven graded indicators. They are plausible proxies chosen
+  from the literature on cell loss, polymegathism, cell-free areas and apoptotic nuclear change, but no study links their
+  values to Mild/Moderate/Severe.</li>
+</ul>
+<h2>4. Why nuclear density ≠ endothelial cell density in every field</h2>
+<ol>
+<li>Most endothelial cells have one nucleus, but dividing or binucleate cells, and any stromal or debris nuclei in focus,
+   break the one-to-one rule.</li>
+<li>Segmentation errors change N: dim out-of-focus nuclei are missed (density too low; see <code>Nuc_H1_40X_3</code>, 1,615/mm²),
+   split nuclei double-count.</li>
+<li>Small high-zoom fields contain 20–35 nuclei, so partial nuclei on the border are a large share. Those fields read high
+   (<code>Nuc_H1_63X_5</code>/<code>_7</code>: 6,588/mm² with 30 nuclei).</li>
+<li>A tilted or folded sample projects area onto the image plane differently.</li>
+<li>Pixel size is known only for H1. Typing a guessed pixel size would fabricate a density, so the app requires it from
+   metadata.</li>
+</ol>
+<p>Well-sampled H1 fields (≥ 80 nuclei) give <strong>3,303–5,490 nuclei/mm²</strong> (<code>Nuc_H1_63X_2</code> 3,303 with 167 nuclei;
+<code>63X_3</code> 5,490; <code>63X_8</code> 5,051; <code>63X_9</code> 4,444; <code>20X_1</code> 4,735; <code>63X_6</code> 4,502; <code>Image23_MIP</code> 5,435; <code>10X_1</code> 2,551 with
+tissue-edge gaps). This supports the "about 3,300–5,500" statement for well-sampled fields, with the 10X field as an
+exception.</p>
+<p><img alt="H1 density" src="file:///E:/cornea/reports/FINAL_VISUALS/charts/h1_calibrated_density.png" /></p>
+<p><em>Figure 2. Calibrated nuclear density for the 17 H1 images (actual data). Small fields overestimate.</em></p>
+<h2>5. Feature distributions vs the reference</h2>
+<p><img alt="Feature distributions" src="file:///E:/cornea/reports/FINAL_VISUALS/charts/feature_distributions.png" /></p>
+<p><em>Figure 3. Each dot is one gradable image; band = reference median ± 2 robust SD (actual data, features.json).</em></p>
+<p>Observations (verified in the median table of <code>FINAL_NUCLEUS_DATASET_PROFILE.md</code>): treated groups sit <strong>at or below</strong>
+the Control reference on almost every indicator. Only a handful of images exceed z = 2 on any indicator. Because a
+point needs a value <em>above</em> the reference, the rule produces almost only CONTROL. This is consistent with the lab's
+finding that hypothermic damage is junctional, and it is also affected by the 40X-vs-63X acquisition difference.</p><p class="src">Source file: reports/FINAL_FEATURE_ENGINEERING_ANALYSIS.md</p></section><section class="doc" id="part-7"><h1 class="doc-title"><span class="part">Part 7</span><br>Algorithm and model comparison</h1>
+<p>Two completely different tasks were worked on. They are reported separately.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Severity track (main research goal)</strong></th>
+<th><strong>Condition pilot (appendix)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classes</td>
+<td>CONTROL / MILD / MODERATE / SEVERE (+ INSUFFICIENT_EVIDENCE)</td>
+<td>Control / Hypo / Hypo+Met / Met (experimental groups)</td>
+</tr>
+<tr>
+<td>Labels</td>
+<td>none from an expert; grades are produced by a rule</td>
+<td>folder names</td>
+</tr>
+<tr>
+<td>Method in use</td>
+<td>deterministic rule on measured nuclear features</td>
+<td>frozen DINOv2-small + handcrafted features, logistic regression</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td><strong>none can be measured</strong> (no ground truth)</td>
+<td>grouped-CV macro-F1 0.676 ± 0.216 — <em>for conditions, not severity</em></td>
+</tr>
+</tbody>
+</table>
+<h2>1. Severity track: approaches considered</h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Task</th>
+<th>Actually run?</th>
+<th>Result</th>
+<th>Strengths</th>
+<th>Weaknesses</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct published thresholds (JCS ECD bands)</td>
+<td>clinical density grade</td>
+<td><strong>Run as information only</strong> on the 17 calibrated H1 images</td>
+<td>16 "Normal (≥ 2000)", 1 "Grade 1" (<code>Nuc_H1_40X_3</code>, 1,615/mm², likely focus/segmentation)</td>
+<td>published, simple</td>
+<td>human clinical bands; calibration for 17/81 only; density only</td>
+<td>report, never grade</td>
+</tr>
+<tr>
+<td>Reference-normalised rule-based grading (robust z, points)</td>
+<td>provisional morphological grade</td>
+<td><strong>Yes, all 81 images</strong></td>
+<td>CONTROL 72 · MILD 5 · MODERATE 0 · SEVERE 0 · INSUFFICIENT 4</td>
+<td>needs no labels; transparent; scale-free; every grade has a reason; reproducible</td>
+<td>cut-offs project-specific; reference is 40X Controls only; DAPI-only features</td>
+<td><strong>selected (provisional)</strong></td>
+</tr>
+<tr>
+<td>Supervised classical ML (LogReg, linear SVM, RF, gradient boosting) on severity labels</td>
+<td>four-class severity</td>
+<td><strong>No</strong></td>
+<td>—</td>
+<td>code ready (<code>nucleus_benchmark.py</code>, task <code>severity</code>)</td>
+<td>0 expert labels; the rule's own labels have 0 MODERATE/SEVERE</td>
+<td>blocked</td>
+</tr>
+<tr>
+<td>CNN fine-tuning (ResNet18, EfficientNet-B0, MobileNetV3, ConvNeXt-T) for severity</td>
+<td>four-class severity</td>
+<td><strong>No</strong></td>
+<td>—</td>
+<td>code ready (<code>nucleus_finetune.py</code>, HPC stage 05)</td>
+<td>same; CNNs also under-performed even on the easier condition task with ~60 images</td>
+<td>blocked</td>
+</tr>
+<tr>
+<td>Frozen deep features (ResNet18 / EfficientNet / MobileNet / DINOv2) for severity</td>
+<td>four-class severity</td>
+<td><strong>No</strong></td>
+<td>—</td>
+<td>code ready</td>
+<td>no labels</td>
+<td>blocked</td>
+</tr>
+<tr>
+<td>Ordinal heads (CORAL, CORN)</td>
+<td>ordered severity</td>
+<td><strong>Implemented, tested on synthetic labels only</strong> (end-to-end test in a temp copy)</td>
+<td>no real result</td>
+<td>respects order CONTROL &lt; MILD &lt; MODERATE &lt; SEVERE</td>
+<td>needs labels in all four classes</td>
+<td>blocked</td>
+</tr>
+<tr>
+<td>Training a model on the rule's own grades</td>
+<td>"severity"</td>
+<td><strong>Deliberately not run</strong></td>
+<td>—</td>
+<td>—</td>
+<td>circular: it would measure how well a model copies the rule, not accuracy; 72/5/0/0 makes 4-class CV impossible (grouped CV needs ≥ 2 groups per class)</td>
+<td>rejected</td>
+</tr>
+</tbody>
+</table>
+<h3>Why the rule and not a CNN, today</h3>
+<ol>
+<li><strong>No ground truth.</strong> There are 0 expert grades. A supervised model needs labels; any metric without them is meaningless.</li>
+<li><strong>Class coverage.</strong> The only available grades (from the rule) are 72 CONTROL, 5 MILD, 0 MODERATE, 0 SEVERE. A
+   four-class model cannot learn or be evaluated on classes with no examples.</li>
+<li><strong>Data size.</strong> 81 unique images from few corneas. On the condition task, fine-tuned CNNs scored 0.28–0.48 macro-F1,
+   well below frozen features (0.68). Severity labels would be even scarcer per class.</li>
+<li><strong>Explainability for review.</strong> Mam can check every rule grade against a measured number and an overlay. A CNN's grade
+   could not be audited this way.</li>
+<li><strong>Reusability.</strong> When Mam's grades arrive, the rule becomes a baseline to compare against, and the existing grouped-CV
+   machinery runs the supervised comparison unchanged.</li>
+</ol>
+<h2>2. Validation actually done for the rule</h2>
+<ul>
+<li>Unit tests on synthetic nucleus lattices: correct nucleus count, density only with pixel size, <strong>simulated cell loss
+  raises the grade</strong>, a blank image is INSUFFICIENT, and condition labels can never be emitted (<code>tests/test_nucleus_severity_rules.py</code>, 5 tests).</li>
+<li>Visual inspection of overlays at 40X, 63X and high-zoom 63X (all 81 overlays in <code>reports/NUCLEUS_SEVERITY_VISUAL_REVIEW/overlays/</code>).</li>
+<li>Reproducibility: a fresh in-memory re-run matched the CSV on all 81 images.</li>
+<li><strong>Not done (cannot be yet):</strong> agreement with an expert (QWK, confusion matrix), inter-rater reliability, external validation.</li>
+</ul>
+<h2>Appendix A — Condition pilot (NOT severity)</h2>
+<blockquote>
+<p>These are <strong>experimental-condition</strong> results (Control / Hypo / Hypo+Met / Met). They say nothing about how damaged an
+image is. Source: <code>exports/nucleus_final_export/evaluation/model_comparison_all.csv</code> (54 candidates, verified), HPC
+report <code>reports/NUCLEUS_HPC_DEMO_RESULTS_2026-11-06.md</code>.</p>
+</blockquote>
+<p>Design: 60 originals (Control 11, Hypo 7, Hypo+Met 14, Met 28; H1 and non-standard exports excluded), 56 leakage groups,
+StratifiedGroupKFold(5) × 3 seeds, inner CV for hyperparameters, augmentation of training folds only. No independent test
+set. Groups are image families, not corneas.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Inputs</th>
+<th>Actually run?</th>
+<th>Outer macro-F1 (mean ± SD, 15 folds)</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logistic Regression</td>
+<td>DINOv2-small + handcrafted</td>
+<td>yes</td>
+<td><strong>0.676 ± 0.216</strong> (BA 0.703, MCC 0.646)</td>
+<td><strong>selected</strong> (tie rule: within 0.01 of best, simpler)</td>
+</tr>
+<tr>
+<td>Linear SVM</td>
+<td>DINOv2-small + handcrafted</td>
+<td>yes</td>
+<td>0.683 ± 0.190</td>
+<td>best mean, but tie → simpler model chosen</td>
+</tr>
+<tr>
+<td>RBF SVM</td>
+<td>frozen ResNet18</td>
+<td>yes</td>
+<td>0.592 ± 0.141</td>
+<td>rejected</td>
+</tr>
+<tr>
+<td>Linear SVM</td>
+<td>frozen EfficientNet-B0</td>
+<td>yes</td>
+<td>0.578 ± 0.125</td>
+<td>rejected</td>
+</tr>
+<tr>
+<td>Logistic Regression</td>
+<td>DINOv2-small alone</td>
+<td>yes</td>
+<td>0.566 ± 0.171</td>
+<td>rejected (handcrafted features add ~0.11)</td>
+</tr>
+<tr>
+<td>Gradient boosting (HistGB)</td>
+<td>frozen ResNet18</td>
+<td>yes</td>
+<td>0.551 ± 0.128</td>
+<td>rejected</td>
+</tr>
+<tr>
+<td>XGBoost</td>
+<td>frozen EfficientNet-B0</td>
+<td>yes</td>
+<td>0.544 ± 0.119</td>
+<td>rejected</td>
+</tr>
+<tr>
+<td>Random Forest</td>
+<td>frozen ResNet18</td>
+<td>yes</td>
+<td>0.543 ± 0.137</td>
+<td>rejected</td>
+</tr>
+<tr>
+<td>Logistic Regression</td>
+<td>frozen MobileNetV3-Large</td>
+<td>yes</td>
+<td>0.527 ± 0.094</td>
+<td>rejected</td>
+</tr>
+<tr>
+<td>Linear SVM</td>
+<td>handcrafted only</td>
+<td>yes</td>
+<td>0.496 ± 0.144</td>
+<td>rejected</td>
+</tr>
+<tr>
+<td>Fine-tuned ConvNeXt-Tiny (CE)</td>
+<td>images</td>
+<td>yes</td>
+<td>0.482 ± 0.156</td>
+<td>rejected (over-fits)</td>
+</tr>
+<tr>
+<td>Fine-tuned ResNet18 (CE)</td>
+<td>images</td>
+<td>yes</td>
+<td>0.370 ± 0.162</td>
+<td>rejected</td>
+</tr>
+<tr>
+<td>Fine-tuned EfficientNet-B0 (CE)</td>
+<td>images</td>
+<td>yes</td>
+<td>0.341 ± 0.119</td>
+<td>rejected</td>
+</tr>
+<tr>
+<td>Fine-tuned MobileNetV3-Large (CE)</td>
+<td>images</td>
+<td>yes</td>
+<td>0.282 ± 0.125</td>
+<td>rejected</td>
+</tr>
+<tr>
+<td>Baseline: magnification only</td>
+<td>magnification</td>
+<td>yes</td>
+<td>0.221 ± 0.042</td>
+<td>reference</td>
+</tr>
+<tr>
+<td>Baseline: majority class</td>
+<td>—</td>
+<td>yes</td>
+<td>0.159 ± 0.010</td>
+<td>reference</td>
+</tr>
+<tr>
+<td>Ordinal (CORAL/CORN)</td>
+<td>—</td>
+<td>not run</td>
+<td>—</td>
+<td>not valid for nominal conditions</td>
+</tr>
+</tbody>
+</table>
+<p>Group bootstrap (2,000 resamples) for the selected model: macro-F1 0.686, 95% CI 0.564–0.788. Per-class recall: Control
+0.94, Hypo <strong>0.33</strong>, Hypo+Met 0.62, Met 0.87. Accuracy by magnification: 40X 0.82, 63X 0.71.</p>
+<p><img alt="Condition pilot comparison" src="file:///E:/cornea/reports/FINAL_VISUALS/charts/appendix_condition_pilot_comparison.png" /></p>
+<p><em>Figure A1. Condition-pilot comparison (actual data, condition task only).</em></p>
+<p>Why it is not evidence about severity: classes are treatment groups, not damage grades; each condition was imaged in one
+session from 1–3 corneas, so condition is confounded with session and objective (all Controls 40X); and the
+magnification-only baseline beats chance.</p><p class="src">Source file: reports/FINAL_ALGORITHM_AND_MODEL_COMPARISON.md</p></section><section class="doc" id="part-8"><h1 class="doc-title"><span class="part">Part 8</span><br>Results (provisional severity grading)</h1>
+<p>Source of truth: <code>reports/NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv</code> (81 rows, rubric <code>nucleus-provisional-rubric-1.0</code>,
+written by commit <code>c355d48</code>). On 2026-11-06 the grader was re-run in memory and matched the CSV on every image.</p>
+<blockquote>
+<p><strong>These are grade distributions, not model performance.</strong> No expert grade exists, so no accuracy, sensitivity,
+confusion matrix or κ can be computed. No such chart is included.</p>
+</blockquote>
+<h2>1. Grade distribution</h2>
+<table>
+<thead>
+<tr>
+<th>Grade</th>
+<th style="text-align: right;">Images</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CONTROL</td>
+<td style="text-align: right;">72</td>
+</tr>
+<tr>
+<td>MILD</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>MODERATE</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>SEVERE</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>INSUFFICIENT_EVIDENCE</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>81</strong></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Grades" src="file:///E:/cornea/reports/FINAL_VISUALS/charts/grade_distribution.png" /></p>
+<p><em>Figure 1. Provisional grade distribution (actual data).</em></p>
+<p>Damage points across all 81: P = 0 for 67 images, P = 1 for 7, P = 2 for 6 (5 MILD + 1 insufficient candidate),
+P = 4 for 1 (insufficient TIFF candidate). No image reached 5 points.</p>
+<h2>2. By source condition and magnification</h2>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>CONTROL</th>
+<th>MILD</th>
+<th>MOD</th>
+<th>SEV</th>
+<th>INSUFF.</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control (reference, leave-one-out)</td>
+<td>11</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>11</td>
+</tr>
+<tr>
+<td>H1 (undocumented)</td>
+<td>14</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>17</td>
+</tr>
+<tr>
+<td>Hypo</td>
+<td>7</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Hypo+Met</td>
+<td>14</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Met</td>
+<td>26</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>29</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>72</strong></td>
+<td><strong>5</strong></td>
+<td><strong>0</strong></td>
+<td><strong>0</strong></td>
+<td><strong>4</strong></td>
+<td><strong>81</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Magnification</th>
+<th>CONTROL</th>
+<th>MILD</th>
+<th>INSUFF.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10X</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>20X</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>40X</td>
+<td>30</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>63X</td>
+<td>40</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr>
+<td>unknown</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="By condition" src="file:///E:/cornea/reports/FINAL_VISUALS/charts/grade_by_condition.png" />
+<img alt="By magnification" src="file:///E:/cornea/reports/FINAL_VISUALS/charts/grade_by_magnification.png" /></p>
+<p><em>Figures 2–3. Grades by condition and by magnification (actual data).</em></p>
+<h2>3. Confidence</h2>
+<table>
+<thead>
+<tr>
+<th>Grade</th>
+<th>Confidence</th>
+<th>Images</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CONTROL</td>
+<td>0.57</td>
+<td>51</td>
+<td>0 points, ≥ 30 nuclei</td>
+</tr>
+<tr>
+<td>CONTROL</td>
+<td>0.45</td>
+<td>14</td>
+<td>0 points, &lt; 30 nuclei (cap)</td>
+</tr>
+<tr>
+<td>CONTROL</td>
+<td>0.42</td>
+<td>7</td>
+<td>1 point (close to the MILD boundary)</td>
+</tr>
+<tr>
+<td>MILD</td>
+<td>0.42</td>
+<td><strong>5 (all)</strong></td>
+<td>2 points, just over the boundary</td>
+</tr>
+<tr>
+<td>INSUFFICIENT_EVIDENCE</td>
+<td>0.30</td>
+<td>4</td>
+<td>insufficient cap</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Confidence" src="file:///E:/cornea/reports/FINAL_VISUALS/charts/confidence_distribution.png" /></p>
+<p><em>Figure 4. Confidence distribution (actual data).</em> No grade exceeds 0.57, which is the expected behaviour for a rule
+with no validated cut-offs.</p>
+<h2>4. The five MILD candidates (all low confidence 0.42)</h2>
+<table>
+<thead>
+<tr>
+<th>Image</th>
+<th>Condition · mag</th>
+<th>Nuclei</th>
+<th>Scoring indicator(s)</th>
+<th>Likely explanation (from overlays)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Nuc_H1_10X_1.jpg</code></td>
+<td>H1 · 10X</td>
+<td>461</td>
+<td>gap_fraction 0.060 (z +6.0, +2)</td>
+<td>tissue edge / low magnification: gaps are probably outside the tissue</td>
+</tr>
+<tr>
+<td><code>Nuc_H1_40X_2.jpg</code></td>
+<td>H1 · 40X</td>
+<td>43</td>
+<td>area_cv 0.796 (z +4.7, +2)</td>
+<td>dense blurry field, merged and missed nuclei</td>
+</tr>
+<tr>
+<td><code>Nuc_H1_40X_3.jpg</code></td>
+<td>H1 · 40X</td>
+<td>73</td>
+<td>area_cv 0.820 (z +5.1, +2)</td>
+<td>same; also the lowest density (1,615/mm²)</td>
+</tr>
+<tr>
+<td><code>Nuc_MET7_63X_3.jpg</code></td>
+<td>Met · 63X</td>
+<td>24</td>
+<td>area_cv 0.750 (z +4.2, +2)</td>
+<td>few nuclei, high zoom</td>
+</tr>
+<tr>
+<td><code>Nuc_MET7_63X_11.jpg</code></td>
+<td>Met · 63X</td>
+<td>23</td>
+<td>area_cv 0.591 (+1), fragment_ratio 0.304 (+1)</td>
+<td>kidney-shaped nuclei split by watershed</td>
+</tr>
+</tbody>
+</table>
+<p>None is a convincing biological damage signal on its own. They are the right images to show Mam first.</p>
+<h2>5. INSUFFICIENT_EVIDENCE (4)</h2>
+<table>
+<thead>
+<tr>
+<th>Image</th>
+<th>Reason</th>
+<th>Candidate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Nuc_H7_63X_9.jpg</code> (Hypo)</td>
+<td>non-standard export (2082 × 1410)</td>
+<td>CONTROL (71 nuclei, 0 pts)</td>
+</tr>
+<tr>
+<td><code>Nuc_H7_MET7_63X_1.png</code> (Hypo+Met, batch 1)</td>
+<td>crop 259 × 232</td>
+<td>CONTROL (44 nuclei)</td>
+</tr>
+<tr>
+<td><code>Nuc_H7_MET7_63X_1.png</code> (Hypo+Met, batch 2)</td>
+<td>crop 396 × 295; 7 nuclei &lt; 15</td>
+<td>MILD (fragment_ratio z +7.3)</td>
+</tr>
+<tr>
+<td><code>2.5 medformin_7D_63X_3.czi nuclei- C=3.tif</code> (Met)</td>
+<td>non-standard TIFF, low signal; 5 nuclei</td>
+<td>MILD (4 pts)</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Reference statistics (Controls, n = 11)</h2>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>median</th>
+<th>robust SD used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>spacing_index</td>
+<td>1.394</td>
+<td>0.139 (floor)</td>
+</tr>
+<tr>
+<td>spacing_cv</td>
+<td>0.277</td>
+<td>0.040</td>
+</tr>
+<tr>
+<td>gap_fraction</td>
+<td>0.000</td>
+<td>0.010 (floor)</td>
+</tr>
+<tr>
+<td>area_cv</td>
+<td>0.414</td>
+<td>0.080</td>
+</tr>
+<tr>
+<td>irregular_fraction</td>
+<td>0.206</td>
+<td>0.080</td>
+</tr>
+<tr>
+<td>condensed_fraction</td>
+<td>0.000</td>
+<td>0.020 (floor)</td>
+</tr>
+<tr>
+<td>fragment_ratio</td>
+<td>0.145</td>
+<td>0.059</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="z heatmap" src="file:///E:/cornea/reports/FINAL_VISUALS/charts/reference_vs_sample_zscores.png" /></p>
+<p><em>Figure 5. Robust z per indicator for the 77 gradable images; only z &gt; 2 scores (actual data).</em></p>
+<p><img alt="Feature distributions" src="file:///E:/cornea/reports/FINAL_VISUALS/charts/feature_distributions.png" /></p>
+<p><em>Figure 6. Feature distributions vs the reference band (actual data).</em></p>
+<h2>7. Verification of the stated observations</h2>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Verified?</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>72 / 5 / 0 / 0 / 4</td>
+<td><strong>Yes</strong></td>
+<td>CSV + re-run</td>
+</tr>
+<tr>
+<td>All MILD are low confidence</td>
+<td><strong>Yes</strong></td>
+<td>all 0.42</td>
+</tr>
+<tr>
+<td>Calibrated density ~3,300–5,500 /mm² for well-sampled H1 fields</td>
+<td><strong>Yes</strong> (≥ 80-nucleus fields: 3,303–5,490; exception: 10X edge field 2,551)</td>
+<td>grades CSV</td>
+</tr>
+<tr>
+<td>Treated groups look <em>less</em> disordered than Controls</td>
+<td><strong>Yes</strong> for irregularity, fragments, spacing CV, area CV medians</td>
+<td>dataset profile §8</td>
+</tr>
+<tr>
+<td>This means treatment improved health</td>
+<td><strong>No — not supported.</strong> Controls are 40X from one acquisition group; treated mostly 63X</td>
+<td>acquisition confound</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Image-level examples</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actual CONTROL</td>
+<td><code>FINAL_VISUALS/grading/example_control_Nuc_c_40x_1.png</code></td>
+</tr>
+<tr>
+<td>Actual MILD (low confidence)</td>
+<td><code>FINAL_VISUALS/grading/example_mild_Nuc_MET7_63X_11.png</code></td>
+</tr>
+<tr>
+<td>Actual INSUFFICIENT_EVIDENCE</td>
+<td><code>FINAL_VISUALS/grading/example_insufficient_evidence_Nuc_H7_MET7_63X_1.png</code></td>
+</tr>
+<tr>
+<td>Good / difficult segmentation</td>
+<td><code>FINAL_VISUALS/segmentation/segmentation_quality_examples.png</code></td>
+</tr>
+<tr>
+<td>MODERATE / SEVERE</td>
+<td><strong>none exists</strong> — no image in the dataset receives these grades; none was fabricated</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Segmentation quality" src="file:///E:/cornea/reports/FINAL_VISUALS/segmentation/segmentation_quality_examples.png" /></p>
+<p><em>Figure 7. Real successes and failure modes (actual data).</em></p>
+<h2>9. Interpretation</h2>
+<ul>
+<li>With DAPI-only exports and the current rule, the dataset shows <strong>almost no nuclear damage signal</strong> relative to the
+  untreated reference. That is a genuine (negative) finding, consistent with the lab's own report that hypothermic damage
+  appears in PAMR/ZO-1.</li>
+<li>The absence of MODERATE/SEVERE is a property of these images and this rule. It does not show that the tissue is
+  undamaged; damage may be in channels not exported.</li>
+<li>The pipeline's value now is triage and review: reproducible measurements, overlays, and a short list of candidates.</li>
+</ul><p class="src">Source file: reports/FINAL_RESULTS_AND_PERFORMANCE_ANALYSIS.md</p></section><section class="doc" id="part-9"><h1 class="doc-title"><span class="part">Part 9</span><br>CorneaScope website: implementation and verification</h1>
+<h2>1. Stack</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frontend</td>
+<td>React 19 + TypeScript 5.9 + Vite 8, React Router 7, Recharts</td>
+<td><code>webapp/frontend/src/</code> (<code>pages/Nucleus.tsx</code>, <code>api.ts</code>, <code>types.ts</code>)</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>FastAPI (Uvicorn), SQLite (audit log, history), session cookie + <code>X-CS-Request</code> CSRF header, roles viewer/operator</td>
+<td><code>webapp/backend/corneascope_server/</code> (<code>main.py</code> routes, <code>nucleus.py</code> service)</td>
+</tr>
+<tr>
+<td>Serving</td>
+<td>FastAPI serves the built PWA from <code>webapp/frontend/dist</code> at <code>/</code> and the API under <code>/api</code></td>
+<td><code>main.py</code> L742+</td>
+</tr>
+<tr>
+<td>Research code</td>
+<td><code>src/cornea_ml/nucleus/severity_rules.py</code>, loaded <strong>by file path as an isolated module</strong> (<code>corneascope_nucleus_severity_rules</code>), so it can never shadow a model bundle's own code</td>
+<td><code>nucleus.py::_severity_rules</code> L417–436</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Frontend/backend" src="file:///E:/cornea/reports/FINAL_VISUALS/architecture/frontend_backend_communication.png" /></p>
+<p><em>Figure 1. Frontend/backend communication (architecture diagram, current).</em></p>
+<p><img alt="Browser workflow" src="file:///E:/cornea/reports/FINAL_VISUALS/architecture/browser_workflow.png" /></p>
+<p><em>Figure 2. Browser workflow: select file → upload → validation → grading service → features → rule grade → response → results panel.</em></p>
+<h2>2. Nucleus page</h2>
+<p><code>Nucleus Analysis</code> has 11 tabs: 1 Overview · 2 Gallery · 3 Audit · 4 Augmentation · 5 Preprocessing · 6 Models ·
+<strong>7 Condition pilot</strong> (experimental groups, separate) · <strong>8 Severity (provisional)</strong> · 9 Annotation · 10 Report ·
+11 Readiness.</p>
+<h2>3. API</h2>
+<h3><code>POST /api/nucleus/severity/provisional</code> (operator role)</h3>
+<p>Request: <code>multipart/form-data</code>, one or more <code>files</code> (jpg/jpeg/png/tif/tiff/bmp, ≤ <code>max_upload_mb</code>, ≤ <code>max_batch_images</code>);
+optional query <code>pixel_size_um</code> (0.01–10, from acquisition metadata only). Header <code>X-CS-Request: 1</code>, session cookie.</p>
+<p>Response (actual, <code>Nuc_MET7_63X_11.jpg</code>, captured from the live run; overlay truncated):</p>
+<pre><code class="language-json">{
+  &quot;task&quot;: &quot;corneal_endothelial_severity&quot;, &quot;evidence_status&quot;: &quot;PROVISIONAL&quot;, &quot;validated&quot;: false,
+  &quot;notice&quot;: &quot;Research-derived PROVISIONAL grading from DAPI nuclear measurements. Not expert-validated, ...&quot;,
+  &quot;classes&quot;: [&quot;CONTROL&quot;, &quot;MILD&quot;, &quot;MODERATE&quot;, &quot;SEVERE&quot;], &quot;rubric_version&quot;: &quot;nucleus-provisional-rubric-1.0&quot;,
+  &quot;reference_n&quot;: 11, &quot;images&quot;: 1,
+  &quot;predictions&quot;: [{
+    &quot;task&quot;: &quot;corneal_endothelial_severity&quot;, &quot;filename&quot;: &quot;Nuc_MET7_63X_11.jpg&quot;,
+    &quot;sha256&quot;: &quot;1bba975de08e2fd1216adb757a11b91cb9f4f45b31b08029820e4a81efcc5a55&quot;,
+    &quot;prediction&quot;: &quot;MILD&quot;, &quot;candidate_grade&quot;: &quot;MILD&quot;,
+    &quot;class_probabilities&quot;: {&quot;CONTROL&quot;: 0.3314, &quot;MILD&quot;: 0.6455, &quot;MODERATE&quot;: 0.023, &quot;SEVERE&quot;: 0.0},
+    &quot;probability_note&quot;: &quot;Rule-derived grade likelihoods (smoothed point cut-offs), NOT calibrated probabilities.&quot;,
+    &quot;confidence&quot;: 0.42,
+    &quot;measured_features&quot;: {&quot;focus_score&quot;: 7.1509, &quot;nuclei_count&quot;: 23.0, &quot;spacing_index&quot;: 1.3289, &quot;spacing_cv&quot;: 0.2709,
+      &quot;gap_fraction&quot;: 0.0, &quot;area_cv&quot;: 0.5914, &quot;irregular_fraction&quot;: 0.2174, &quot;condensed_fraction&quot;: 0.0,
+      &quot;fragment_ratio&quot;: 0.3043, &quot;...&quot;: &quot;...&quot;},
+    &quot;robust_z&quot;: {&quot;spacing_index&quot;: -0.46, &quot;spacing_cv&quot;: -0.16, &quot;gap_fraction&quot;: 0.0, &quot;area_cv&quot;: 2.21, &quot;...&quot;: &quot;...&quot;},
+    &quot;grading_rationale&quot;: &quot;2 damage points against the untreated-control reference (n=11); abnormal: area_cv 0.591 (z +2.2, +1); fragment_ratio 0.304 (z +2.7, +1)&quot;,
+    &quot;evidence_status&quot;: &quot;PROVISIONAL&quot;, &quot;rubric_version&quot;: &quot;nucleus-provisional-rubric-1.0&quot;,
+    &quot;overlay&quot;: &quot;data:image/jpeg;base64,...&quot;
+  }]
+}
+</code></pre>
+<p>Full captured responses (without overlays): <code>FINAL_VISUALS/screenshots/screenshot_api_log.json</code>.</p>
+<p>Errors: 422 no files / bad pixel size; 400-class <code>NucleusError</code> for unsupported type, oversize, unreadable image or
+missing reference (<code>run scripts/nucleus_provisional_grading.py</code>); 403 without CSRF header or role; out-of-date reference
+(rubric mismatch) is refused.</p>
+<h3><code>POST /api/nucleus/severity/predict</code> (expert-validated severity)</h3>
+<p>Returns <strong>409</strong> "Four-class Nucleus severity prediction is unavailable: no expert-verified severity labels exist and no
+validated severity model has been exported." — verified live today. It will only serve a bundle whose manifest declares
+<code>task_id = severity</code> with the ordered four classes.</p>
+<h3><code>POST /api/nucleus/predict</code> (condition pilot)</h3>
+<p>Serves the installed <code>nucleus-condition-pilot-2.0.0-hpc</code> bundle (<code>task_id: condition</code>). Its labels are Control / Hypo /
+Hypo+Met / Met and can never appear in a severity response.</p>
+<h2>4. How the service works (<code>NucleusService.provisional_severity</code>)</h2>
+<ol>
+<li>Validate count, size, extension.</li>
+<li>Write each upload to a temporary directory; <code>assess(path, pixel_size_um, standard_export=True)</code> → segmentation +
+   features + QC.</li>
+<li><code>grade(features, reference)</code> with the stored full reference (n = 11, <code>features.json</code>), if features exist.</li>
+<li>Set <code>prediction</code> = INSUFFICIENT_EVIDENCE when QC failed (candidate kept; confidence ≤ 0.3).</li>
+<li>Render a 384-px JPEG overlay (blue DAPI, yellow nucleus outlines), base64-encode it.</li>
+<li>Write an audit-log entry (<code>nucleus.severity_provisional</code>) with the grade counts.</li>
+</ol>
+<h2>5. Display (<code>ProvisionalSeverity</code> component)</h2>
+<ul>
+<li>Warning banner: "Provisional research grading — not expert-validated".</li>
+<li>Upload button (<code>&lt;input type=file multiple accept=image/*,.tif,.tiff&gt;</code>), optional pixel-size field ("Only from
+  acquisition metadata (CZI)… never guessed").</li>
+<li>Per image: overlay, filename, grade pill, evidence-status pill, confidence, candidate grade if different, likelihood
+  bars with the "NOT calibrated" note, rationale, feature list with z-scores, CSV/JSON export.</li>
+<li>The original image is not shown separately in this tab; the overlay <em>is</em> the original DAPI image with outlines. Originals
+  are browsable in tab 2 (Gallery).</li>
+</ul>
+<h2>6. Screenshots (genuine)</h2>
+<p>All screenshots were taken on <strong>2026-11-06</strong> from the <strong>throwaway instance on port 8001</strong> (<code>corneascope-throwaway</code> in
+<code>.claude/launch.json</code>: separate <code>CS_DATA_DIR</code> in a scratch folder, generated local test account <code>demo_operator</code>). The
+user's own instance (port 8000, real data directory) was <strong>not</strong> used or modified. Capture script:
+<code>scripts/final_visuals_screenshots.py</code> (Playwright Chromium, 1440 × 900 at 1.5× scale).</p>
+<p><strong>Upload path tested:</strong> the script puts real dataset files into the page's real <code>&lt;input type="file"&gt;</code> element
+(<code>set_input_files</code>, the same code path as choosing files in the browser dialog: React <code>onChange</code> → <code>FormData</code> →
+<code>fetch</code>). It does not drive the operating-system file dialog itself, which no automation tool here can do. No internal
+dataset endpoint was used for grading.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Screenshot</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>screenshots/01_nucleus_page_overview.png</code></td>
+<td>Nucleus page, overview tab (89 / 81 / 60 / 616 / <strong>0 verified severity labels</strong>)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>screenshots/02_severity_tab_before_upload.png</code></td>
+<td>Severity (provisional) tab, warning banner, upload, pixel-size field</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>screenshots/03_control_selected.png</code></td>
+<td><code>Nuc_c_40x_1.jpg</code> selected ("1 selected")</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>screenshots/03_control_result_card.png</code>, <code>_result_page.png</code></td>
+<td>real <strong>CONTROL</strong> result: overlay, confidence 0.57, features</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>screenshots/04_mild_result_card.png</code>, <code>_result_page.png</code></td>
+<td>real <strong>MILD</strong> candidate <code>Nuc_MET7_63X_11.jpg</code>, confidence 0.42, rationale</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>screenshots/05_insufficient_result_card.png</code></td>
+<td>real <strong>INSUFFICIENT_EVIDENCE</strong> (7-nucleus PNG crop, candidate MILD, confidence 0.30)</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>screenshots/06_batch_three_images_result_page.png</code></td>
+<td>batch of the three files: CONTROL, MILD, INSUFFICIENT_EVIDENCE</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>screenshots/07_condition_pilot_tab_separate.png</code></td>
+<td>tab 7 Condition pilot, separate task</td>
+</tr>
+<tr>
+<td>—</td>
+<td>MODERATE / SEVERE</td>
+<td><strong>not captured: no source image receives these grades</strong>; nothing was fabricated</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Severity tab" src="file:///E:/cornea/reports/FINAL_VISUALS/screenshots/02_severity_tab_before_upload.png" />
+<img alt="MILD result" src="file:///E:/cornea/reports/FINAL_VISUALS/screenshots/04_mild_result_card.png" />
+<img alt="Insufficient result" src="file:///E:/cornea/reports/FINAL_VISUALS/screenshots/05_insufficient_result_card.png" /></p>
+<h2>7. Findings from the live test (honest)</h2>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Severity</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grades in the browser match the batch CSV for the three files</td>
+<td>OK</td>
+<td>CONTROL / MILD / INSUFFICIENT_EVIDENCE</td>
+</tr>
+<tr>
+<td>Web uses <code>standard_export=True</code> for all uploads</td>
+<td>minor gap</td>
+<td>The 44-nucleus PNG crop and <code>Nuc_H7_63X_9.jpg</code> are INSUFFICIENT in the CSV (non-standard export) but would be graded by the web. Could add a size/format check to the API</td>
+</tr>
+<tr>
+<td>Web Controls are graded vs n = 11 (not leave-one-out)</td>
+<td>expected</td>
+<td>z-values differ slightly from the CSV; grade unchanged in the tested image</td>
+</tr>
+<tr>
+<td>INSUFFICIENT card still shows likelihood bars for the candidate grade, and two near-identical grey pills ("INSUFFICIENT EVIDENCE", "INSUFFICIENT_EVIDENCE")</td>
+<td>cosmetic</td>
+<td>consider hiding bars when insufficient</td>
+</tr>
+<tr>
+<td>Overview card text "33 exact-duplicate pairs" vs manifest's 8 removed copies / 17 groups among primaries</td>
+<td>to check</td>
+<td>probably counts pairs including alternate exports; wording should be reconciled</td>
+</tr>
+<tr>
+<td>No automated frontend (component/E2E) test exists</td>
+<td>gap</td>
+<td>coverage is backend tests + typecheck/build + this scripted capture</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Reproduce</h2>
+<pre><code class="language-powershell">cd E:\cornea\webapp\frontend; npm run build          # once
+cd E:\cornea
+.\.venv_app\Scripts\python.exe -m uvicorn corneascope_server.main:create_app --factory --app-dir webapp\backend --host 127.0.0.1 --port 8000
+# open http://127.0.0.1:8000 → Nucleus Analysis → 8 · Severity (provisional) → Upload DAPI image(s) → Grade
+</code></pre>
+<p>Throwaway instance + screenshots: start the <code>corneascope-throwaway</code> configuration (port 8001), then
+<code>python scripts\final_visuals_screenshots.py</code>.</p><p class="src">Source file: reports/FINAL_WEBSITE_IMPLEMENTATION_AND_VERIFICATION.md</p></section><section class="doc" id="part-10"><h1 class="doc-title"><span class="part">Part 10</span><br>Limitations and failure analysis</h1>
+<h2>1. Data limitations</h2>
+<table>
+<thead>
+<tr>
+<th>Limitation</th>
+<th>Evidence</th>
+<th>Effect</th>
+<th>Mitigation now</th>
+<th>What fixes it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DAPI-only exports</strong></td>
+<td>R/G p99 ≤ 26 vs B 75–253 over 77 exports</td>
+<td>only nuclear features</td>
+<td>grade only from nuclear indicators; say so everywhere</td>
+<td>export ZO-1 / phalloidin channels</td>
+</tr>
+<tr>
+<td><strong>No cell-border channel</strong></td>
+<td>—</td>
+<td>no cell area, polymegathism, hexagonality</td>
+<td>reported "not measurable" in CSV/API</td>
+<td>border stain of the same fields</td>
+</tr>
+<tr>
+<td><strong>No ZO-1 / PAMR</strong></td>
+<td>—</td>
+<td>the lab's main damage readout (Thanuja 2021) is invisible</td>
+<td>—</td>
+<td>junction channels; PAMR dataset alignment</td>
+</tr>
+<tr>
+<td><strong>No expert labels</strong></td>
+<td>0/81</td>
+<td>no accuracy; cut-offs untested</td>
+<td>provisional status; review workbook</td>
+<td>Mam's independent grades</td>
+</tr>
+<tr>
+<td><strong>No MODERATE / SEVERE</strong></td>
+<td>72/5/0/0</td>
+<td>four-class model impossible</td>
+<td>—</td>
+<td>more damaged samples, other channels</td>
+</tr>
+<tr>
+<td><strong>No specimen IDs</strong></td>
+<td>0/81</td>
+<td>cannot group by cornea; leakage risk</td>
+<td>grouping by duplicate families</td>
+<td>cornea IDs from the lab</td>
+</tr>
+<tr>
+<td><strong>Acquisition confounding</strong></td>
+<td>Controls 11/11 at 40X, one group; treated 36/53 at 63X</td>
+<td>biological comparisons and ML confounded</td>
+<td>scale-free indicators; magnification baseline; explicit caveats</td>
+<td>Controls and treated imaged in the same session and objective</td>
+</tr>
+<tr>
+<td><strong>Calibration for 17/81 only</strong></td>
+<td>CZI only for H1</td>
+<td>density for H1 only</td>
+<td>density never graded</td>
+<td>CZI originals for all series</td>
+</tr>
+<tr>
+<td><strong>Non-standard exports</strong></td>
+<td>4 files</td>
+<td>cannot be compared</td>
+<td>INSUFFICIENT_EVIDENCE</td>
+<td>original standard exports</td>
+</tr>
+<tr>
+<td><strong>H1 condition unknown</strong></td>
+<td>folder "deekshaakka"</td>
+<td>cannot be used as a group</td>
+<td>context only</td>
+<td>lab documentation</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Segmentation failure modes (seen in real overlays)</h2>
+<p><img alt="Failure modes" src="file:///E:/cornea/reports/FINAL_VISUALS/segmentation/segmentation_quality_examples.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Where</th>
+<th>Why</th>
+<th>What was tried / changed</th>
+<th>Residual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Over-splitting of coarse-chromatin / kidney nuclei</td>
+<td><code>Nuc_H7_MET7_63X_2</code>, <code>Nuc_MET7_63X_11</code></td>
+<td>textured chromatin gives several distance peaks</td>
+<td>√ intensity, smoothing σ = d/12, closing r = d/10, min peak distance 0.6 d, peak threshold 0.12 d</td>
+<td>some kidney nuclei still split → inflates area CV and fragment count (affects a MILD candidate)</td>
+</tr>
+<tr>
+<td>Merged touching nuclei</td>
+<td>dense blurry H1 40X (<code>Nuc_H1_40X_2</code>)</td>
+<td>one distance peak for two nuclei; blur</td>
+<td>scale-adaptive closing kept modest; no iterative size refinement (it merged more)</td>
+<td>merged pairs raise area CV (two MILD candidates)</td>
+</tr>
+<tr>
+<td>Dim nuclei missed</td>
+<td>out-of-focus parts of 40X fields (<code>Nuc_MET7_40X_1</code>, right half of <code>Nuc_c_40x_1</code>)</td>
+<td>single global Otsu threshold</td>
+<td>√ compression and background subtraction</td>
+<td>undercounts; inflates spacing and gaps locally</td>
+</tr>
+<tr>
+<td>Tissue edge counted as gap</td>
+<td><code>Nuc_H1_10X_1</code></td>
+<td>gaps near the border</td>
+<td>gaps measured only inside the convex hull of nuclei</td>
+<td>concave tissue edges still count (MILD candidate)</td>
+</tr>
+<tr>
+<td>Fixed-scale first attempt</td>
+<td>early version</td>
+<td>one σ for 40X and high-zoom 63X fails at one end</td>
+<td>two-pass size estimate (area-weighted, capped by distance-transform peaks)</td>
+<td>estimate can be biased in textured fields</td>
+</tr>
+</tbody>
+</table>
+<p>No manual nucleus annotation exists, so segmentation accuracy (e.g. F1 / IoU per nucleus) has <strong>not</strong> been measured;
+only synthetic-lattice tests and visual review.</p>
+<h2>3. Method limitations</h2>
+<ul>
+<li>Cut-offs (z &gt; 2/4, points 2/5/8) are <strong>project-specific</strong>; no published basis.</li>
+<li>Reference = 11 Controls from one acquisition group; MAD from 11 values is itself noisy; three indicators use a floor.</li>
+<li>One-sided scoring: lower-than-reference values never score, so "less irregular than control" is invisible.</li>
+<li>Confidence and likelihoods are heuristics, not calibrated.</li>
+<li>Indicators are not biologically validated as severity markers.</li>
+</ul>
+<h2>4. Failed or abandoned approaches</h2>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>What happened</th>
+<th>Lesson</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fine-tuned CNNs on the condition task</td>
+<td>macro-F1 0.28–0.48 vs 0.68 frozen features</td>
+<td>too little data to fine-tune; expected under the protocol</td>
+</tr>
+<tr>
+<td>HPC preflight on <code>nvidia-smi</code></td>
+<td>job 3887 failed on NVML driver/library mismatch</td>
+<td>gate on a CUDA matmul (<code>0f39aff</code>)</td>
+</tr>
+<tr>
+<td>First HPC validation</td>
+<td>job 3890 checksum failure (file edited after unzip)</td>
+<td>checksums worked as designed; bundle rebuilt</td>
+</tr>
+<tr>
+<td>Severity track on HPC</td>
+<td>stage 01 with <code>task: severity</code> exits 2</td>
+<td>correct: no labels</td>
+</tr>
+<tr>
+<td>Training on rule grades</td>
+<td>rejected before running</td>
+<td>circular; 0 examples in two classes</td>
+</tr>
+<tr>
+<td>Using Shimazaki's 4-feature table</td>
+<td>could not verify (scanned PDF)</td>
+<td>not used</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Why a four-class CNN now would be scientifically unjustified</h2>
+<ol>
+<li>No ground truth: any "accuracy" would be against folder names (conditions) or the rule's own output.</li>
+<li>Two of four classes have zero examples.</li>
+<li>~81 images from few corneas, no cornea IDs → no leakage-safe evaluation across specimens.</li>
+<li>Confounded acquisition: a CNN would likely learn magnification/session.</li>
+<li>The signal the lab cares about (junctions) is not in the input.</li>
+</ol>
+<h2>6. Why the deterministic grader is still useful</h2>
+<ul>
+<li>It works without labels and explains every decision with numbers and an overlay.</li>
+<li>It is reproducible bit-for-bit (verified) and versioned (<code>rubric_version</code>).</li>
+<li>It turns 81 images into a short review list (5 MILD candidates, 4 insufficient) for Mam.</li>
+<li>After Mam grades, it becomes the baseline that any trained model must beat, and its agreement with her (QWK) is the
+  first real severity evaluation.</li>
+<li>The API, UI, audit log and export path are already in place for a validated model.</li>
+</ul><p class="src">Source file: reports/FINAL_LIMITATIONS_AND_FAILURE_ANALYSIS.md</p></section><section class="doc" id="part-11"><h1 class="doc-title"><span class="part">Part 11</span><br>Completed, partial and pending work (2026-11-06)</h1>
+<h2>A. Completed and demonstrated</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dataset audit: 89 → 81 unique, duplicates, magnification, quality, leakage groups</td>
+<td>manifests; <code>tests/test_nucleus.py</code></td>
+</tr>
+<tr>
+<td>DAPI-only channel identity verified from pixels</td>
+<td>dataset profile §4</td>
+</tr>
+<tr>
+<td>CZI metadata for H1 (pixel size, session)</td>
+<td><code>nucleus_czi_metadata.csv</code></td>
+</tr>
+<tr>
+<td>Scale-adaptive nuclear segmentation + 7 scale-free indicators</td>
+<td><code>severity_rules.py</code>; 5 unit tests</td>
+</tr>
+<tr>
+<td>Provisional grades for all 81 images, reproducible</td>
+<td>CSV; in-memory re-run 81/81</td>
+</tr>
+<tr>
+<td>Visual review pack (overlays, contact sheets, HTML)</td>
+<td><code>reports/NUCLEUS_SEVERITY_VISUAL_REVIEW/</code></td>
+</tr>
+<tr>
+<td>API <code>POST /api/nucleus/severity/provisional</code></td>
+<td>3 backend tests + live run</td>
+</tr>
+<tr>
+<td>Validated route stays blocked (409)</td>
+<td>routing tests + live run</td>
+</tr>
+<tr>
+<td>Severity (provisional) tab in the browser with real uploads</td>
+<td>screenshots 02–07</td>
+</tr>
+<tr>
+<td>Expert annotation workbook + validated importer</td>
+<td>xlsx; 7 importer tests</td>
+</tr>
+<tr>
+<td>Condition pilot trained on SIT HPC, exported, checksummed, served</td>
+<td>HPC report; SHA-256 match</td>
+</tr>
+<tr>
+<td>Tests: research 89, backend 90, frontend typecheck/build</td>
+<td>logs in <code>FINAL_VISUALS/test_logs/</code></td>
+</tr>
+<tr>
+<td>Final documentation, visuals, deck, one-page summary</td>
+<td>this delivery</td>
+</tr>
+</tbody>
+</table>
+<h2>B. Partially complete or needing verification</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What is missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provisional grading</td>
+<td>cut-offs not expert-validated; no agreement statistics</td>
+</tr>
+<tr>
+<td>Segmentation</td>
+<td>no manual ground truth; known split/merge/miss errors</td>
+</tr>
+<tr>
+<td>Browser upload</td>
+<td>tested via the real file input with automation, not via a manual OS dialog; no automated frontend tests</td>
+</tr>
+<tr>
+<td>API vs batch parity</td>
+<td>API treats every upload as a standard export; Controls not leave-one-out in the web</td>
+</tr>
+<tr>
+<td>Calibrated density</td>
+<td>H1 only</td>
+</tr>
+<tr>
+<td>Ordinal heads (CORAL/CORN)</td>
+<td>tested on synthetic labels only</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>runs locally (Uvicorn); no production hosting, monitoring or model registry</td>
+</tr>
+</tbody>
+</table>
+<h2>C. Pending</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Why</th>
+<th>Responsible</th>
+<th>Inputs</th>
+<th>Output</th>
+<th>Priority</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mam's independent image-level grades (81 images)</td>
+<td>only source of ground truth</td>
+<td>Mam (supervising expert)</td>
+<td>annotation workbook</td>
+<td>returned xlsx</td>
+<td><strong>P0</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Decide grading basis: nuclear signs acceptable, or PAMR/ZO-1 required</td>
+<td>defines what "severity" means</td>
+<td>Mam + team</td>
+<td>workbook "Questions" sheet</td>
+<td>written decision</td>
+<td><strong>P0</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Per-cornea specimen IDs</td>
+<td>grouping, leakage-safe evaluation</td>
+<td>lab</td>
+<td>lab records</td>
+<td>IDs in manifest</td>
+<td><strong>P0</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Import grades + rule-vs-expert agreement (QWK, confusion matrix)</td>
+<td>first real severity evaluation</td>
+<td>project team</td>
+<td>returned workbook</td>
+<td><code>nucleus_import_annotations.py</code>, agreement report</td>
+<td>P1</td>
+<td>Mam's grades</td>
+</tr>
+<tr>
+<td>PAMR / ZO-1 images of the same fields</td>
+<td>junction damage is the lab's readout</td>
+<td>lab</td>
+<td>CZI originals</td>
+<td>aligned multi-channel dataset</td>
+<td>P1</td>
+<td>lab</td>
+</tr>
+<tr>
+<td>CZI originals for the 7-day series and Controls</td>
+<td>pixel size, sessions</td>
+<td>lab</td>
+<td>CZI files</td>
+<td>calibrated density for all</td>
+<td>P1</td>
+<td>lab</td>
+</tr>
+<tr>
+<td>Better acquisition design (Controls and treated in the same session/objective)</td>
+<td>removes the main confound</td>
+<td>lab</td>
+<td>new imaging</td>
+<td>unconfounded data</td>
+<td>P1</td>
+<td>lab capacity</td>
+</tr>
+<tr>
+<td>Enough examples of all four grades (incl. MODERATE/SEVERE)</td>
+<td>four-class learning</td>
+<td>lab + Mam</td>
+<td>more samples / damage models</td>
+<td>balanced labelled set</td>
+<td>P1</td>
+<td>grades</td>
+</tr>
+<tr>
+<td>Second grader / adjudication</td>
+<td>inter-rater reliability</td>
+<td>second expert</td>
+<td>same workbook</td>
+<td>κ between graders</td>
+<td>P2</td>
+<td>Mam's grades</td>
+</tr>
+<tr>
+<td>Group-aware expert-labelled training set</td>
+<td>leakage-safe training</td>
+<td>team</td>
+<td>grades + IDs</td>
+<td>manifest with folds</td>
+<td>P2</td>
+<td>above</td>
+</tr>
+<tr>
+<td>Four-class model comparison (classical, frozen deep, CNN, ordinal)</td>
+<td>choose a model</td>
+<td>team (HPC stages 01–09 <code>task: severity</code>)</td>
+<td>labelled set</td>
+<td>comparison report</td>
+<td>P2</td>
+<td>labelled set</td>
+</tr>
+<tr>
+<td>Independent held-out specimens</td>
+<td>honest generalisation estimate</td>
+<td>lab + team</td>
+<td>new corneas</td>
+<td>test-set metrics</td>
+<td>P2</td>
+<td>model</td>
+</tr>
+<tr>
+<td>Calibration and uncertainty evaluation</td>
+<td>trustworthy confidence</td>
+<td>team</td>
+<td>held-out predictions</td>
+<td>reliability diagrams, ECE</td>
+<td>P3</td>
+<td>held-out set</td>
+</tr>
+<tr>
+<td>Production deployment</td>
+<td>real use</td>
+<td>team</td>
+<td>validated bundle</td>
+<td><code>task_id=severity</code> bundle served on <code>/severity/predict</code></td>
+<td>P3</td>
+<td>all above</td>
+</tr>
+<tr>
+<td>Small fixes found today</td>
+<td>parity and UX</td>
+<td>team</td>
+<td>—</td>
+<td>API export-format check; hide bars when insufficient; reconcile duplicate wording</td>
+<td>P3</td>
+<td>—</td>
+</tr>
+</tbody>
+</table><p class="src">Source file: reports/FINAL_COMPLETED_AND_PENDING_WORK.md</p></section><section class="doc" id="part-12"><h1 class="doc-title"><span class="part">Part 12</span><br>FINAL_VISUALS — index</h1>
+<p>Every file below exists and was generated from the repository on 2026-11-06. Types: <em>actual data</em>, <em>architecture diagram (current)</em>, <em>algorithm diagram</em>, <em>conceptual future design</em>, <em>screenshot</em>. No placeholder or fabricated images; no MODERATE/SEVERE example exists in the data, so none is shown.</p>
+<p>Generators: <code>scripts/final_visuals_data.py</code> (charts, segmentation, grading examples), <code>scripts/final_visuals_diagrams.py</code> (diagrams, Mermaid <code>.mmd</code> sources + PNG + SVG), <code>scripts/final_visuals_screenshots.py</code> (website screenshots, throwaway instance port 8001).</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>SVG / source</th>
+<th>Title</th>
+<th>Caption</th>
+<th>Type</th>
+<th>Generated from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/architecture/current_system_architecture.png">architecture/current_system_architecture.png</a></td>
+<td>architecture/current_system_architecture.svg · architecture/current_system_architecture.mmd</td>
+<td>Current system architecture</td>
+<td>Implemented modules (green) from image input to the browser result and Mam's workbook; amber = implemented but only partially tested; grey dashed = future expert-validated path.</td>
+<td>architecture diagram (current)</td>
+<td><code>scripts/final_visuals_diagrams.py</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/architecture/future_validated_architecture.png">architecture/future_validated_architecture.png</a></td>
+<td>architecture/future_validated_architecture.svg · architecture/future_validated_architecture.mmd</td>
+<td>Future validated-model architecture (NOT implemented)</td>
+<td>Conceptual target design. Every grey dashed component is future work.</td>
+<td>conceptual future design</td>
+<td><code>scripts/final_visuals_diagrams.py</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/architecture/frontend_backend_communication.png">architecture/frontend_backend_communication.png</a></td>
+<td>architecture/frontend_backend_communication.svg · architecture/frontend_backend_communication.mmd</td>
+<td>Frontend/backend communication</td>
+<td>Browser workflow from file selection to the results panel, with the actual functions and checks.</td>
+<td>architecture diagram (current)</td>
+<td><code>scripts/final_visuals_diagrams.py</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/algorithm/image_processing_pipeline.png">algorithm/image_processing_pipeline.png</a></td>
+<td>algorithm/image_processing_pipeline.svg · algorithm/image_processing_pipeline.mmd</td>
+<td>Complete image-processing pipeline</td>
+<td>Every step with its function. Amber steps are implemented and unit-tested but their cut-offs are not expert-validated.</td>
+<td>algorithm diagram</td>
+<td><code>scripts/final_visuals_diagrams.py</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/algorithm/segmentation_workflow.png">algorithm/segmentation_workflow.png</a></td>
+<td>algorithm/segmentation_workflow.svg · algorithm/segmentation_workflow.mmd</td>
+<td>Nuclear segmentation workflow</td>
+<td>Two-pass, scale-adaptive segmentation. Pass 1 estimates nuclear size; pass 2 smooths and splits at that size.</td>
+<td>algorithm diagram</td>
+<td><code>scripts/final_visuals_diagrams.py</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/algorithm/feature_extraction_workflow.png">algorithm/feature_extraction_workflow.png</a></td>
+<td>algorithm/feature_extraction_workflow.svg · algorithm/feature_extraction_workflow.mmd</td>
+<td>Feature extraction workflow</td>
+<td>Formulas exactly as implemented. Density is reported only when the pixel size is known (H1 series).</td>
+<td>algorithm diagram</td>
+<td><code>scripts/final_visuals_diagrams.py</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/algorithm/reference_and_grading_workflow.png">algorithm/reference_and_grading_workflow.png</a></td>
+<td>algorithm/reference_and_grading_workflow.svg · algorithm/reference_and_grading_workflow.mmd</td>
+<td>Reference statistics and provisional grading</td>
+<td>Equations exactly as implemented in severity_rules.build_reference() and grade().</td>
+<td>algorithm diagram</td>
+<td><code>scripts/final_visuals_diagrams.py</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/algorithm/severity_decision_flowchart.png">algorithm/severity_decision_flowchart.png</a></td>
+<td>algorithm/severity_decision_flowchart.svg · algorithm/severity_decision_flowchart.mmd</td>
+<td>Severity decision and evidence-status flowchart</td>
+<td>Decision path for one image. On the current dataset only CONTROL, MILD and INSUFFICIENT_EVIDENCE occur.</td>
+<td>algorithm diagram</td>
+<td><code>scripts/final_visuals_diagrams.py</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/architecture/browser_workflow.png">architecture/browser_workflow.png</a></td>
+<td>architecture/browser_workflow.svg · architecture/browser_workflow.mmd</td>
+<td>Browser workflow</td>
+<td>User-facing sequence for tab 8. The results panel was verified in a throwaway instance (see website report).</td>
+<td>architecture diagram (current)</td>
+<td><code>scripts/final_visuals_diagrams.py</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/roadmap/development_roadmap.png">roadmap/development_roadmap.png</a></td>
+<td>roadmap/development_roadmap.svg · roadmap/development_roadmap.mmd</td>
+<td>Development roadmap</td>
+<td>Seven phases; only Phase 1 is implemented.</td>
+<td>conceptual future design</td>
+<td><code>scripts/final_visuals_diagrams.py</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/charts/dataset_by_magnification.png">charts/dataset_by_magnification.png</a></td>
+<td>charts/dataset_by_magnification.svg</td>
+<td>Unique images by magnification</td>
+<td>81 unique originals after removing 8 byte-identical copies; 63X dominates, all untreated Controls are 40X.</td>
+<td>actual data</td>
+<td><code>datasets/Nucleus/manifests/nucleus_image_manifest.csv</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/charts/dataset_by_condition.png">charts/dataset_by_condition.png</a></td>
+<td>charts/dataset_by_condition.svg</td>
+<td>Unique images by experimental condition</td>
+<td>Experimental condition from the documented folders. It is NOT a severity grade; H1's condition is undocumented.</td>
+<td>actual data</td>
+<td><code>datasets/Nucleus/manifests/nucleus_image_manifest.csv</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/charts/dataset_eligibility.png">charts/dataset_eligibility.png</a></td>
+<td>charts/dataset_eligibility.svg</td>
+<td>Image quality and evidence eligibility</td>
+<td>All 81 images are 1024x1024 JPEG except 4 non-standard exports (PNG crops, a 2082x1410 export, a TIFF), which are INSUFFICIENT_EVIDENCE.</td>
+<td>actual data</td>
+<td><code>reports/NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/charts/grade_distribution.png">charts/grade_distribution.png</a></td>
+<td>charts/grade_distribution.svg</td>
+<td>Provisional grade distribution</td>
+<td>72 CONTROL, 5 MILD (all confidence 0.42), 0 MODERATE, 0 SEVERE, 4 INSUFFICIENT_EVIDENCE. Not model performance.</td>
+<td>actual data</td>
+<td><code>reports/NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/charts/grade_by_condition.png">charts/grade_by_condition.png</a></td>
+<td>charts/grade_by_condition.svg</td>
+<td>Provisional grade by condition</td>
+<td>Rule-derived grades split by condition. No image receives MODERATE or SEVERE.</td>
+<td>actual data</td>
+<td><code>reports/NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/charts/grade_by_magnification.png">charts/grade_by_magnification.png</a></td>
+<td>charts/grade_by_magnification.svg</td>
+<td>Provisional grade by magnification</td>
+<td>Rule-derived grades split by magnification. No image receives MODERATE or SEVERE.</td>
+<td>actual data</td>
+<td><code>reports/NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/charts/confidence_distribution.png">charts/confidence_distribution.png</a></td>
+<td>charts/confidence_distribution.svg</td>
+<td>Confidence distribution</td>
+<td>Confidence = 0.35 + 0.15 x distance to the nearest grade boundary, capped (0.45 if &lt; 30 nuclei, 0.30 if insufficient).</td>
+<td>actual data</td>
+<td><code>reports/NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/charts/feature_distributions.png">charts/feature_distributions.png</a></td>
+<td>charts/feature_distributions.svg</td>
+<td>Feature distributions vs reference</td>
+<td>Each dot is one gradable image. Bands show the reference median ± 2 robust SD; dashed/dotted lines are the 1- and 2-point thresholds.</td>
+<td>actual data</td>
+<td><code>reports/NUCLEUS_SEVERITY_VISUAL_REVIEW/features.json</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/charts/reference_vs_sample_zscores.png">charts/reference_vs_sample_zscores.png</a></td>
+<td>charts/reference_vs_sample_zscores.svg</td>
+<td>Reference vs sample: robust z per indicator</td>
+<td>Heatmap of robust z for all 77 gradable images; only cells with z &gt; 2 contribute points.</td>
+<td>actual data</td>
+<td><code>reports/NUCLEUS_SEVERITY_VISUAL_REVIEW/features.json</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/charts/h1_calibrated_density.png">charts/h1_calibrated_density.png</a></td>
+<td>charts/h1_calibrated_density.svg</td>
+<td>Calibrated nuclear density (H1 only)</td>
+<td>Only the H1 series has physical pixel size (CZI metadata). Small fields overestimate density.</td>
+<td>actual data</td>
+<td><code>reports/NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/charts/appendix_condition_pilot_comparison.png">charts/appendix_condition_pilot_comparison.png</a></td>
+<td>charts/appendix_condition_pilot_comparison.svg</td>
+<td>Condition-pilot model comparison (appendix)</td>
+<td>Best configuration per candidate plus all fine-tuned CNNs and baselines. These are experimental-condition results and say nothing about severity.</td>
+<td>actual data (condition pilot)</td>
+<td><code>exports/nucleus_final_export/evaluation/model_comparison_all.csv</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/segmentation/steps_Nuc_c_40x_1.png">segmentation/steps_Nuc_c_40x_1.png</a></td>
+<td></td>
+<td>Segmentation steps: Nuc_c_40x_1.jpg</td>
+<td>Real image Nucleus/Control/40x/Nuc_c_40x_1.jpg processed by severity_rules.segment(); every panel is an actual intermediate array.</td>
+<td>actual data</td>
+<td><code>src/cornea_ml/nucleus/severity_rules.py</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/segmentation/steps_Nuc_MET7_63X_11.png">segmentation/steps_Nuc_MET7_63X_11.png</a></td>
+<td></td>
+<td>Segmentation steps: Nuc_MET7_63X_11.jpg</td>
+<td>Real image Nucleus/MET/5 mM met 7 days/63x/Nuc_MET7_63X_11.jpg processed by severity_rules.segment(); every panel is an actual intermediate array.</td>
+<td>actual data</td>
+<td><code>src/cornea_ml/nucleus/severity_rules.py</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/segmentation/steps_Nuc_H1_63X_1.png">segmentation/steps_Nuc_H1_63X_1.png</a></td>
+<td></td>
+<td>Segmentation steps: Nuc_H1_63X_1.jpg</td>
+<td>Real image Nucleus/deekshaakka/Nuc_H1_63X_1.jpg processed by severity_rules.segment(); every panel is an actual intermediate array.</td>
+<td>actual data</td>
+<td><code>src/cornea_ml/nucleus/severity_rules.py</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/segmentation/segmentation_quality_examples.png">segmentation/segmentation_quality_examples.png</a></td>
+<td></td>
+<td>Segmentation successes and failure modes</td>
+<td>Real images: over-splitting of coarse-chromatin nuclei, merged nuclei in dense blurry fields, low-magnification edge gaps, missed dim nuclei, and two successful fields.</td>
+<td>actual data</td>
+<td><code>src/cornea_ml/nucleus/severity_rules.py</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/grading/example_control_Nuc_c_40x_1.png">grading/example_control_Nuc_c_40x_1.png</a></td>
+<td></td>
+<td>Actual CONTROL example: Nuc_c_40x_1.jpg</td>
+<td>Real image graded by the provisional rule; values from NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv and features.json.</td>
+<td>actual data</td>
+<td><code>reports/NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/grading/example_mild_Nuc_MET7_63X_11.png">grading/example_mild_Nuc_MET7_63X_11.png</a></td>
+<td></td>
+<td>Actual MILD example: Nuc_MET7_63X_11.jpg</td>
+<td>Real image graded by the provisional rule; values from NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv and features.json.</td>
+<td>actual data</td>
+<td><code>reports/NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/grading/example_insufficient_evidence_Nuc_H7_MET7_63X_1.png">grading/example_insufficient_evidence_Nuc_H7_MET7_63X_1.png</a></td>
+<td></td>
+<td>Actual INSUFFICIENT_EVIDENCE example: Nuc_H7_MET7_63X_1.png</td>
+<td>Real image graded by the provisional rule; values from NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv and features.json.</td>
+<td>actual data</td>
+<td><code>reports/NUCLEUS_PROVISIONAL_SEVERITY_GRADES.csv</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/screenshots/01_nucleus_page_overview.png">screenshots/01_nucleus_page_overview.png</a></td>
+<td></td>
+<td>Nucleus page overview</td>
+<td>Genuine screenshot, throwaway CorneaScope instance (port 8001, test account), real dataset file uploaded via the page's file input</td>
+<td>screenshot</td>
+<td><code>scripts/final_visuals_screenshots.py</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/screenshots/02_severity_tab_before_upload.png">screenshots/02_severity_tab_before_upload.png</a></td>
+<td></td>
+<td>Severity (provisional) tab before upload</td>
+<td>Genuine screenshot, throwaway CorneaScope instance (port 8001, test account), real dataset file uploaded via the page's file input</td>
+<td>screenshot</td>
+<td><code>scripts/final_visuals_screenshots.py</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/screenshots/03_control_selected.png">screenshots/03_control_selected.png</a></td>
+<td></td>
+<td>Real file selected through the file input</td>
+<td>Genuine screenshot, throwaway CorneaScope instance (port 8001, test account), real dataset file uploaded via the page's file input</td>
+<td>screenshot</td>
+<td><code>scripts/final_visuals_screenshots.py</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/screenshots/03_control_result_card.png">screenshots/03_control_result_card.png</a></td>
+<td></td>
+<td>Real CONTROL result (Nuc_c_40x_1.jpg)</td>
+<td>Genuine screenshot, throwaway CorneaScope instance (port 8001, test account), real dataset file uploaded via the page's file input</td>
+<td>screenshot</td>
+<td><code>scripts/final_visuals_screenshots.py</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/screenshots/04_mild_result_card.png">screenshots/04_mild_result_card.png</a></td>
+<td></td>
+<td>Real MILD candidate, confidence 0.42 (Nuc_MET7_63X_11.jpg)</td>
+<td>Genuine screenshot, throwaway CorneaScope instance (port 8001, test account), real dataset file uploaded via the page's file input</td>
+<td>screenshot</td>
+<td><code>scripts/final_visuals_screenshots.py</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/screenshots/05_insufficient_result_card.png">screenshots/05_insufficient_result_card.png</a></td>
+<td></td>
+<td>Real INSUFFICIENT_EVIDENCE (Nuc_H7_MET7_63X_1.png crop, 7 nuclei)</td>
+<td>Genuine screenshot, throwaway CorneaScope instance (port 8001, test account), real dataset file uploaded via the page's file input</td>
+<td>screenshot</td>
+<td><code>scripts/final_visuals_screenshots.py</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/screenshots/06_batch_three_images_result_page.png">screenshots/06_batch_three_images_result_page.png</a></td>
+<td></td>
+<td>Batch of three real images, full results panel</td>
+<td>Genuine screenshot, throwaway CorneaScope instance (port 8001, test account), real dataset file uploaded via the page's file input</td>
+<td>screenshot</td>
+<td><code>scripts/final_visuals_screenshots.py</code></td>
+</tr>
+<tr>
+<td><a href="file:///E:/cornea/reports/FINAL_VISUALS/screenshots/07_condition_pilot_tab_separate.png">screenshots/07_condition_pilot_tab_separate.png</a></td>
+<td></td>
+<td>Condition pilot tab (separate task)</td>
+<td>Genuine screenshot, throwaway CorneaScope instance (port 8001, test account), real dataset file uploaded via the page's file input</td>
+<td>screenshot</td>
+<td><code>scripts/final_visuals_screenshots.py</code></td>
+</tr>
+</tbody>
+</table>
+<p>Also: <code>screenshots/screenshot_api_log.json</code> (captured API responses), <code>test_logs/</code> (test outputs of 2026-11-06).</p><p class="src">Source file: reports/FINAL_VISUALS/README.md</p></section>
+<script>renderMathInElement(document.body, {delimiters: [{left: "\\[", right: "\\]", display: true}, {left: "\\(", right: "\\)", display: false}], throwOnError: false}); window.__mathDone = true;</script>
+</body></html>
