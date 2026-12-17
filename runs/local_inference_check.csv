@@ -1,0 +1,5 @@
+input_file,predicted_class,confidence,uncertainty,probability_Control,probability_Hypo,probability_Hypo+Met,probability_Met,warnings
+Nuc_c_40x_1.jpg,Control,0.998813,low,0.998813,0.0,0.0,0.001187,
+Nuc_H7_40X_1.jpg,Hypo,0.998094,low,1e-05,0.998094,0.001757,0.000138,
+Nuc_H7_MET7_40X_.jpg,Hypo+Met,0.997892,low,0.000271,0.001696,0.997892,0.000141,
+Nuc_MET7_40X_1.jpg,Met,0.99915,low,0.000767,5.4e-05,2.9e-05,0.99915,

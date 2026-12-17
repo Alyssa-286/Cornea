@@ -43,3 +43,9 @@ runs/hpc_dryrun/
 
 # downloaded HPC output archives (verified copies live on SIT and in runs_hpc/)
 nucleus_hpc_outputs_*.tar.gz*
+# secrets (added before laptop move)
+.env.*
+*.pem
+*.key
+token.json
+!.env.example

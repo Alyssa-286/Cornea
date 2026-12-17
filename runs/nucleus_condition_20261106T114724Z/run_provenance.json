@@ -1,0 +1,79 @@
+{
+  "created_utc": "2026-11-06T11:47:24Z",
+  "command": [
+    "E:\\cornea\\.venv_app\\Scripts\\python.exe",
+    "scripts/nucleus_benchmark.py",
+    "--task",
+    "condition"
+  ],
+  "host": "LAPTOP-R5U9TS9C",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.13",
+  "git": {
+    "commit": "ed00813c2502b5b34d8b236ad18b054af4533864",
+    "dirty": true,
+    "source": "git"
+  },
+  "dataset": {
+    "image_manifest": "datasets/Nucleus/manifests/nucleus_image_manifest.csv",
+    "image_manifest_sha256": "5ccb3ec212fc3018b21e2a040f876131ad41163431ef5125ba900a34d204247e",
+    "labels": "datasets/Nucleus/annotations/nucleus_labels.csv",
+    "labels_sha256": "eb1cee7b9ecb5b4fa969ddc40ca8bdff2916f2fed3a000d3fdc4c17bfd3fa7c6"
+  },
+  "slurm": {},
+  "software": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "PIL": "13.0.0",
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu",
+    "transformers": "4.57.1",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0"
+  },
+  "gpu": {
+    "cuda_visible_devices": null,
+    "torch_cuda_build": null,
+    "cuda_available": false,
+    "nvidia_smi": null
+  },
+  "env": {
+    "CORNEA_DEVICE": null,
+    "CORNEA_OFFLINE": null,
+    "TORCH_HOME": null,
+    "HF_HUB_OFFLINE": null,
+    "OMP_NUM_THREADS": null
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "config": {
+    "task": "condition",
+    "folds": 5,
+    "full_grid": false,
+    "jobs": 6,
+    "models": [
+      "logreg",
+      "linear_svm",
+      "rbf_svm",
+      "random_forest",
+      "extra_trees",
+      "hist_gb",
+      "xgboost"
+    ],
+    "feature_sets": [
+      "handcrafted",
+      "dinov2_small",
+      "resnet18",
+      "efficientnet_b0",
+      "mobilenet_v3_large"
+    ]
+  },
+  "task_notes": [
+    "exploratory experimental-condition pilot; NOT severity"
+  ],
+  "n_originals": 60
+}

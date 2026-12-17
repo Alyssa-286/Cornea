@@ -1,0 +1,19 @@
+{
+ "policy": "standard8",
+ "views_per_image": 8,
+ "seed": 42,
+ "generated_files": 616,
+ "by_kind_and_class": {
+  "experimental_condition|Control": 88,
+  "experimental_condition|Hypo": 56,
+  "experimental_condition|Hypo+Met": 112,
+  "experimental_condition|Met": 224,
+  "unlabelled_preview|": 136
+ },
+ "condition_pilot_parents": 60,
+ "verified_severity_parents": 0,
+ "unlabelled_preview_parents": 17,
+ "date": "2026-11-06"
+}
+groups 77 | label rows 81 (verified 0) | fold-augmentation rows 5760
+[17:17:24] 60 images; classes {np.str_('Control'): 11, np.str_('Hypo'): 7, np.str_('Hypo+Met'): 14, np.str_('Met'): 28}; run nucleus_condition_20261106T114724Z

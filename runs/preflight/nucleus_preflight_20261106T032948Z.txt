@@ -1,0 +1,39 @@
+== host
+sit-gpu
+Fri Nov  6 03:29:48 AM UTC 2026
+== repo
+/home/gpuuser12/cornea-work/cornea_nucleus
+no git metadata (bundle copy)
+== python
+/home/gpuuser12/cornea-work/cornea_nucleus/.venv_hpc/bin/python
+Python 3.12.3
+== packages
+numpy 2.5.4 | sklearn 1.9.1 | torch 2.14.1+cu130 | torchvision 0.29.1+cu130 | transformers 4.57.1 | xgboost 3.4.1
+cuda visible: True
+== GPU (only meaningful on a compute node)
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 580.178
+nvidia-smi not available here
+== slurm
+PARTITION  AVAIL  TIMELIMIT   NODES(A/I/O/T) NODELIST
+gpu-nodes*    up   infinite          1/0/0/1 sit-gpu
+== my jobs
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+      3892_[0-3%2] gpu-nodes nucleus- gpuuser1 PD       0:00      1 (Dependency)
+              3891 gpu-nodes nucleus- gpuuser1 PD       0:00      1 (Dependency)
+              3890 gpu-nodes nucleus- gpuuser1  R       0:06      1 sit-gpu
+== dataset
+ok   datasets/Nucleus/manifests/nucleus_image_manifest.csv
+ok   datasets/Nucleus/deekshaakka
+ok   datasets/Nucleus/Control/40x
+ok   datasets/Nucleus/MET
+images: 106
+== checkpoints
+ok   DINOv2-small ae1e99fcefd534ed
+ok   resnet18-f37072fd.pth
+ok   efficientnet_b0_rwightman-7f5810bc.pth
+ok   mobilenet_v3_large-5c1a4163.pth
+== storage
+/dev/sda1       3.5T  1.7T  1.7T  51% /home
+== verdict
+PREFLIGHT OK
